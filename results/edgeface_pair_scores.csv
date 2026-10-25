@@ -1,0 +1,562 @@
+model,pair_type,first_participant_id,second_participant_id,first_angle,second_angle,first_image,second_image,cosine_similarity
+edgeface,impostor,P001,P002,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P002_3_4_left_003.jpg,0.083536
+edgeface,impostor,P001,P009,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P009_3_4_left_004.jpg,0.278711
+edgeface,impostor,P001,P003,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P003_3_4_left_005.jpg,0.140389
+edgeface,impostor,P001,P004,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P004_3_4_left_006.jpg,-0.058951
+edgeface,impostor,P001,P008,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P008_3_4_left_007.jpg,0.008108
+edgeface,impostor,P001,P005,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P005_3_4_left_008.jpg,0.144414
+edgeface,impostor,P001,P006,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P006_3_4_left_009.jpg,0.122474
+edgeface,impostor,P001,P007,3-4 Left,3-4 Left,P001_3_4_left_002.jpg,P007_3_4_left_010.jpg,-0.003783
+edgeface,genuine,P001,P001,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P001_3_4_right_011.jpg,0.705617
+edgeface,impostor,P001,P002,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P002_3_4_right_012.jpg,0.186133
+edgeface,impostor,P001,P009,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P009_3_4_right_013.jpg,0.272015
+edgeface,impostor,P001,P003,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P003_3_4_right_014.jpg,0.191904
+edgeface,impostor,P001,P004,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P004_3_4_right_015.jpg,-0.018205
+edgeface,impostor,P001,P008,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P008_3_4_right_016.jpg,-0.005895
+edgeface,impostor,P001,P005,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P005_3_4_right_017.jpg,0.067163
+edgeface,impostor,P001,P006,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P006_3_4_right_018.jpg,0.079166
+edgeface,impostor,P001,P007,3-4 Left,3-4 Right,P001_3_4_left_002.jpg,P007_3_4_right_019.jpg,-0.0555
+edgeface,impostor,P001,P009,3-4 Left,From Top,P001_3_4_left_002.jpg,P009_from_top_022.jpg,0.280002
+edgeface,impostor,P001,P003,3-4 Left,From Top,P001_3_4_left_002.jpg,P003_from_top_023.jpg,0.228063
+edgeface,impostor,P001,P004,3-4 Left,From Top,P001_3_4_left_002.jpg,P004_from_top_024.jpg,-0.079404
+edgeface,impostor,P001,P008,3-4 Left,From Top,P001_3_4_left_002.jpg,P008_from_top_025.jpg,-0.068186
+edgeface,impostor,P001,P005,3-4 Left,From Top,P001_3_4_left_002.jpg,P005_from_top_026.jpg,0.161827
+edgeface,impostor,P001,P006,3-4 Left,From Top,P001_3_4_left_002.jpg,P006_from_top_027.jpg,0.245496
+edgeface,impostor,P001,P007,3-4 Left,From Top,P001_3_4_left_002.jpg,P007_from_top_028.jpg,0.027211
+edgeface,genuine,P001,P001,3-4 Left,Front,P001_3_4_left_002.jpg,P001_front_029.jpg,0.787479
+edgeface,impostor,P001,P002,3-4 Left,Front,P001_3_4_left_002.jpg,P002_front_030.jpg,0.156829
+edgeface,impostor,P001,P007,3-4 Left,Front,P001_3_4_left_002.jpg,P007_front_031.jpg,-0.067851
+edgeface,impostor,P001,P009,3-4 Left,Front,P001_3_4_left_002.jpg,P009_front_032.jpg,0.286284
+edgeface,impostor,P001,P003,3-4 Left,Front,P001_3_4_left_002.jpg,P003_front_033.jpg,0.167964
+edgeface,impostor,P001,P004,3-4 Left,Front,P001_3_4_left_002.jpg,P004_front_034.jpg,-0.091218
+edgeface,impostor,P001,P008,3-4 Left,Front,P001_3_4_left_002.jpg,P008_front_035.jpg,0.00867
+edgeface,impostor,P001,P005,3-4 Left,Front,P001_3_4_left_002.jpg,P005_front_036.jpg,0.086615
+edgeface,impostor,P001,P006,3-4 Left,Front,P001_3_4_left_002.jpg,P006_front_037.jpg,0.184612
+edgeface,impostor,P002,P009,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P009_3_4_left_004.jpg,0.02617
+edgeface,impostor,P002,P003,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P003_3_4_left_005.jpg,0.160431
+edgeface,impostor,P002,P004,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P004_3_4_left_006.jpg,0.216991
+edgeface,impostor,P002,P008,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P008_3_4_left_007.jpg,0.09809
+edgeface,impostor,P002,P005,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P005_3_4_left_008.jpg,0.030004
+edgeface,impostor,P002,P006,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P006_3_4_left_009.jpg,0.148626
+edgeface,impostor,P002,P007,3-4 Left,3-4 Left,P002_3_4_left_003.jpg,P007_3_4_left_010.jpg,0.089233
+edgeface,impostor,P002,P001,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P001_3_4_right_011.jpg,0.043419
+edgeface,genuine,P002,P002,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P002_3_4_right_012.jpg,0.83881
+edgeface,impostor,P002,P009,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P009_3_4_right_013.jpg,0.022735
+edgeface,impostor,P002,P003,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P003_3_4_right_014.jpg,0.026865
+edgeface,impostor,P002,P004,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P004_3_4_right_015.jpg,0.166973
+edgeface,impostor,P002,P008,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P008_3_4_right_016.jpg,0.037501
+edgeface,impostor,P002,P005,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P005_3_4_right_017.jpg,0.086393
+edgeface,impostor,P002,P006,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P006_3_4_right_018.jpg,0.112871
+edgeface,impostor,P002,P007,3-4 Left,3-4 Right,P002_3_4_left_003.jpg,P007_3_4_right_019.jpg,0.162089
+edgeface,impostor,P002,P009,3-4 Left,From Top,P002_3_4_left_003.jpg,P009_from_top_022.jpg,-0.029232
+edgeface,impostor,P002,P003,3-4 Left,From Top,P002_3_4_left_003.jpg,P003_from_top_023.jpg,0.113921
+edgeface,impostor,P002,P004,3-4 Left,From Top,P002_3_4_left_003.jpg,P004_from_top_024.jpg,0.062706
+edgeface,impostor,P002,P008,3-4 Left,From Top,P002_3_4_left_003.jpg,P008_from_top_025.jpg,-0.015567
+edgeface,impostor,P002,P005,3-4 Left,From Top,P002_3_4_left_003.jpg,P005_from_top_026.jpg,0.088646
+edgeface,impostor,P002,P006,3-4 Left,From Top,P002_3_4_left_003.jpg,P006_from_top_027.jpg,0.12239
+edgeface,impostor,P002,P007,3-4 Left,From Top,P002_3_4_left_003.jpg,P007_from_top_028.jpg,-0.092763
+edgeface,impostor,P002,P001,3-4 Left,Front,P002_3_4_left_003.jpg,P001_front_029.jpg,0.156577
+edgeface,genuine,P002,P002,3-4 Left,Front,P002_3_4_left_003.jpg,P002_front_030.jpg,0.840313
+edgeface,impostor,P002,P007,3-4 Left,Front,P002_3_4_left_003.jpg,P007_front_031.jpg,0.198021
+edgeface,impostor,P002,P009,3-4 Left,Front,P002_3_4_left_003.jpg,P009_front_032.jpg,-0.045598
+edgeface,impostor,P002,P003,3-4 Left,Front,P002_3_4_left_003.jpg,P003_front_033.jpg,0.105765
+edgeface,impostor,P002,P004,3-4 Left,Front,P002_3_4_left_003.jpg,P004_front_034.jpg,0.231347
+edgeface,impostor,P002,P008,3-4 Left,Front,P002_3_4_left_003.jpg,P008_front_035.jpg,0.084763
+edgeface,impostor,P002,P005,3-4 Left,Front,P002_3_4_left_003.jpg,P005_front_036.jpg,0.04869
+edgeface,impostor,P002,P006,3-4 Left,Front,P002_3_4_left_003.jpg,P006_front_037.jpg,0.121056
+edgeface,impostor,P009,P003,3-4 Left,3-4 Left,P009_3_4_left_004.jpg,P003_3_4_left_005.jpg,0.163336
+edgeface,impostor,P009,P004,3-4 Left,3-4 Left,P009_3_4_left_004.jpg,P004_3_4_left_006.jpg,0.165584
+edgeface,impostor,P009,P008,3-4 Left,3-4 Left,P009_3_4_left_004.jpg,P008_3_4_left_007.jpg,-0.006546
+edgeface,impostor,P009,P005,3-4 Left,3-4 Left,P009_3_4_left_004.jpg,P005_3_4_left_008.jpg,0.054924
+edgeface,impostor,P009,P006,3-4 Left,3-4 Left,P009_3_4_left_004.jpg,P006_3_4_left_009.jpg,-0.041641
+edgeface,impostor,P009,P007,3-4 Left,3-4 Left,P009_3_4_left_004.jpg,P007_3_4_left_010.jpg,-0.051839
+edgeface,impostor,P009,P001,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P001_3_4_right_011.jpg,0.210969
+edgeface,impostor,P009,P002,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P002_3_4_right_012.jpg,0.110194
+edgeface,genuine,P009,P009,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P009_3_4_right_013.jpg,0.661309
+edgeface,impostor,P009,P003,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P003_3_4_right_014.jpg,0.206349
+edgeface,impostor,P009,P004,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P004_3_4_right_015.jpg,0.211749
+edgeface,impostor,P009,P008,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P008_3_4_right_016.jpg,-0.11086
+edgeface,impostor,P009,P005,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P005_3_4_right_017.jpg,0.14674
+edgeface,impostor,P009,P006,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P006_3_4_right_018.jpg,0.020816
+edgeface,impostor,P009,P007,3-4 Left,3-4 Right,P009_3_4_left_004.jpg,P007_3_4_right_019.jpg,-0.054886
+edgeface,genuine,P009,P009,3-4 Left,From Top,P009_3_4_left_004.jpg,P009_from_top_022.jpg,0.503121
+edgeface,impostor,P009,P003,3-4 Left,From Top,P009_3_4_left_004.jpg,P003_from_top_023.jpg,0.24538
+edgeface,impostor,P009,P004,3-4 Left,From Top,P009_3_4_left_004.jpg,P004_from_top_024.jpg,0.031193
+edgeface,impostor,P009,P008,3-4 Left,From Top,P009_3_4_left_004.jpg,P008_from_top_025.jpg,-0.08604
+edgeface,impostor,P009,P005,3-4 Left,From Top,P009_3_4_left_004.jpg,P005_from_top_026.jpg,0.211426
+edgeface,impostor,P009,P006,3-4 Left,From Top,P009_3_4_left_004.jpg,P006_from_top_027.jpg,0.038987
+edgeface,impostor,P009,P007,3-4 Left,From Top,P009_3_4_left_004.jpg,P007_from_top_028.jpg,-0.002538
+edgeface,impostor,P009,P001,3-4 Left,Front,P009_3_4_left_004.jpg,P001_front_029.jpg,0.207295
+edgeface,impostor,P009,P002,3-4 Left,Front,P009_3_4_left_004.jpg,P002_front_030.jpg,0.11048
+edgeface,impostor,P009,P007,3-4 Left,Front,P009_3_4_left_004.jpg,P007_front_031.jpg,-0.028951
+edgeface,genuine,P009,P009,3-4 Left,Front,P009_3_4_left_004.jpg,P009_front_032.jpg,0.733536
+edgeface,impostor,P009,P003,3-4 Left,Front,P009_3_4_left_004.jpg,P003_front_033.jpg,0.160621
+edgeface,impostor,P009,P004,3-4 Left,Front,P009_3_4_left_004.jpg,P004_front_034.jpg,0.180853
+edgeface,impostor,P009,P008,3-4 Left,Front,P009_3_4_left_004.jpg,P008_front_035.jpg,-0.026611
+edgeface,impostor,P009,P005,3-4 Left,Front,P009_3_4_left_004.jpg,P005_front_036.jpg,0.171153
+edgeface,impostor,P009,P006,3-4 Left,Front,P009_3_4_left_004.jpg,P006_front_037.jpg,0.05916
+edgeface,impostor,P003,P004,3-4 Left,3-4 Left,P003_3_4_left_005.jpg,P004_3_4_left_006.jpg,0.23783
+edgeface,impostor,P003,P008,3-4 Left,3-4 Left,P003_3_4_left_005.jpg,P008_3_4_left_007.jpg,0.252347
+edgeface,impostor,P003,P005,3-4 Left,3-4 Left,P003_3_4_left_005.jpg,P005_3_4_left_008.jpg,0.185087
+edgeface,impostor,P003,P006,3-4 Left,3-4 Left,P003_3_4_left_005.jpg,P006_3_4_left_009.jpg,0.074821
+edgeface,impostor,P003,P007,3-4 Left,3-4 Left,P003_3_4_left_005.jpg,P007_3_4_left_010.jpg,0.084181
+edgeface,impostor,P003,P001,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P001_3_4_right_011.jpg,0.081953
+edgeface,impostor,P003,P002,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P002_3_4_right_012.jpg,0.169439
+edgeface,impostor,P003,P009,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P009_3_4_right_013.jpg,0.126985
+edgeface,genuine,P003,P003,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P003_3_4_right_014.jpg,0.859761
+edgeface,impostor,P003,P004,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P004_3_4_right_015.jpg,0.29813
+edgeface,impostor,P003,P008,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P008_3_4_right_016.jpg,0.33577
+edgeface,impostor,P003,P005,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P005_3_4_right_017.jpg,0.31997
+edgeface,impostor,P003,P006,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P006_3_4_right_018.jpg,0.054781
+edgeface,impostor,P003,P007,3-4 Left,3-4 Right,P003_3_4_left_005.jpg,P007_3_4_right_019.jpg,0.145603
+edgeface,impostor,P003,P009,3-4 Left,From Top,P003_3_4_left_005.jpg,P009_from_top_022.jpg,0.018202
+edgeface,genuine,P003,P003,3-4 Left,From Top,P003_3_4_left_005.jpg,P003_from_top_023.jpg,0.682902
+edgeface,impostor,P003,P004,3-4 Left,From Top,P003_3_4_left_005.jpg,P004_from_top_024.jpg,0.179191
+edgeface,impostor,P003,P008,3-4 Left,From Top,P003_3_4_left_005.jpg,P008_from_top_025.jpg,0.069386
+edgeface,impostor,P003,P005,3-4 Left,From Top,P003_3_4_left_005.jpg,P005_from_top_026.jpg,-0.002189
+edgeface,impostor,P003,P006,3-4 Left,From Top,P003_3_4_left_005.jpg,P006_from_top_027.jpg,0.065777
+edgeface,impostor,P003,P007,3-4 Left,From Top,P003_3_4_left_005.jpg,P007_from_top_028.jpg,0.059095
+edgeface,impostor,P003,P001,3-4 Left,Front,P003_3_4_left_005.jpg,P001_front_029.jpg,0.09265
+edgeface,impostor,P003,P002,3-4 Left,Front,P003_3_4_left_005.jpg,P002_front_030.jpg,0.197018
+edgeface,impostor,P003,P007,3-4 Left,Front,P003_3_4_left_005.jpg,P007_front_031.jpg,0.101344
+edgeface,impostor,P003,P009,3-4 Left,Front,P003_3_4_left_005.jpg,P009_front_032.jpg,0.216903
+edgeface,genuine,P003,P003,3-4 Left,Front,P003_3_4_left_005.jpg,P003_front_033.jpg,0.854628
+edgeface,impostor,P003,P004,3-4 Left,Front,P003_3_4_left_005.jpg,P004_front_034.jpg,0.275927
+edgeface,impostor,P003,P008,3-4 Left,Front,P003_3_4_left_005.jpg,P008_front_035.jpg,0.224256
+edgeface,impostor,P003,P005,3-4 Left,Front,P003_3_4_left_005.jpg,P005_front_036.jpg,0.351504
+edgeface,impostor,P003,P006,3-4 Left,Front,P003_3_4_left_005.jpg,P006_front_037.jpg,0.204427
+edgeface,impostor,P004,P008,3-4 Left,3-4 Left,P004_3_4_left_006.jpg,P008_3_4_left_007.jpg,0.48538
+edgeface,impostor,P004,P005,3-4 Left,3-4 Left,P004_3_4_left_006.jpg,P005_3_4_left_008.jpg,-0.093932
+edgeface,impostor,P004,P006,3-4 Left,3-4 Left,P004_3_4_left_006.jpg,P006_3_4_left_009.jpg,0.035829
+edgeface,impostor,P004,P007,3-4 Left,3-4 Left,P004_3_4_left_006.jpg,P007_3_4_left_010.jpg,0.007441
+edgeface,impostor,P004,P001,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P001_3_4_right_011.jpg,-0.012147
+edgeface,impostor,P004,P002,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P002_3_4_right_012.jpg,0.197533
+edgeface,impostor,P004,P009,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P009_3_4_right_013.jpg,0.025773
+edgeface,impostor,P004,P003,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P003_3_4_right_014.jpg,0.204941
+edgeface,genuine,P004,P004,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P004_3_4_right_015.jpg,0.892041
+edgeface,impostor,P004,P008,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P008_3_4_right_016.jpg,0.30639
+edgeface,impostor,P004,P005,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P005_3_4_right_017.jpg,-0.092884
+edgeface,impostor,P004,P006,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P006_3_4_right_018.jpg,0.090345
+edgeface,impostor,P004,P007,3-4 Left,3-4 Right,P004_3_4_left_006.jpg,P007_3_4_right_019.jpg,0.065826
+edgeface,impostor,P004,P009,3-4 Left,From Top,P004_3_4_left_006.jpg,P009_from_top_022.jpg,-0.120958
+edgeface,impostor,P004,P003,3-4 Left,From Top,P004_3_4_left_006.jpg,P003_from_top_023.jpg,0.152608
+edgeface,genuine,P004,P004,3-4 Left,From Top,P004_3_4_left_006.jpg,P004_from_top_024.jpg,0.259149
+edgeface,impostor,P004,P008,3-4 Left,From Top,P004_3_4_left_006.jpg,P008_from_top_025.jpg,0.075052
+edgeface,impostor,P004,P005,3-4 Left,From Top,P004_3_4_left_006.jpg,P005_from_top_026.jpg,-0.042438
+edgeface,impostor,P004,P006,3-4 Left,From Top,P004_3_4_left_006.jpg,P006_from_top_027.jpg,-0.10381
+edgeface,impostor,P004,P007,3-4 Left,From Top,P004_3_4_left_006.jpg,P007_from_top_028.jpg,0.062565
+edgeface,impostor,P004,P001,3-4 Left,Front,P004_3_4_left_006.jpg,P001_front_029.jpg,-0.021775
+edgeface,impostor,P004,P002,3-4 Left,Front,P004_3_4_left_006.jpg,P002_front_030.jpg,0.244673
+edgeface,impostor,P004,P007,3-4 Left,Front,P004_3_4_left_006.jpg,P007_front_031.jpg,0.002407
+edgeface,impostor,P004,P009,3-4 Left,Front,P004_3_4_left_006.jpg,P009_front_032.jpg,0.0366
+edgeface,impostor,P004,P003,3-4 Left,Front,P004_3_4_left_006.jpg,P003_front_033.jpg,0.278347
+edgeface,genuine,P004,P004,3-4 Left,Front,P004_3_4_left_006.jpg,P004_front_034.jpg,0.89733
+edgeface,impostor,P004,P008,3-4 Left,Front,P004_3_4_left_006.jpg,P008_front_035.jpg,0.338279
+edgeface,impostor,P004,P005,3-4 Left,Front,P004_3_4_left_006.jpg,P005_front_036.jpg,0.08774
+edgeface,impostor,P004,P006,3-4 Left,Front,P004_3_4_left_006.jpg,P006_front_037.jpg,0.100438
+edgeface,impostor,P008,P005,3-4 Left,3-4 Left,P008_3_4_left_007.jpg,P005_3_4_left_008.jpg,0.014716
+edgeface,impostor,P008,P006,3-4 Left,3-4 Left,P008_3_4_left_007.jpg,P006_3_4_left_009.jpg,0.009356
+edgeface,impostor,P008,P007,3-4 Left,3-4 Left,P008_3_4_left_007.jpg,P007_3_4_left_010.jpg,-0.05022
+edgeface,impostor,P008,P001,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P001_3_4_right_011.jpg,0.078529
+edgeface,impostor,P008,P002,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P002_3_4_right_012.jpg,0.148278
+edgeface,impostor,P008,P009,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P009_3_4_right_013.jpg,0.071319
+edgeface,impostor,P008,P003,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P003_3_4_right_014.jpg,0.20743
+edgeface,impostor,P008,P004,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P004_3_4_right_015.jpg,0.540536
+edgeface,genuine,P008,P008,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P008_3_4_right_016.jpg,0.745632
+edgeface,impostor,P008,P005,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P005_3_4_right_017.jpg,-0.043093
+edgeface,impostor,P008,P006,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P006_3_4_right_018.jpg,0.026871
+edgeface,impostor,P008,P007,3-4 Left,3-4 Right,P008_3_4_left_007.jpg,P007_3_4_right_019.jpg,0.007451
+edgeface,impostor,P008,P009,3-4 Left,From Top,P008_3_4_left_007.jpg,P009_from_top_022.jpg,-0.063974
+edgeface,impostor,P008,P003,3-4 Left,From Top,P008_3_4_left_007.jpg,P003_from_top_023.jpg,0.225841
+edgeface,impostor,P008,P004,3-4 Left,From Top,P008_3_4_left_007.jpg,P004_from_top_024.jpg,0.31829
+edgeface,genuine,P008,P008,3-4 Left,From Top,P008_3_4_left_007.jpg,P008_from_top_025.jpg,0.429827
+edgeface,impostor,P008,P005,3-4 Left,From Top,P008_3_4_left_007.jpg,P005_from_top_026.jpg,-0.066097
+edgeface,impostor,P008,P006,3-4 Left,From Top,P008_3_4_left_007.jpg,P006_from_top_027.jpg,-0.02779
+edgeface,impostor,P008,P007,3-4 Left,From Top,P008_3_4_left_007.jpg,P007_from_top_028.jpg,0.238522
+edgeface,impostor,P008,P001,3-4 Left,Front,P008_3_4_left_007.jpg,P001_front_029.jpg,0.061815
+edgeface,impostor,P008,P002,3-4 Left,Front,P008_3_4_left_007.jpg,P002_front_030.jpg,0.179982
+edgeface,impostor,P008,P007,3-4 Left,Front,P008_3_4_left_007.jpg,P007_front_031.jpg,-0.013853
+edgeface,impostor,P008,P009,3-4 Left,Front,P008_3_4_left_007.jpg,P009_front_032.jpg,0.125585
+edgeface,impostor,P008,P003,3-4 Left,Front,P008_3_4_left_007.jpg,P003_front_033.jpg,0.307419
+edgeface,impostor,P008,P004,3-4 Left,Front,P008_3_4_left_007.jpg,P004_front_034.jpg,0.539402
+edgeface,genuine,P008,P008,3-4 Left,Front,P008_3_4_left_007.jpg,P008_front_035.jpg,0.760332
+edgeface,impostor,P008,P005,3-4 Left,Front,P008_3_4_left_007.jpg,P005_front_036.jpg,0.055162
+edgeface,impostor,P008,P006,3-4 Left,Front,P008_3_4_left_007.jpg,P006_front_037.jpg,0.091123
+edgeface,impostor,P005,P006,3-4 Left,3-4 Left,P005_3_4_left_008.jpg,P006_3_4_left_009.jpg,-0.061941
+edgeface,impostor,P005,P007,3-4 Left,3-4 Left,P005_3_4_left_008.jpg,P007_3_4_left_010.jpg,0.142431
+edgeface,impostor,P005,P001,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P001_3_4_right_011.jpg,0.171561
+edgeface,impostor,P005,P002,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P002_3_4_right_012.jpg,0.08441
+edgeface,impostor,P005,P009,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P009_3_4_right_013.jpg,0.063956
+edgeface,impostor,P005,P003,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P003_3_4_right_014.jpg,0.205805
+edgeface,impostor,P005,P004,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P004_3_4_right_015.jpg,-0.090963
+edgeface,impostor,P005,P008,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P008_3_4_right_016.jpg,0.08077
+edgeface,genuine,P005,P005,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P005_3_4_right_017.jpg,0.814082
+edgeface,impostor,P005,P006,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P006_3_4_right_018.jpg,-0.114077
+edgeface,impostor,P005,P007,3-4 Left,3-4 Right,P005_3_4_left_008.jpg,P007_3_4_right_019.jpg,0.162654
+edgeface,impostor,P005,P009,3-4 Left,From Top,P005_3_4_left_008.jpg,P009_from_top_022.jpg,0.068166
+edgeface,impostor,P005,P003,3-4 Left,From Top,P005_3_4_left_008.jpg,P003_from_top_023.jpg,0.169794
+edgeface,impostor,P005,P004,3-4 Left,From Top,P005_3_4_left_008.jpg,P004_from_top_024.jpg,0.012827
+edgeface,impostor,P005,P008,3-4 Left,From Top,P005_3_4_left_008.jpg,P008_from_top_025.jpg,0.035451
+edgeface,genuine,P005,P005,3-4 Left,From Top,P005_3_4_left_008.jpg,P005_from_top_026.jpg,0.348547
+edgeface,impostor,P005,P006,3-4 Left,From Top,P005_3_4_left_008.jpg,P006_from_top_027.jpg,-0.029636
+edgeface,impostor,P005,P007,3-4 Left,From Top,P005_3_4_left_008.jpg,P007_from_top_028.jpg,0.053802
+edgeface,impostor,P005,P001,3-4 Left,Front,P005_3_4_left_008.jpg,P001_front_029.jpg,0.180459
+edgeface,impostor,P005,P002,3-4 Left,Front,P005_3_4_left_008.jpg,P002_front_030.jpg,0.11603
+edgeface,impostor,P005,P007,3-4 Left,Front,P005_3_4_left_008.jpg,P007_front_031.jpg,0.069458
+edgeface,impostor,P005,P009,3-4 Left,Front,P005_3_4_left_008.jpg,P009_front_032.jpg,0.123714
+edgeface,impostor,P005,P003,3-4 Left,Front,P005_3_4_left_008.jpg,P003_front_033.jpg,0.121386
+edgeface,impostor,P005,P004,3-4 Left,Front,P005_3_4_left_008.jpg,P004_front_034.jpg,-0.081392
+edgeface,impostor,P005,P008,3-4 Left,Front,P005_3_4_left_008.jpg,P008_front_035.jpg,0.048991
+edgeface,genuine,P005,P005,3-4 Left,Front,P005_3_4_left_008.jpg,P005_front_036.jpg,0.611148
+edgeface,impostor,P005,P006,3-4 Left,Front,P005_3_4_left_008.jpg,P006_front_037.jpg,-0.034265
+edgeface,impostor,P006,P007,3-4 Left,3-4 Left,P006_3_4_left_009.jpg,P007_3_4_left_010.jpg,0.108594
+edgeface,impostor,P006,P001,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P001_3_4_right_011.jpg,0.095225
+edgeface,impostor,P006,P002,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P002_3_4_right_012.jpg,0.122856
+edgeface,impostor,P006,P009,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P009_3_4_right_013.jpg,-0.089958
+edgeface,impostor,P006,P003,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P003_3_4_right_014.jpg,0.053677
+edgeface,impostor,P006,P004,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P004_3_4_right_015.jpg,-0.024622
+edgeface,impostor,P006,P008,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P008_3_4_right_016.jpg,-0.022129
+edgeface,impostor,P006,P005,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P005_3_4_right_017.jpg,-0.11609
+edgeface,genuine,P006,P006,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P006_3_4_right_018.jpg,0.80408
+edgeface,impostor,P006,P007,3-4 Left,3-4 Right,P006_3_4_left_009.jpg,P007_3_4_right_019.jpg,-0.004658
+edgeface,impostor,P006,P009,3-4 Left,From Top,P006_3_4_left_009.jpg,P009_from_top_022.jpg,0.118273
+edgeface,impostor,P006,P003,3-4 Left,From Top,P006_3_4_left_009.jpg,P003_from_top_023.jpg,0.163591
+edgeface,impostor,P006,P004,3-4 Left,From Top,P006_3_4_left_009.jpg,P004_from_top_024.jpg,0.061883
+edgeface,impostor,P006,P008,3-4 Left,From Top,P006_3_4_left_009.jpg,P008_from_top_025.jpg,0.162203
+edgeface,impostor,P006,P005,3-4 Left,From Top,P006_3_4_left_009.jpg,P005_from_top_026.jpg,0.016178
+edgeface,genuine,P006,P006,3-4 Left,From Top,P006_3_4_left_009.jpg,P006_from_top_027.jpg,0.513444
+edgeface,impostor,P006,P007,3-4 Left,From Top,P006_3_4_left_009.jpg,P007_from_top_028.jpg,0.119926
+edgeface,impostor,P006,P001,3-4 Left,Front,P006_3_4_left_009.jpg,P001_front_029.jpg,0.189282
+edgeface,impostor,P006,P002,3-4 Left,Front,P006_3_4_left_009.jpg,P002_front_030.jpg,0.172383
+edgeface,impostor,P006,P007,3-4 Left,Front,P006_3_4_left_009.jpg,P007_front_031.jpg,0.002628
+edgeface,impostor,P006,P009,3-4 Left,Front,P006_3_4_left_009.jpg,P009_front_032.jpg,-0.063275
+edgeface,impostor,P006,P003,3-4 Left,Front,P006_3_4_left_009.jpg,P003_front_033.jpg,-0.008441
+edgeface,impostor,P006,P004,3-4 Left,Front,P006_3_4_left_009.jpg,P004_front_034.jpg,-0.058547
+edgeface,impostor,P006,P008,3-4 Left,Front,P006_3_4_left_009.jpg,P008_front_035.jpg,-0.131904
+edgeface,impostor,P006,P005,3-4 Left,Front,P006_3_4_left_009.jpg,P005_front_036.jpg,-0.071538
+edgeface,genuine,P006,P006,3-4 Left,Front,P006_3_4_left_009.jpg,P006_front_037.jpg,0.855209
+edgeface,impostor,P007,P001,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P001_3_4_right_011.jpg,-0.124461
+edgeface,impostor,P007,P002,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P002_3_4_right_012.jpg,0.027594
+edgeface,impostor,P007,P009,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P009_3_4_right_013.jpg,-0.0016
+edgeface,impostor,P007,P003,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P003_3_4_right_014.jpg,0.14259
+edgeface,impostor,P007,P004,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P004_3_4_right_015.jpg,0.009523
+edgeface,impostor,P007,P008,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P008_3_4_right_016.jpg,0.043977
+edgeface,impostor,P007,P005,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P005_3_4_right_017.jpg,0.063617
+edgeface,impostor,P007,P006,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P006_3_4_right_018.jpg,-0.034573
+edgeface,genuine,P007,P007,3-4 Left,3-4 Right,P007_3_4_left_010.jpg,P007_3_4_right_019.jpg,0.746165
+edgeface,impostor,P007,P009,3-4 Left,From Top,P007_3_4_left_010.jpg,P009_from_top_022.jpg,-0.009305
+edgeface,impostor,P007,P003,3-4 Left,From Top,P007_3_4_left_010.jpg,P003_from_top_023.jpg,0.114103
+edgeface,impostor,P007,P004,3-4 Left,From Top,P007_3_4_left_010.jpg,P004_from_top_024.jpg,0.029862
+edgeface,impostor,P007,P008,3-4 Left,From Top,P007_3_4_left_010.jpg,P008_from_top_025.jpg,0.094916
+edgeface,impostor,P007,P005,3-4 Left,From Top,P007_3_4_left_010.jpg,P005_from_top_026.jpg,0.087344
+edgeface,impostor,P007,P006,3-4 Left,From Top,P007_3_4_left_010.jpg,P006_from_top_027.jpg,0.043219
+edgeface,genuine,P007,P007,3-4 Left,From Top,P007_3_4_left_010.jpg,P007_from_top_028.jpg,0.209875
+edgeface,impostor,P007,P001,3-4 Left,Front,P007_3_4_left_010.jpg,P001_front_029.jpg,-0.0964
+edgeface,impostor,P007,P002,3-4 Left,Front,P007_3_4_left_010.jpg,P002_front_030.jpg,0.009441
+edgeface,genuine,P007,P007,3-4 Left,Front,P007_3_4_left_010.jpg,P007_front_031.jpg,0.796767
+edgeface,impostor,P007,P009,3-4 Left,Front,P007_3_4_left_010.jpg,P009_front_032.jpg,-0.125226
+edgeface,impostor,P007,P003,3-4 Left,Front,P007_3_4_left_010.jpg,P003_front_033.jpg,0.093459
+edgeface,impostor,P007,P004,3-4 Left,Front,P007_3_4_left_010.jpg,P004_front_034.jpg,0.001414
+edgeface,impostor,P007,P008,3-4 Left,Front,P007_3_4_left_010.jpg,P008_front_035.jpg,-0.07513
+edgeface,impostor,P007,P005,3-4 Left,Front,P007_3_4_left_010.jpg,P005_front_036.jpg,0.111339
+edgeface,impostor,P007,P006,3-4 Left,Front,P007_3_4_left_010.jpg,P006_front_037.jpg,0.110716
+edgeface,impostor,P001,P002,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P002_3_4_right_012.jpg,0.115448
+edgeface,impostor,P001,P009,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P009_3_4_right_013.jpg,0.273002
+edgeface,impostor,P001,P003,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P003_3_4_right_014.jpg,0.038967
+edgeface,impostor,P001,P004,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P004_3_4_right_015.jpg,0.035311
+edgeface,impostor,P001,P008,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P008_3_4_right_016.jpg,0.114257
+edgeface,impostor,P001,P005,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P005_3_4_right_017.jpg,0.075966
+edgeface,impostor,P001,P006,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P006_3_4_right_018.jpg,0.066213
+edgeface,impostor,P001,P007,3-4 Right,3-4 Right,P001_3_4_right_011.jpg,P007_3_4_right_019.jpg,-0.126973
+edgeface,impostor,P001,P009,3-4 Right,From Top,P001_3_4_right_011.jpg,P009_from_top_022.jpg,0.258206
+edgeface,impostor,P001,P003,3-4 Right,From Top,P001_3_4_right_011.jpg,P003_from_top_023.jpg,0.123312
+edgeface,impostor,P001,P004,3-4 Right,From Top,P001_3_4_right_011.jpg,P004_from_top_024.jpg,-0.08656
+edgeface,impostor,P001,P008,3-4 Right,From Top,P001_3_4_right_011.jpg,P008_from_top_025.jpg,0.046035
+edgeface,impostor,P001,P005,3-4 Right,From Top,P001_3_4_right_011.jpg,P005_from_top_026.jpg,0.039165
+edgeface,impostor,P001,P006,3-4 Right,From Top,P001_3_4_right_011.jpg,P006_from_top_027.jpg,0.240647
+edgeface,impostor,P001,P007,3-4 Right,From Top,P001_3_4_right_011.jpg,P007_from_top_028.jpg,-0.042463
+edgeface,genuine,P001,P001,3-4 Right,Front,P001_3_4_right_011.jpg,P001_front_029.jpg,0.677976
+edgeface,impostor,P001,P002,3-4 Right,Front,P001_3_4_right_011.jpg,P002_front_030.jpg,0.138376
+edgeface,impostor,P001,P007,3-4 Right,Front,P001_3_4_right_011.jpg,P007_front_031.jpg,-0.19912
+edgeface,impostor,P001,P009,3-4 Right,Front,P001_3_4_right_011.jpg,P009_front_032.jpg,0.374886
+edgeface,impostor,P001,P003,3-4 Right,Front,P001_3_4_right_011.jpg,P003_front_033.jpg,0.03311
+edgeface,impostor,P001,P004,3-4 Right,Front,P001_3_4_right_011.jpg,P004_front_034.jpg,-0.050201
+edgeface,impostor,P001,P008,3-4 Right,Front,P001_3_4_right_011.jpg,P008_front_035.jpg,0.150291
+edgeface,impostor,P001,P005,3-4 Right,Front,P001_3_4_right_011.jpg,P005_front_036.jpg,0.127769
+edgeface,impostor,P001,P006,3-4 Right,Front,P001_3_4_right_011.jpg,P006_front_037.jpg,0.087945
+edgeface,impostor,P002,P009,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P009_3_4_right_013.jpg,0.108286
+edgeface,impostor,P002,P003,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P003_3_4_right_014.jpg,0.08879
+edgeface,impostor,P002,P004,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P004_3_4_right_015.jpg,0.190734
+edgeface,impostor,P002,P008,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P008_3_4_right_016.jpg,0.065287
+edgeface,impostor,P002,P005,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P005_3_4_right_017.jpg,0.124663
+edgeface,impostor,P002,P006,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P006_3_4_right_018.jpg,0.123362
+edgeface,impostor,P002,P007,3-4 Right,3-4 Right,P002_3_4_right_012.jpg,P007_3_4_right_019.jpg,0.078465
+edgeface,impostor,P002,P009,3-4 Right,From Top,P002_3_4_right_012.jpg,P009_from_top_022.jpg,0.033326
+edgeface,impostor,P002,P003,3-4 Right,From Top,P002_3_4_right_012.jpg,P003_from_top_023.jpg,0.139197
+edgeface,impostor,P002,P004,3-4 Right,From Top,P002_3_4_right_012.jpg,P004_from_top_024.jpg,0.020185
+edgeface,impostor,P002,P008,3-4 Right,From Top,P002_3_4_right_012.jpg,P008_from_top_025.jpg,0.024442
+edgeface,impostor,P002,P005,3-4 Right,From Top,P002_3_4_right_012.jpg,P005_from_top_026.jpg,0.015852
+edgeface,impostor,P002,P006,3-4 Right,From Top,P002_3_4_right_012.jpg,P006_from_top_027.jpg,0.14615
+edgeface,impostor,P002,P007,3-4 Right,From Top,P002_3_4_right_012.jpg,P007_from_top_028.jpg,-0.063262
+edgeface,impostor,P002,P001,3-4 Right,Front,P002_3_4_right_012.jpg,P001_front_029.jpg,0.16627
+edgeface,genuine,P002,P002,3-4 Right,Front,P002_3_4_right_012.jpg,P002_front_030.jpg,0.849801
+edgeface,impostor,P002,P007,3-4 Right,Front,P002_3_4_right_012.jpg,P007_front_031.jpg,0.119571
+edgeface,impostor,P002,P009,3-4 Right,Front,P002_3_4_right_012.jpg,P009_front_032.jpg,0.020379
+edgeface,impostor,P002,P003,3-4 Right,Front,P002_3_4_right_012.jpg,P003_front_033.jpg,0.14225
+edgeface,impostor,P002,P004,3-4 Right,Front,P002_3_4_right_012.jpg,P004_front_034.jpg,0.249549
+edgeface,impostor,P002,P008,3-4 Right,Front,P002_3_4_right_012.jpg,P008_front_035.jpg,0.122901
+edgeface,impostor,P002,P005,3-4 Right,Front,P002_3_4_right_012.jpg,P005_front_036.jpg,0.138136
+edgeface,impostor,P002,P006,3-4 Right,Front,P002_3_4_right_012.jpg,P006_front_037.jpg,0.159569
+edgeface,impostor,P009,P003,3-4 Right,3-4 Right,P009_3_4_right_013.jpg,P003_3_4_right_014.jpg,0.10412
+edgeface,impostor,P009,P004,3-4 Right,3-4 Right,P009_3_4_right_013.jpg,P004_3_4_right_015.jpg,0.081334
+edgeface,impostor,P009,P008,3-4 Right,3-4 Right,P009_3_4_right_013.jpg,P008_3_4_right_016.jpg,-0.02296
+edgeface,impostor,P009,P005,3-4 Right,3-4 Right,P009_3_4_right_013.jpg,P005_3_4_right_017.jpg,0.110851
+edgeface,impostor,P009,P006,3-4 Right,3-4 Right,P009_3_4_right_013.jpg,P006_3_4_right_018.jpg,-0.061822
+edgeface,impostor,P009,P007,3-4 Right,3-4 Right,P009_3_4_right_013.jpg,P007_3_4_right_019.jpg,-0.047914
+edgeface,genuine,P009,P009,3-4 Right,From Top,P009_3_4_right_013.jpg,P009_from_top_022.jpg,0.398777
+edgeface,impostor,P009,P003,3-4 Right,From Top,P009_3_4_right_013.jpg,P003_from_top_023.jpg,0.128689
+edgeface,impostor,P009,P004,3-4 Right,From Top,P009_3_4_right_013.jpg,P004_from_top_024.jpg,0.056288
+edgeface,impostor,P009,P008,3-4 Right,From Top,P009_3_4_right_013.jpg,P008_from_top_025.jpg,0.007667
+edgeface,impostor,P009,P005,3-4 Right,From Top,P009_3_4_right_013.jpg,P005_from_top_026.jpg,0.140498
+edgeface,impostor,P009,P006,3-4 Right,From Top,P009_3_4_right_013.jpg,P006_from_top_027.jpg,0.102977
+edgeface,impostor,P009,P007,3-4 Right,From Top,P009_3_4_right_013.jpg,P007_from_top_028.jpg,0.005934
+edgeface,impostor,P009,P001,3-4 Right,Front,P009_3_4_right_013.jpg,P001_front_029.jpg,0.134152
+edgeface,impostor,P009,P002,3-4 Right,Front,P009_3_4_right_013.jpg,P002_front_030.jpg,0.069555
+edgeface,impostor,P009,P007,3-4 Right,Front,P009_3_4_right_013.jpg,P007_front_031.jpg,-0.023767
+edgeface,genuine,P009,P009,3-4 Right,Front,P009_3_4_right_013.jpg,P009_front_032.jpg,0.651021
+edgeface,impostor,P009,P003,3-4 Right,Front,P009_3_4_right_013.jpg,P003_front_033.jpg,0.108257
+edgeface,impostor,P009,P004,3-4 Right,Front,P009_3_4_right_013.jpg,P004_front_034.jpg,0.044608
+edgeface,impostor,P009,P008,3-4 Right,Front,P009_3_4_right_013.jpg,P008_front_035.jpg,0.048978
+edgeface,impostor,P009,P005,3-4 Right,Front,P009_3_4_right_013.jpg,P005_front_036.jpg,0.18266
+edgeface,impostor,P009,P006,3-4 Right,Front,P009_3_4_right_013.jpg,P006_front_037.jpg,-0.0219
+edgeface,impostor,P003,P004,3-4 Right,3-4 Right,P003_3_4_right_014.jpg,P004_3_4_right_015.jpg,0.289185
+edgeface,impostor,P003,P008,3-4 Right,3-4 Right,P003_3_4_right_014.jpg,P008_3_4_right_016.jpg,0.279696
+edgeface,impostor,P003,P005,3-4 Right,3-4 Right,P003_3_4_right_014.jpg,P005_3_4_right_017.jpg,0.337116
+edgeface,impostor,P003,P006,3-4 Right,3-4 Right,P003_3_4_right_014.jpg,P006_3_4_right_018.jpg,0.047221
+edgeface,impostor,P003,P007,3-4 Right,3-4 Right,P003_3_4_right_014.jpg,P007_3_4_right_019.jpg,0.159598
+edgeface,impostor,P003,P009,3-4 Right,From Top,P003_3_4_right_014.jpg,P009_from_top_022.jpg,0.020464
+edgeface,genuine,P003,P003,3-4 Right,From Top,P003_3_4_right_014.jpg,P003_from_top_023.jpg,0.728662
+edgeface,impostor,P003,P004,3-4 Right,From Top,P003_3_4_right_014.jpg,P004_from_top_024.jpg,0.078048
+edgeface,impostor,P003,P008,3-4 Right,From Top,P003_3_4_right_014.jpg,P008_from_top_025.jpg,0.066217
+edgeface,impostor,P003,P005,3-4 Right,From Top,P003_3_4_right_014.jpg,P005_from_top_026.jpg,0.031455
+edgeface,impostor,P003,P006,3-4 Right,From Top,P003_3_4_right_014.jpg,P006_from_top_027.jpg,0.085977
+edgeface,impostor,P003,P007,3-4 Right,From Top,P003_3_4_right_014.jpg,P007_from_top_028.jpg,0.103794
+edgeface,impostor,P003,P001,3-4 Right,Front,P003_3_4_right_014.jpg,P001_front_029.jpg,0.072156
+edgeface,impostor,P003,P002,3-4 Right,Front,P003_3_4_right_014.jpg,P002_front_030.jpg,0.032341
+edgeface,impostor,P003,P007,3-4 Right,Front,P003_3_4_right_014.jpg,P007_front_031.jpg,0.150615
+edgeface,impostor,P003,P009,3-4 Right,Front,P003_3_4_right_014.jpg,P009_front_032.jpg,0.184426
+edgeface,genuine,P003,P003,3-4 Right,Front,P003_3_4_right_014.jpg,P003_front_033.jpg,0.902538
+edgeface,impostor,P003,P004,3-4 Right,Front,P003_3_4_right_014.jpg,P004_front_034.jpg,0.252527
+edgeface,impostor,P003,P008,3-4 Right,Front,P003_3_4_right_014.jpg,P008_front_035.jpg,0.168587
+edgeface,impostor,P003,P005,3-4 Right,Front,P003_3_4_right_014.jpg,P005_front_036.jpg,0.35894
+edgeface,impostor,P003,P006,3-4 Right,Front,P003_3_4_right_014.jpg,P006_front_037.jpg,0.194045
+edgeface,impostor,P004,P008,3-4 Right,3-4 Right,P004_3_4_right_015.jpg,P008_3_4_right_016.jpg,0.373073
+edgeface,impostor,P004,P005,3-4 Right,3-4 Right,P004_3_4_right_015.jpg,P005_3_4_right_017.jpg,-0.076777
+edgeface,impostor,P004,P006,3-4 Right,3-4 Right,P004_3_4_right_015.jpg,P006_3_4_right_018.jpg,0.017768
+edgeface,impostor,P004,P007,3-4 Right,3-4 Right,P004_3_4_right_015.jpg,P007_3_4_right_019.jpg,0.045634
+edgeface,impostor,P004,P009,3-4 Right,From Top,P004_3_4_right_015.jpg,P009_from_top_022.jpg,-0.045473
+edgeface,impostor,P004,P003,3-4 Right,From Top,P004_3_4_right_015.jpg,P003_from_top_023.jpg,0.259973
+edgeface,genuine,P004,P004,3-4 Right,From Top,P004_3_4_right_015.jpg,P004_from_top_024.jpg,0.368906
+edgeface,impostor,P004,P008,3-4 Right,From Top,P004_3_4_right_015.jpg,P008_from_top_025.jpg,0.123623
+edgeface,impostor,P004,P005,3-4 Right,From Top,P004_3_4_right_015.jpg,P005_from_top_026.jpg,-0.049324
+edgeface,impostor,P004,P006,3-4 Right,From Top,P004_3_4_right_015.jpg,P006_from_top_027.jpg,-0.092643
+edgeface,impostor,P004,P007,3-4 Right,From Top,P004_3_4_right_015.jpg,P007_from_top_028.jpg,0.062178
+edgeface,impostor,P004,P001,3-4 Right,Front,P004_3_4_right_015.jpg,P001_front_029.jpg,-0.001221
+edgeface,impostor,P004,P002,3-4 Right,Front,P004_3_4_right_015.jpg,P002_front_030.jpg,0.229665
+edgeface,impostor,P004,P007,3-4 Right,Front,P004_3_4_right_015.jpg,P007_front_031.jpg,-0.006283
+edgeface,impostor,P004,P009,3-4 Right,Front,P004_3_4_right_015.jpg,P009_front_032.jpg,0.141044
+edgeface,impostor,P004,P003,3-4 Right,Front,P004_3_4_right_015.jpg,P003_front_033.jpg,0.38016
+edgeface,genuine,P004,P004,3-4 Right,Front,P004_3_4_right_015.jpg,P004_front_034.jpg,0.927582
+edgeface,impostor,P004,P008,3-4 Right,Front,P004_3_4_right_015.jpg,P008_front_035.jpg,0.338085
+edgeface,impostor,P004,P005,3-4 Right,Front,P004_3_4_right_015.jpg,P005_front_036.jpg,0.087935
+edgeface,impostor,P004,P006,3-4 Right,Front,P004_3_4_right_015.jpg,P006_front_037.jpg,0.064276
+edgeface,impostor,P008,P005,3-4 Right,3-4 Right,P008_3_4_right_016.jpg,P005_3_4_right_017.jpg,0.074399
+edgeface,impostor,P008,P006,3-4 Right,3-4 Right,P008_3_4_right_016.jpg,P006_3_4_right_018.jpg,-0.053403
+edgeface,impostor,P008,P007,3-4 Right,3-4 Right,P008_3_4_right_016.jpg,P007_3_4_right_019.jpg,0.010594
+edgeface,impostor,P008,P009,3-4 Right,From Top,P008_3_4_right_016.jpg,P009_from_top_022.jpg,-0.082059
+edgeface,impostor,P008,P003,3-4 Right,From Top,P008_3_4_right_016.jpg,P003_from_top_023.jpg,0.247651
+edgeface,impostor,P008,P004,3-4 Right,From Top,P008_3_4_right_016.jpg,P004_from_top_024.jpg,0.409401
+edgeface,genuine,P008,P008,3-4 Right,From Top,P008_3_4_right_016.jpg,P008_from_top_025.jpg,0.427626
+edgeface,impostor,P008,P005,3-4 Right,From Top,P008_3_4_right_016.jpg,P005_from_top_026.jpg,-0.012062
+edgeface,impostor,P008,P006,3-4 Right,From Top,P008_3_4_right_016.jpg,P006_from_top_027.jpg,-0.036496
+edgeface,impostor,P008,P007,3-4 Right,From Top,P008_3_4_right_016.jpg,P007_from_top_028.jpg,0.199131
+edgeface,impostor,P008,P001,3-4 Right,Front,P008_3_4_right_016.jpg,P001_front_029.jpg,0.06486
+edgeface,impostor,P008,P002,3-4 Right,Front,P008_3_4_right_016.jpg,P002_front_030.jpg,0.104629
+edgeface,impostor,P008,P007,3-4 Right,Front,P008_3_4_right_016.jpg,P007_front_031.jpg,-0.01393
+edgeface,impostor,P008,P009,3-4 Right,Front,P008_3_4_right_016.jpg,P009_front_032.jpg,0.093217
+edgeface,impostor,P008,P003,3-4 Right,Front,P008_3_4_right_016.jpg,P003_front_033.jpg,0.304938
+edgeface,impostor,P008,P004,3-4 Right,Front,P008_3_4_right_016.jpg,P004_front_034.jpg,0.427759
+edgeface,genuine,P008,P008,3-4 Right,Front,P008_3_4_right_016.jpg,P008_front_035.jpg,0.700153
+edgeface,impostor,P008,P005,3-4 Right,Front,P008_3_4_right_016.jpg,P005_front_036.jpg,0.100042
+edgeface,impostor,P008,P006,3-4 Right,Front,P008_3_4_right_016.jpg,P006_front_037.jpg,0.080142
+edgeface,impostor,P005,P006,3-4 Right,3-4 Right,P005_3_4_right_017.jpg,P006_3_4_right_018.jpg,-0.156868
+edgeface,impostor,P005,P007,3-4 Right,3-4 Right,P005_3_4_right_017.jpg,P007_3_4_right_019.jpg,0.13412
+edgeface,impostor,P005,P009,3-4 Right,From Top,P005_3_4_right_017.jpg,P009_from_top_022.jpg,0.153378
+edgeface,impostor,P005,P003,3-4 Right,From Top,P005_3_4_right_017.jpg,P003_from_top_023.jpg,0.278703
+edgeface,impostor,P005,P004,3-4 Right,From Top,P005_3_4_right_017.jpg,P004_from_top_024.jpg,0.044568
+edgeface,impostor,P005,P008,3-4 Right,From Top,P005_3_4_right_017.jpg,P008_from_top_025.jpg,-0.044033
+edgeface,genuine,P005,P005,3-4 Right,From Top,P005_3_4_right_017.jpg,P005_from_top_026.jpg,0.368337
+edgeface,impostor,P005,P006,3-4 Right,From Top,P005_3_4_right_017.jpg,P006_from_top_027.jpg,-0.097083
+edgeface,impostor,P005,P007,3-4 Right,From Top,P005_3_4_right_017.jpg,P007_from_top_028.jpg,-0.031225
+edgeface,impostor,P005,P001,3-4 Right,Front,P005_3_4_right_017.jpg,P001_front_029.jpg,0.115565
+edgeface,impostor,P005,P002,3-4 Right,Front,P005_3_4_right_017.jpg,P002_front_030.jpg,0.104207
+edgeface,impostor,P005,P007,3-4 Right,Front,P005_3_4_right_017.jpg,P007_front_031.jpg,0.032811
+edgeface,impostor,P005,P009,3-4 Right,Front,P005_3_4_right_017.jpg,P009_front_032.jpg,0.185823
+edgeface,impostor,P005,P003,3-4 Right,Front,P005_3_4_right_017.jpg,P003_front_033.jpg,0.250795
+edgeface,impostor,P005,P004,3-4 Right,Front,P005_3_4_right_017.jpg,P004_front_034.jpg,-0.064419
+edgeface,impostor,P005,P008,3-4 Right,Front,P005_3_4_right_017.jpg,P008_front_035.jpg,0.070106
+edgeface,genuine,P005,P005,3-4 Right,Front,P005_3_4_right_017.jpg,P005_front_036.jpg,0.673724
+edgeface,impostor,P005,P006,3-4 Right,Front,P005_3_4_right_017.jpg,P006_front_037.jpg,-0.036718
+edgeface,impostor,P006,P007,3-4 Right,3-4 Right,P006_3_4_right_018.jpg,P007_3_4_right_019.jpg,-0.098479
+edgeface,impostor,P006,P009,3-4 Right,From Top,P006_3_4_right_018.jpg,P009_from_top_022.jpg,0.055517
+edgeface,impostor,P006,P003,3-4 Right,From Top,P006_3_4_right_018.jpg,P003_from_top_023.jpg,0.130489
+edgeface,impostor,P006,P004,3-4 Right,From Top,P006_3_4_right_018.jpg,P004_from_top_024.jpg,0.022775
+edgeface,impostor,P006,P008,3-4 Right,From Top,P006_3_4_right_018.jpg,P008_from_top_025.jpg,0.134398
+edgeface,impostor,P006,P005,3-4 Right,From Top,P006_3_4_right_018.jpg,P005_from_top_026.jpg,0.0336
+edgeface,genuine,P006,P006,3-4 Right,From Top,P006_3_4_right_018.jpg,P006_from_top_027.jpg,0.504063
+edgeface,impostor,P006,P007,3-4 Right,From Top,P006_3_4_right_018.jpg,P007_from_top_028.jpg,0.104652
+edgeface,impostor,P006,P001,3-4 Right,Front,P006_3_4_right_018.jpg,P001_front_029.jpg,0.137455
+edgeface,impostor,P006,P002,3-4 Right,Front,P006_3_4_right_018.jpg,P002_front_030.jpg,0.149382
+edgeface,impostor,P006,P007,3-4 Right,Front,P006_3_4_right_018.jpg,P007_front_031.jpg,-0.039548
+edgeface,impostor,P006,P009,3-4 Right,Front,P006_3_4_right_018.jpg,P009_front_032.jpg,-0.074068
+edgeface,impostor,P006,P003,3-4 Right,Front,P006_3_4_right_018.jpg,P003_front_033.jpg,0.027531
+edgeface,impostor,P006,P004,3-4 Right,Front,P006_3_4_right_018.jpg,P004_front_034.jpg,-0.024623
+edgeface,impostor,P006,P008,3-4 Right,Front,P006_3_4_right_018.jpg,P008_front_035.jpg,-0.118627
+edgeface,impostor,P006,P005,3-4 Right,Front,P006_3_4_right_018.jpg,P005_front_036.jpg,-0.114898
+edgeface,genuine,P006,P006,3-4 Right,Front,P006_3_4_right_018.jpg,P006_front_037.jpg,0.789338
+edgeface,impostor,P007,P009,3-4 Right,From Top,P007_3_4_right_019.jpg,P009_from_top_022.jpg,0.075791
+edgeface,impostor,P007,P003,3-4 Right,From Top,P007_3_4_right_019.jpg,P003_from_top_023.jpg,0.132606
+edgeface,impostor,P007,P004,3-4 Right,From Top,P007_3_4_right_019.jpg,P004_from_top_024.jpg,0.073206
+edgeface,impostor,P007,P008,3-4 Right,From Top,P007_3_4_right_019.jpg,P008_from_top_025.jpg,0.058986
+edgeface,impostor,P007,P005,3-4 Right,From Top,P007_3_4_right_019.jpg,P005_from_top_026.jpg,0.023551
+edgeface,impostor,P007,P006,3-4 Right,From Top,P007_3_4_right_019.jpg,P006_from_top_027.jpg,-0.087834
+edgeface,genuine,P007,P007,3-4 Right,From Top,P007_3_4_right_019.jpg,P007_from_top_028.jpg,0.202197
+edgeface,impostor,P007,P001,3-4 Right,Front,P007_3_4_right_019.jpg,P001_front_029.jpg,-0.125971
+edgeface,impostor,P007,P002,3-4 Right,Front,P007_3_4_right_019.jpg,P002_front_030.jpg,0.04969
+edgeface,genuine,P007,P007,3-4 Right,Front,P007_3_4_right_019.jpg,P007_front_031.jpg,0.787197
+edgeface,impostor,P007,P009,3-4 Right,Front,P007_3_4_right_019.jpg,P009_front_032.jpg,-0.169986
+edgeface,impostor,P007,P003,3-4 Right,Front,P007_3_4_right_019.jpg,P003_front_033.jpg,0.12429
+edgeface,impostor,P007,P004,3-4 Right,Front,P007_3_4_right_019.jpg,P004_front_034.jpg,0.035242
+edgeface,impostor,P007,P008,3-4 Right,Front,P007_3_4_right_019.jpg,P008_front_035.jpg,-0.006953
+edgeface,impostor,P007,P005,3-4 Right,Front,P007_3_4_right_019.jpg,P005_front_036.jpg,0.153785
+edgeface,impostor,P007,P006,3-4 Right,Front,P007_3_4_right_019.jpg,P006_front_037.jpg,-0.028754
+edgeface,impostor,P009,P003,From Top,From Top,P009_from_top_022.jpg,P003_from_top_023.jpg,0.131318
+edgeface,impostor,P009,P004,From Top,From Top,P009_from_top_022.jpg,P004_from_top_024.jpg,0.076354
+edgeface,impostor,P009,P008,From Top,From Top,P009_from_top_022.jpg,P008_from_top_025.jpg,-0.046896
+edgeface,impostor,P009,P005,From Top,From Top,P009_from_top_022.jpg,P005_from_top_026.jpg,0.272721
+edgeface,impostor,P009,P006,From Top,From Top,P009_from_top_022.jpg,P006_from_top_027.jpg,0.148403
+edgeface,impostor,P009,P007,From Top,From Top,P009_from_top_022.jpg,P007_from_top_028.jpg,0.056059
+edgeface,impostor,P009,P001,From Top,Front,P009_from_top_022.jpg,P001_front_029.jpg,0.246517
+edgeface,impostor,P009,P002,From Top,Front,P009_from_top_022.jpg,P002_front_030.jpg,-0.023303
+edgeface,impostor,P009,P007,From Top,Front,P009_from_top_022.jpg,P007_front_031.jpg,-0.024814
+edgeface,genuine,P009,P009,From Top,Front,P009_from_top_022.jpg,P009_front_032.jpg,0.482806
+edgeface,impostor,P009,P003,From Top,Front,P009_from_top_022.jpg,P003_front_033.jpg,-0.026946
+edgeface,impostor,P009,P004,From Top,Front,P009_from_top_022.jpg,P004_front_034.jpg,-0.052568
+edgeface,impostor,P009,P008,From Top,Front,P009_from_top_022.jpg,P008_front_035.jpg,-0.090043
+edgeface,impostor,P009,P005,From Top,Front,P009_from_top_022.jpg,P005_front_036.jpg,0.212956
+edgeface,impostor,P009,P006,From Top,Front,P009_from_top_022.jpg,P006_front_037.jpg,0.121121
+edgeface,impostor,P003,P004,From Top,From Top,P003_from_top_023.jpg,P004_from_top_024.jpg,0.239468
+edgeface,impostor,P003,P008,From Top,From Top,P003_from_top_023.jpg,P008_from_top_025.jpg,0.112416
+edgeface,impostor,P003,P005,From Top,From Top,P003_from_top_023.jpg,P005_from_top_026.jpg,0.119111
+edgeface,impostor,P003,P006,From Top,From Top,P003_from_top_023.jpg,P006_from_top_027.jpg,0.161771
+edgeface,impostor,P003,P007,From Top,From Top,P003_from_top_023.jpg,P007_from_top_028.jpg,0.242447
+edgeface,impostor,P003,P001,From Top,Front,P003_from_top_023.jpg,P001_front_029.jpg,0.150081
+edgeface,impostor,P003,P002,From Top,Front,P003_from_top_023.jpg,P002_front_030.jpg,0.132952
+edgeface,impostor,P003,P007,From Top,Front,P003_from_top_023.jpg,P007_front_031.jpg,0.142077
+edgeface,impostor,P003,P009,From Top,Front,P003_from_top_023.jpg,P009_front_032.jpg,0.170972
+edgeface,genuine,P003,P003,From Top,Front,P003_from_top_023.jpg,P003_front_033.jpg,0.690667
+edgeface,impostor,P003,P004,From Top,Front,P003_from_top_023.jpg,P004_front_034.jpg,0.19118
+edgeface,impostor,P003,P008,From Top,Front,P003_from_top_023.jpg,P008_front_035.jpg,0.227652
+edgeface,impostor,P003,P005,From Top,Front,P003_from_top_023.jpg,P005_front_036.jpg,0.275451
+edgeface,impostor,P003,P006,From Top,Front,P003_from_top_023.jpg,P006_front_037.jpg,0.228847
+edgeface,impostor,P004,P008,From Top,From Top,P004_from_top_024.jpg,P008_from_top_025.jpg,0.355576
+edgeface,impostor,P004,P005,From Top,From Top,P004_from_top_024.jpg,P005_from_top_026.jpg,0.057915
+edgeface,impostor,P004,P006,From Top,From Top,P004_from_top_024.jpg,P006_from_top_027.jpg,-0.05516
+edgeface,impostor,P004,P007,From Top,From Top,P004_from_top_024.jpg,P007_from_top_028.jpg,0.208228
+edgeface,impostor,P004,P001,From Top,Front,P004_from_top_024.jpg,P001_front_029.jpg,-0.028472
+edgeface,impostor,P004,P002,From Top,Front,P004_from_top_024.jpg,P002_front_030.jpg,0.027556
+edgeface,impostor,P004,P007,From Top,Front,P004_from_top_024.jpg,P007_front_031.jpg,0.009542
+edgeface,impostor,P004,P009,From Top,Front,P004_from_top_024.jpg,P009_front_032.jpg,-0.00774
+edgeface,impostor,P004,P003,From Top,Front,P004_from_top_024.jpg,P003_front_033.jpg,0.122612
+edgeface,genuine,P004,P004,From Top,Front,P004_from_top_024.jpg,P004_front_034.jpg,0.354754
+edgeface,impostor,P004,P008,From Top,Front,P004_from_top_024.jpg,P008_front_035.jpg,0.274071
+edgeface,impostor,P004,P005,From Top,Front,P004_from_top_024.jpg,P005_front_036.jpg,0.078422
+edgeface,impostor,P004,P006,From Top,Front,P004_from_top_024.jpg,P006_front_037.jpg,0.127422
+edgeface,impostor,P008,P005,From Top,From Top,P008_from_top_025.jpg,P005_from_top_026.jpg,0.018795
+edgeface,impostor,P008,P006,From Top,From Top,P008_from_top_025.jpg,P006_from_top_027.jpg,0.089739
+edgeface,impostor,P008,P007,From Top,From Top,P008_from_top_025.jpg,P007_from_top_028.jpg,0.402721
+edgeface,impostor,P008,P001,From Top,Front,P008_from_top_025.jpg,P001_front_029.jpg,0.006373
+edgeface,impostor,P008,P002,From Top,Front,P008_from_top_025.jpg,P002_front_030.jpg,0.027146
+edgeface,impostor,P008,P007,From Top,Front,P008_from_top_025.jpg,P007_front_031.jpg,-0.005339
+edgeface,impostor,P008,P009,From Top,Front,P008_from_top_025.jpg,P009_front_032.jpg,0.004255
+edgeface,impostor,P008,P003,From Top,Front,P008_from_top_025.jpg,P003_front_033.jpg,0.049214
+edgeface,impostor,P008,P004,From Top,Front,P008_from_top_025.jpg,P004_front_034.jpg,0.128777
+edgeface,genuine,P008,P008,From Top,Front,P008_from_top_025.jpg,P008_front_035.jpg,0.437221
+edgeface,impostor,P008,P005,From Top,Front,P008_from_top_025.jpg,P005_front_036.jpg,0.008898
+edgeface,impostor,P008,P006,From Top,Front,P008_from_top_025.jpg,P006_front_037.jpg,0.105965
+edgeface,impostor,P005,P006,From Top,From Top,P005_from_top_026.jpg,P006_from_top_027.jpg,0.022495
+edgeface,impostor,P005,P007,From Top,From Top,P005_from_top_026.jpg,P007_from_top_028.jpg,0.17214
+edgeface,impostor,P005,P001,From Top,Front,P005_from_top_026.jpg,P001_front_029.jpg,0.119071
+edgeface,impostor,P005,P002,From Top,Front,P005_from_top_026.jpg,P002_front_030.jpg,0.038814
+edgeface,impostor,P005,P007,From Top,Front,P005_from_top_026.jpg,P007_front_031.jpg,-0.011565
+edgeface,impostor,P005,P009,From Top,Front,P005_from_top_026.jpg,P009_front_032.jpg,0.199128
+edgeface,impostor,P005,P003,From Top,Front,P005_from_top_026.jpg,P003_front_033.jpg,0.017787
+edgeface,impostor,P005,P004,From Top,Front,P005_from_top_026.jpg,P004_front_034.jpg,-0.023595
+edgeface,impostor,P005,P008,From Top,Front,P005_from_top_026.jpg,P008_front_035.jpg,-0.083383
+edgeface,genuine,P005,P005,From Top,Front,P005_from_top_026.jpg,P005_front_036.jpg,0.210343
+edgeface,impostor,P005,P006,From Top,Front,P005_from_top_026.jpg,P006_front_037.jpg,-0.03139
+edgeface,impostor,P006,P007,From Top,From Top,P006_from_top_027.jpg,P007_from_top_028.jpg,0.20839
+edgeface,impostor,P006,P001,From Top,Front,P006_from_top_027.jpg,P001_front_029.jpg,0.205251
+edgeface,impostor,P006,P002,From Top,Front,P006_from_top_027.jpg,P002_front_030.jpg,0.177167
+edgeface,impostor,P006,P007,From Top,Front,P006_from_top_027.jpg,P007_front_031.jpg,-0.027066
+edgeface,impostor,P006,P009,From Top,Front,P006_from_top_027.jpg,P009_front_032.jpg,0.076338
+edgeface,impostor,P006,P003,From Top,Front,P006_from_top_027.jpg,P003_front_033.jpg,0.034539
+edgeface,impostor,P006,P004,From Top,Front,P006_from_top_027.jpg,P004_front_034.jpg,-0.154191
+edgeface,impostor,P006,P008,From Top,Front,P006_from_top_027.jpg,P008_front_035.jpg,-0.04461
+edgeface,impostor,P006,P005,From Top,Front,P006_from_top_027.jpg,P005_front_036.jpg,-0.037274
+edgeface,genuine,P006,P006,From Top,Front,P006_from_top_027.jpg,P006_front_037.jpg,0.507364
+edgeface,impostor,P007,P001,From Top,Front,P007_from_top_028.jpg,P001_front_029.jpg,-0.039247
+edgeface,impostor,P007,P002,From Top,Front,P007_from_top_028.jpg,P002_front_030.jpg,-0.028363
+edgeface,genuine,P007,P007,From Top,Front,P007_from_top_028.jpg,P007_front_031.jpg,0.308048
+edgeface,impostor,P007,P009,From Top,Front,P007_from_top_028.jpg,P009_front_032.jpg,-0.06535
+edgeface,impostor,P007,P003,From Top,Front,P007_from_top_028.jpg,P003_front_033.jpg,0.08472
+edgeface,impostor,P007,P004,From Top,Front,P007_from_top_028.jpg,P004_front_034.jpg,0.066805
+edgeface,impostor,P007,P008,From Top,Front,P007_from_top_028.jpg,P008_front_035.jpg,0.282589
+edgeface,impostor,P007,P005,From Top,Front,P007_from_top_028.jpg,P005_front_036.jpg,-0.002995
+edgeface,impostor,P007,P006,From Top,Front,P007_from_top_028.jpg,P006_front_037.jpg,0.07697
+edgeface,impostor,P001,P002,Front,Front,P001_front_029.jpg,P002_front_030.jpg,0.24008
+edgeface,impostor,P001,P007,Front,Front,P001_front_029.jpg,P007_front_031.jpg,-0.185395
+edgeface,impostor,P001,P009,Front,Front,P001_front_029.jpg,P009_front_032.jpg,0.280576
+edgeface,impostor,P001,P003,Front,Front,P001_front_029.jpg,P003_front_033.jpg,0.049456
+edgeface,impostor,P001,P004,Front,Front,P001_front_029.jpg,P004_front_034.jpg,-0.036807
+edgeface,impostor,P001,P008,Front,Front,P001_front_029.jpg,P008_front_035.jpg,0.065435
+edgeface,impostor,P001,P005,Front,Front,P001_front_029.jpg,P005_front_036.jpg,0.0706
+edgeface,impostor,P001,P006,Front,Front,P001_front_029.jpg,P006_front_037.jpg,0.207849
+edgeface,impostor,P002,P007,Front,Front,P002_front_030.jpg,P007_front_031.jpg,0.107634
+edgeface,impostor,P002,P009,Front,Front,P002_front_030.jpg,P009_front_032.jpg,0.087945
+edgeface,impostor,P002,P003,Front,Front,P002_front_030.jpg,P003_front_033.jpg,0.115222
+edgeface,impostor,P002,P004,Front,Front,P002_front_030.jpg,P004_front_034.jpg,0.296516
+edgeface,impostor,P002,P008,Front,Front,P002_front_030.jpg,P008_front_035.jpg,0.149627
+edgeface,impostor,P002,P005,Front,Front,P002_front_030.jpg,P005_front_036.jpg,0.115935
+edgeface,impostor,P002,P006,Front,Front,P002_front_030.jpg,P006_front_037.jpg,0.196585
+edgeface,impostor,P007,P009,Front,Front,P007_front_031.jpg,P009_front_032.jpg,-0.175076
+edgeface,impostor,P007,P003,Front,Front,P007_front_031.jpg,P003_front_033.jpg,0.104569
+edgeface,impostor,P007,P004,Front,Front,P007_front_031.jpg,P004_front_034.jpg,0.001269
+edgeface,impostor,P007,P008,Front,Front,P007_front_031.jpg,P008_front_035.jpg,-0.016698
+edgeface,impostor,P007,P005,Front,Front,P007_front_031.jpg,P005_front_036.jpg,0.057357
+edgeface,impostor,P007,P006,Front,Front,P007_front_031.jpg,P006_front_037.jpg,0.010689
+edgeface,impostor,P009,P003,Front,Front,P009_front_032.jpg,P003_front_033.jpg,0.191144
+edgeface,impostor,P009,P004,Front,Front,P009_front_032.jpg,P004_front_034.jpg,0.12613
+edgeface,impostor,P009,P008,Front,Front,P009_front_032.jpg,P008_front_035.jpg,0.085338
+edgeface,impostor,P009,P005,Front,Front,P009_front_032.jpg,P005_front_036.jpg,0.169357
+edgeface,impostor,P009,P006,Front,Front,P009_front_032.jpg,P006_front_037.jpg,-0.017253
+edgeface,impostor,P003,P004,Front,Front,P003_front_033.jpg,P004_front_034.jpg,0.348157
+edgeface,impostor,P003,P008,Front,Front,P003_front_033.jpg,P008_front_035.jpg,0.226094
+edgeface,impostor,P003,P005,Front,Front,P003_front_033.jpg,P005_front_036.jpg,0.285725
+edgeface,impostor,P003,P006,Front,Front,P003_front_033.jpg,P006_front_037.jpg,0.148065
+edgeface,impostor,P004,P008,Front,Front,P004_front_034.jpg,P008_front_035.jpg,0.363643
+edgeface,impostor,P004,P005,Front,Front,P004_front_034.jpg,P005_front_036.jpg,0.100422
+edgeface,impostor,P004,P006,Front,Front,P004_front_034.jpg,P006_front_037.jpg,0.026612
+edgeface,impostor,P008,P005,Front,Front,P008_front_035.jpg,P005_front_036.jpg,0.095266
+edgeface,impostor,P008,P006,Front,Front,P008_front_035.jpg,P006_front_037.jpg,-0.047581
+edgeface,impostor,P005,P006,Front,Front,P005_front_036.jpg,P006_front_037.jpg,-0.020979

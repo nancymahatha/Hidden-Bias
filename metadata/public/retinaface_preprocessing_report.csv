@@ -1,0 +1,37 @@
+row_number,participant_id,angle,source_file,face_count,confidence,status,reason,output_file
+2,P001,3-4 Left,file_09c0665ff26d.jpeg,1,0.9997,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P001_3_4_left_002.jpg
+3,P002,3-4 Left,file_1642ec74d61d.jpg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P002_3_4_left_003.jpg
+4,P009,3-4 Left,file_1888e0abdffa.jpg,1,0.9994,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P009_3_4_left_004.jpg
+5,P003,3-4 Left,file_296fcc5a91c9.jpg,1,0.9991,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P003_3_4_left_005.jpg
+6,P004,3-4 Left,file_4f34afdc226e.jpg,1,0.9994,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P004_3_4_left_006.jpg
+7,P008,3-4 Left,file_b1bbc44e8c46.jpg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P008_3_4_left_007.jpg
+8,P005,3-4 Left,file_52e75e7a7a71.jpg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P005_3_4_left_008.jpg
+9,P006,3-4 Left,file_7a3f4777d33a.jpeg,1,0.999,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P006_3_4_left_009.jpg
+10,P007,3-4 Left,file_1fc7fc2e26c4.jpeg,1,0.9993,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P007_3_4_left_010.jpg
+11,P001,3-4 Right,file_f5a9f8b8f542.jpeg,1,0.9998,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P001_3_4_right_011.jpg
+12,P002,3-4 Right,file_98af41148389.jpg,1,0.9997,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P002_3_4_right_012.jpg
+13,P009,3-4 Right,file_811b8d763a9e.jpg,1,0.9989,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P009_3_4_right_013.jpg
+14,P003,3-4 Right,file_ca7f6b2d91c7.jpg,1,0.9992,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P003_3_4_right_014.jpg
+15,P004,3-4 Right,file_7aa333b9c8fc.jpg,1,0.9992,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P004_3_4_right_015.jpg
+16,P008,3-4 Right,file_f17e723d5cda.jpg,1,0.9998,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P008_3_4_right_016.jpg
+17,P005,3-4 Right,file_87d22a3bf833.jpg,1,0.9998,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P005_3_4_right_017.jpg
+18,P006,3-4 Right,file_658793a8544c.jpeg,1,0.9989,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P006_3_4_right_018.jpg
+19,P007,3-4 Right,file_5956c51ad778.jpeg,1,0.999,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P007_3_4_right_019.jpg
+20,P002,From Top,file_3322a8fd7415.jpg,0,,review,no_face_detected,
+21,P001,From Top,file_aa736ed3d06e.jpeg,0,,review,no_face_detected,
+22,P009,From Top,file_739c79c12004.jpg,1,0.9974,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P009_from_top_022.jpg
+23,P003,From Top,file_47fdf55e11a9.jpg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P003_from_top_023.jpg
+24,P004,From Top,file_51a0515cf7f2.jpg,1,0.9995,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P004_from_top_024.jpg
+25,P008,From Top,file_ffb24185e14c.jpg,1,0.9997,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P008_from_top_025.jpg
+26,P005,From Top,file_261424f2782e.jpg,1,0.9872,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P005_from_top_026.jpg
+27,P006,From Top,file_c51244abf498.jpeg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P006_from_top_027.jpg
+28,P007,From Top,file_ea453b821b03.jpeg,1,0.998,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P007_from_top_028.jpg
+29,P001,Front,file_2ab9c260bf92.jpeg,1,0.9989,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P001_front_029.jpg
+30,P002,Front,file_e6d35a2118b2.jpg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P002_front_030.jpg
+31,P007,Front,file_d9c48b45fc4d.jpeg,1,0.999,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P007_front_031.jpg
+32,P009,Front,file_a84cc7f7f7cd.jpg,1,0.9968,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P009_front_032.jpg
+33,P003,Front,file_dffc4257feab.jpg,1,0.9991,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P003_front_033.jpg
+34,P004,Front,file_a1f8b3651fdb.jpg,1,0.9996,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P004_front_034.jpg
+35,P008,Front,file_91f53886dcca.jpg,1,0.9992,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P008_front_035.jpg
+36,P005,Front,file_3f5ee8e99771.jpg,1,0.9989,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P005_front_036.jpg
+37,P006,Front,file_ca3563650c93.jpeg,1,0.9991,aligned,retinaface_detected_and_aligned,data\processed\retinaface_aligned\P006_front_037.jpg

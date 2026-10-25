@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# Biometric data - NEVER commit or push.
+#
+# data/ holds photographs of real, identifiable participants. models/ holds
+# large pretrained weights. results/*.npz holds facial embeddings, which are
+# biometric templates in their own right. None of this belongs in a git
+# repository, public or private.
+# ---------------------------------------------------------------------------
+data/
+models/
+results/*.npz
+third_party/*/checkpoints/
+
+# ---------------------------------------------------------------------------
+# Participant metadata.
+#
+# The top-level metadata CSVs contain the original Google Form filenames, which
+# include participants' real names (e.g. "... - Firstname Lastname.jpeg") next to
+# their participant IDs. Publishing them would de-anonymise the dataset.
+# Commit the sanitised copies in metadata/public/ instead - regenerate them with
+#   python src/sanitise_metadata.py
+# ---------------------------------------------------------------------------
+metadata/*.csv
+metadata/*.xlsx
+
+# ---------------------------------------------------------------------------
+# Environments and caches
+# ---------------------------------------------------------------------------
+.torchenv/
+.venv/
+.retinaenv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Agent/workspace scratch and editor noise
+# ---------------------------------------------------------------------------
+.workbuddy-ai/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Archives and raw downloads
+# ---------------------------------------------------------------------------
+*.zip
+*.7z
+*.tar.gz

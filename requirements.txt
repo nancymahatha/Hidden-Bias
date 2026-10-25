@@ -1,0 +1,18 @@
+# Core numerics
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+
+# Deep learning / pretrained models
+torch==2.14.0
+timm==1.0.30
+onnxruntime==1.30.0
+insightface==2.0
+
+# Image I/O and plotting
+opencv-python==5.0.0
+pillow==12.3.0
+matplotlib==3.11.2
+
+# Excel annotation sheet
+openpyxl==3.1.5

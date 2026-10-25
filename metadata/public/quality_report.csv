@@ -1,0 +1,37 @@
+participant_id,angle,face_count,brightness,blur_score,status
+P001,3-4 Left,2,146.02,63.69,review
+P002,3-4 Left,3,138.05,10.61,review
+P009,3-4 Left,1,118.4,30.41,review
+P003,3-4 Left,4,135.6,5.87,review
+P004,3-4 Left,4,137.69,77.44,review
+P008,3-4 Left,0,159.9,66.35,review
+P005,3-4 Left,0,56.57,6.82,review
+P006,3-4 Left,2,98.47,86.9,review
+P007,3-4 Left,1,154.74,16.5,review
+P001,3-4 Right,0,131.41,51.16,review
+P002,3-4 Right,4,140.49,11.52,review
+P009,3-4 Right,3,112.51,32.59,review
+P003,3-4 Right,2,143.81,3.71,review
+P004,3-4 Right,1,143.38,63.19,usable
+P008,3-4 Right,1,169.18,21.01,review
+P005,3-4 Right,1,63.07,7.32,review
+P006,3-4 Right,2,98.47,64.69,review
+P007,3-4 Right,1,155.66,18.05,review
+P002,From Top,1,99.36,6.23,review
+P001,From Top,2,112.88,24.19,review
+P009,From Top,1,97.2,34.47,review
+P003,From Top,5,146.9,3.2,review
+P004,From Top,7,108.1,128.77,review
+P008,From Top,2,163.51,61.44,review
+P005,From Top,0,62.07,9.01,review
+P006,From Top,3,68.62,57.16,review
+P007,From Top,1,135.65,36.15,review
+P001,Front,1,142.5,36.63,review
+P002,Front,2,152.17,8.02,review
+P007,Front,1,156.0,15.9,review
+P009,Front,1,122.96,34.08,review
+P003,Front,2,145.3,3.6,review
+P004,Front,2,118.83,82.23,review
+P008,Front,1,163.35,69.11,usable
+P005,Front,1,63.64,6.78,review
+P006,Front,4,97.55,111.03,review

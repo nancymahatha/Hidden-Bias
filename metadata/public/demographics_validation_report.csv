@@ -1,0 +1,3 @@
+participant_id,field,severity,message
+<form>,<blank>,info,41 reserved row(s) had no demographic content and were skipped (not treated as errors)
+<form>,<unmatched>,info,"ignored columns: images_in_dataset, angles_collected"

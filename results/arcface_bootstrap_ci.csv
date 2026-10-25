@@ -1,0 +1,9 @@
+model,method,metric,point_estimate,bootstrap_mean,bootstrap_std,ci_low_2.5pct,ci_high_97.5pct,n_boot,n_boot_requested
+arcface,pair,eer,0.062439,0.052331,0.017914,0.020163,0.083577,2000,2000
+arcface,pair,tar_at_fmr_1pct,0.895833,0.889917,0.051998,0.770833,0.979167,2000,2000
+arcface,pair,tar_at_fmr_0.1pct,0.8125,0.819667,0.062016,0.6875,0.9375,2000,2000
+arcface,pair,roc_auc,0.993868,0.993947,0.002784,0.987695,0.998376,2000,2000
+arcface,subject,eer,0.062439,0.046152,0.027493,0.000947,0.11449,2000,2000
+arcface,subject,tar_at_fmr_1pct,0.895833,0.884948,0.078452,0.705882,1.0,2000,2000
+arcface,subject,tar_at_fmr_0.1pct,0.8125,0.842211,0.087506,0.666667,1.0,2000,2000
+arcface,subject,roc_auc,0.993868,0.993989,0.005386,0.979819,0.999959,2000,2000
