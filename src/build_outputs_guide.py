@@ -27,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS = PROJECT_ROOT / "results"
 METADATA = PROJECT_ROOT / "metadata"
 PUBLIC = METADATA / "public"
+DEMO = RESULTS / "_demo"
 OUTPUT = PROJECT_ROOT / "OUTPUTS_GUIDE.html"
 
 MODEL_LABEL = {"arcface": "ArcFace", "adaface": "AdaFace", "edgeface": "EdgeFace"}
@@ -386,7 +387,7 @@ any region causes demographic bias. It only shows which regions the model uses.<
 def fairness_matrix() -> str:
     """Compact overview of every fairness run."""
     rows = []
-    for path in sorted(RESULTS.glob("fairness_*_groups.csv")):
+    for path in sorted((DEMO).glob("fairness_*_groups.csv")):
         stem = path.stem  # fairness_<model>_<attribute>_DEMO_groups
         parts = stem.split("_")
         if len(parts) < 4:
@@ -399,12 +400,12 @@ def fairness_matrix() -> str:
         n_groups = len(group_rows)
 
         disparity, _ = read_csv(
-            RESULTS / f"fairness_{model}_{attribute}_DEMO_disparity.csv"
+            DEMO / f"fairness_{model}_{attribute}_DEMO_disparity.csv"
         )
         gap = ci = ""
         if disparity:
             d_header, d_rows = read_csv(
-                RESULTS / f"fairness_{model}_{attribute}_DEMO_disparity.csv"
+                DEMO / f"fairness_{model}_{attribute}_DEMO_disparity.csv"
             )
             d_index = {name: position for position, name in enumerate(d_header)}
             for row in d_rows:
@@ -416,7 +417,7 @@ def fairness_matrix() -> str:
                     break
 
         perm_header, perm_rows = read_csv(
-            RESULTS / f"fairness_{model}_{attribute}_DEMO_permutation.csv"
+            DEMO / f"fairness_{model}_{attribute}_DEMO_permutation.csv"
         )
         p_value = ""
         if perm_header and perm_rows:
@@ -466,49 +467,49 @@ eleven runs have the same shape.</p>
 <ul class="files">
 """
     body += file_line(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_groups.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_groups.csv",
         "One row per group: how many participants and pairs, and the full metric set.",
     )
     body += file_line(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_disparity.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_disparity.csv",
         "The gaps between groups, each with a confidence interval.",
     )
     body += file_line(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_effects.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_effects.csv",
         "Pairwise effect sizes on genuine scores, with Holm-corrected p-values.",
     )
     body += file_line(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_permutation.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_permutation.csv",
         "Permutation test: is the gap bigger than chance relabelling would produce?",
     )
     body += "</ul>"
 
     body += table_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_groups.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_groups.csv",
         "1. Per-group metrics",
     )
     body += image_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_tar.png",
+        DEMO / "fairness_arcface_ethnicity_DEMO_tar.png",
         "TAR per group under two threshold policies.",
     )
     body += image_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_distributions.png",
+        DEMO / "fairness_arcface_ethnicity_DEMO_distributions.png",
         "Genuine score distributions per group, with the global threshold marked.",
     )
     body += image_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_forest.png",
+        DEMO / "fairness_arcface_ethnicity_DEMO_forest.png",
         "Each group's deviation from the pooled average.",
     )
     body += table_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_disparity.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_disparity.csv",
         "2. Disparity between groups",
     )
     body += table_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_effects.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_effects.csv",
         "3. Pairwise effect sizes",
     )
     body += table_block(
-        RESULTS / "fairness_arcface_ethnicity_DEMO_permutation.csv",
+        DEMO / "fairness_arcface_ethnicity_DEMO_permutation.csv",
         "4. Permutation test",
     )
 
@@ -569,9 +570,15 @@ def stage_files() -> str:
     """Full index of every output, grouped by folder."""
     blocks = []
     for label, folder, note in (
-        ("metadata/", METADATA, "Participant metadata and processing reports."),
+        ("metadata/", METADATA, "Participant metadata and processing reports. Private."),
         ("metadata/public/", PUBLIC, "De-identified copies — safe to publish."),
-        ("results/", RESULTS, "All computed outputs."),
+        ("results/", RESULTS, "All computed outputs from the real dataset."),
+        (
+            "results/_demo/",
+            DEMO,
+            "Outputs from the synthetic-label validation run. Regenerate any time "
+            "with src/make_demo_demographics.py. Never report these.",
+        ),
     ):
         items = sorted(
             path

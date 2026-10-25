@@ -12,6 +12,15 @@ fairness across the population of Nepal.
 
 **Author:** Nancy Mahatha · **Type:** individual academic project · **Duration:** 7 weeks
 
+## Where to look
+
+| If you want to… | Open |
+|---|---|
+| understand what every script does and in what order | [`CODE_GUIDE.md`](CODE_GUIDE.md) |
+| understand what every *output* file contains | [`OUTPUTS_GUIDE.html`](OUTPUTS_GUIDE.html) (run `python src/build_outputs_guide.py --open`) |
+| see what each file in `results/` is | [`results/README.md`](results/README.md) |
+| know what is left to do | [`PROJECT_PLAN.md`](PROJECT_PLAN.md) |
+
 ---
 
 ## What is evaluated

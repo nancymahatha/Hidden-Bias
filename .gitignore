@@ -26,6 +26,7 @@ metadata/*.xlsx
 # ---------------------------------------------------------------------------
 # Synthetic demo outputs (code-validation only, never findings)
 # ---------------------------------------------------------------------------
+results/_demo/
 results/*_DEMO*
 metadata/participants_DEMO.csv
 
