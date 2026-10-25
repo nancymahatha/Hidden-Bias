@@ -29,6 +29,10 @@ metadata/*.xlsx
 results/*_DEMO*
 metadata/participants_DEMO.csv
 
+# Generated reading aid - rebuild with src/build_outputs_guide.py
+OUTPUTS_GUIDE.html
+FAIRNESS_REPORT.md
+
 # ---------------------------------------------------------------------------
 # Environments and caches
 # ---------------------------------------------------------------------------
