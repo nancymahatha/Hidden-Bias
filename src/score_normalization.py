@@ -197,8 +197,18 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
 
-    genuine = np.array([r["cosine_similarity"] for r in rows if r["pair_type"] == "genuine"])
-    impostor = np.array([r["cosine_similarity"] for r in rows if r["pair_type"] == "impostor"])
+    raw_genuine = np.array(
+        [r["raw_cosine_similarity"] for r in rows if r["pair_type"] == "genuine"]
+    )
+    raw_impostor = np.array(
+        [r["raw_cosine_similarity"] for r in rows if r["pair_type"] == "impostor"]
+    )
+    norm_genuine = np.array(
+        [r["cosine_similarity"] for r in rows if r["pair_type"] == "genuine"]
+    )
+    norm_impostor = np.array(
+        [r["cosine_similarity"] for r in rows if r["pair_type"] == "impostor"]
+    )
 
     print(f"Model: {args.model}   method: {args.method}")
     print(f"Images: {len(image_names)}   pairs: {len(rows)}")
@@ -207,13 +217,20 @@ def main():
     print(f"  mu    range {mu.min():+.4f} .. {mu.max():+.4f}   spread {mu.std():.4f}")
     print(f"  sigma range {sigma.min():.4f} .. {sigma.max():.4f}")
     print()
-    print("Score separation before / after:")
-    print(f"  raw        genuine {genuine.mean():+.4f}  impostor {impostor.mean():+.4f}")
+    print("Score separation before / after normalisation:")
     print(
-        f"  normalised genuine {genuine.mean():+.4f}  impostor {impostor.mean():+.4f}"
-        if args.method == "snorm"
-        else "  (znorm keeps a raw column for the un-normalised reference)"
+        f"  raw        genuine {raw_genuine.mean():+.4f}  "
+        f"impostor {raw_impostor.mean():+.4f}  "
+        f"gap {raw_genuine.mean() - raw_impostor.mean():.4f}"
     )
+    print(
+        f"  normalised genuine {norm_genuine.mean():+.4f}  "
+        f"impostor {norm_impostor.mean():+.4f}  "
+        f"gap {norm_genuine.mean() - norm_impostor.mean():.4f}"
+    )
+    print()
+    print("(normalised scores are in cohort standard deviations, so the scale")
+    print(" differs from raw cosine; compare the gaps, not the levels)")
     print()
     print(f"Saved: {output_file.name}, {stats_file.name}")
 

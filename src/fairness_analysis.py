@@ -131,6 +131,9 @@ EFFECT_COLUMNS = (
     "n_genuine_b",
     "genuine_mean_a",
     "genuine_mean_b",
+    "sd_a",
+    "sd_b",
+    "variance_ratio",
     "cohens_d",
     "cohens_d_raw",
     "cliffs_delta",
@@ -139,6 +142,7 @@ EFFECT_COLUMNS = (
     "mwu_p_holm",
     "magnitude",
     "direction",
+    "caution",
 )
 
 PALETTE = ("#2F6FB0", "#4E8A3E", "#A3442D", "#7A5AA6", "#B0762A", "#2E7F7A")
@@ -383,7 +387,7 @@ def summarise_gap(values, observed, best, worst, note=""):
     values = values[np.isfinite(values)]
     if len(values) < 10:
         return {
-            "value": observed,
+            "value": round(observed, 6),
             "ci_low": float("nan"),
             "ci_high": float("nan"),
             "ci_excludes_zero": "",
@@ -392,14 +396,13 @@ def summarise_gap(values, observed, best, worst, note=""):
             "note": (note + "; too few usable bootstrap replicates").strip("; "),
         }
     low, high = float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))
-    if note:
-        excludes = "yes" if (low > 0 or high < 0) else "no"
-    else:
-        excludes = ""
+    # A gap whose interval spans zero is inconclusive, and saying so explicitly
+    # stops a reader from treating a wide interval as a finding.
+    excludes = "yes" if (low > 0 or high < 0) else "no"
     return {
-        "value": observed,
-        "ci_low": low,
-        "ci_high": high,
+        "value": round(observed, 6),
+        "ci_low": round(low, 6),
+        "ci_high": round(high, 6),
         "ci_excludes_zero": excludes,
         "best_group": best,
         "worst_group": worst,
@@ -453,6 +456,42 @@ def magnitude_label(value):
     return "large"
 
 
+def cohen_magnitude(value):
+    """Conventional Cohen thresholds, used only to compare against Cliff's."""
+    magnitude = abs(value)
+    if not np.isfinite(magnitude):
+        return "n/a"
+    if magnitude < 0.2:
+        return "negligible"
+    if magnitude < 0.5:
+        return "small"
+    if magnitude < 0.8:
+        return "medium"
+    return "large"
+
+
+def effect_caution(d_value, delta_value, variance_ratio):
+    """Flag the case where the two effect sizes tell different stories.
+
+    Cohen's d divides the mean difference by a pooled SD, so it is inflated when
+    one group is much more variable than the other. Cliff's delta is rank based
+    and is unaffected. When they disagree, the rank-based measure is the more
+    honest one at small n - and the disagreement itself is informative, because
+    it means the groups differ in spread rather than in typical score.
+    """
+    if not (np.isfinite(d_value) and np.isfinite(delta_value)):
+        return ""
+    levels = {"negligible": 0, "small": 1, "medium": 2, "large": 3}
+    gap = abs(levels[cohen_magnitude(d_value)] - levels[magnitude_label(delta_value)])
+    if gap >= 1 and np.isfinite(variance_ratio) and variance_ratio >= 1.5:
+        return (
+            f"Cohen's d ({cohen_magnitude(d_value)}) and Cliff's delta "
+            f"({magnitude_label(delta_value)}) disagree; variance ratio "
+            f"{variance_ratio:.1f}x - trust the rank-based delta"
+        )
+    return ""
+
+
 def holm_adjust(p_values):
     """Holm-Bonferroni step-down adjustment."""
     count = len(p_values)
@@ -496,20 +535,23 @@ def permutation_test(
         return float("nan"), 0
 
     label_array = np.array([labels[person] for person in people])
-    sizes = [int(np.sum(label_array == group)) for group in eligible]
 
     counts = 0
     usable = 0
 
     for _ in range(n_perm):
-        # Shuffling labels and then taking consecutive blocks of participants
-        # produces a random partition with exactly the observed group sizes.
+        # Shuffling the label vector and then grouping participants by their
+        # shuffled label produces a random partition with exactly the observed
+        # group sizes. Slicing ``people`` by position instead would hand every
+        # permutation the *same* partition, making the test vacuous.
         shuffled = rng.permutation(label_array)
-        start = 0
         iteration = []
-        for group, size in zip(eligible, sizes):
-            members = people[start:start + size]
-            start += size
+        for group in eligible:
+            members = [
+                person
+                for person, label in zip(people, shuffled)
+                if label == group
+            ]
             genuine = collect(genuine_by_participant, members)
             cluster_keys = [
                 tuple(sorted((first, second)))
@@ -790,28 +832,37 @@ def run_attribute(
 
     disparity_rows = []
     if len(usable) >= 2:
-        for metric, direction in (
-            ("tar_at_global_thr", "max"),
-            ("tar_at_fmr_1pct", "max"),
-            ("fmr_at_global_thr", "max"),
-            ("eer", "max"),
+        # ``gap`` is always max - min (a spread). Which end is "best" depends on
+        # the metric: high TAR is good, high FMR/EER is bad.
+        for metric, higher_is_better in (
+            ("tar_at_global_thr", True),
+            ("tar_at_fmr_1pct", True),
+            ("fmr_at_global_thr", False),
+            ("eer", False),
         ):
             values = [(row[metric], row["group"]) for row in usable]
             values = [(value, group) for value, group in values if np.isfinite(value)]
             if len(values) < 2:
                 continue
-            if direction == "max":
-                worst = max(values)
-                best = min(values)
+            highest = max(values)
+            lowest = min(values)
+            observed = float(highest[0] - lowest[0])
+            if higher_is_better:
+                best_group, worst_group = highest[1], lowest[1]
             else:
-                worst = min(values)
-                best = max(values)
-            observed = float(worst[0] - best[0])
+                best_group, worst_group = lowest[1], highest[1]
+            tie_note = ""
+            if observed == 0:
+                # With no spread there is no best or worst group; naming one
+                # would be an artefact of sort order.
+                best_group = worst_group = ""
+                tie_note = "no spread: every group scored the same"
             summary = summarise_gap(
                 samples.get(f"gap_{metric}", np.array([])),
                 observed,
-                best[1],
-                worst[1],
+                best_group,
+                worst_group,
+                note=tie_note,
             )
             disparity_rows.append(
                 {
@@ -823,17 +874,13 @@ def run_attribute(
                 }
             )
 
-            if metric in {"tar_at_global_thr", "fmr_at_global_thr"} and max(
-                value for value, _ in values
-            ) > 0:
-                ratio = float(
-                    min(value for value, _ in values) / max(value for value, _ in values)
-                )
+            if metric in {"tar_at_global_thr", "fmr_at_global_thr"} and highest[0] > 0:
+                ratio = float(lowest[0] / highest[0])
                 ratio_summary = summarise_gap(
                     samples.get(f"ratio_{metric}", np.array([])),
                     ratio,
-                    best[1],
-                    worst[1],
+                    best_group,
+                    worst_group,
                     note="min/max; 0.80 is the conventional adverse-impact floor",
                 )
                 disparity_rows.append(
@@ -908,6 +955,12 @@ def run_attribute(
                 continue
             d_value, d_raw = cohens_d(scores_a, scores_b)
             delta, cles, p_value = cliffs_delta(scores_a, scores_b)
+            sd_a = float(np.std(scores_a, ddof=1)) if len(scores_a) > 1 else float("nan")
+            sd_b = float(np.std(scores_b, ddof=1)) if len(scores_b) > 1 else float("nan")
+            smallest_sd = min(sd_a, sd_b)
+            variance_ratio = (
+                max(sd_a, sd_b) / smallest_sd if smallest_sd > 0 else float("nan")
+            )
             effect_rows.append(
                 {
                     "model": model,
@@ -919,6 +972,11 @@ def run_attribute(
                     "n_genuine_b": len(scores_b),
                     "genuine_mean_a": round(float(np.mean(scores_a)), 4),
                     "genuine_mean_b": round(float(np.mean(scores_b)), 4),
+                    "sd_a": round(sd_a, 4),
+                    "sd_b": round(sd_b, 4),
+                    "variance_ratio": round(variance_ratio, 3)
+                    if np.isfinite(variance_ratio)
+                    else "",
                     "cohens_d": round(d_value, 4) if np.isfinite(d_value) else "",
                     "cohens_d_raw": round(d_raw, 4) if np.isfinite(d_raw) else "",
                     "cliffs_delta": round(delta, 4) if np.isfinite(delta) else "",
@@ -930,6 +988,7 @@ def run_attribute(
                     else f"{second} > {first}"
                     if np.isfinite(delta)
                     else "",
+                    "caution": effect_caution(d_value, delta, variance_ratio),
                 }
             )
 
@@ -1028,10 +1087,12 @@ def run_attribute(
                 if np.isfinite(row["ci_low"])
                 else "[n/a]"
             )
-            print(
-                f"    {row['metric']}: {row['value']:+.3f} {interval} "
-                f"({row['best_group']} best, {row['worst_group']} worst)"
+            groups_note = (
+                f" ({row['best_group']} best, {row['worst_group']} worst)"
+                if row["best_group"]
+                else " (no spread)"
             )
+            print(f"    {row['metric']}: {row['value']:+.3f} {interval}{groups_note}")
     if permutation_rows and permutation_rows[0]["p_value"] != "":
         print(
             f"    permutation p = {permutation_rows[0]['p_value']:.3f} "
