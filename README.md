@@ -2,7 +2,7 @@
 
 A controlled, feasibility-oriented fairness audit of three pretrained face
 verification models on a newly collected Nepali facial dataset spanning five
-self-identified ethnic groups: **Madhesi, Newar, Tharu, Tamang, Bahun**.
+self-identified ethnic groups: **Newar, Madheshi, Brahmin, Chettri, Tamang_Rai**.
 
 The project asks a narrow question: *do measurable demographic performance
 differences exist in pretrained face verification models on this sample, and are
@@ -16,8 +16,10 @@ fairness across the population of Nepal.
 
 | If you want to… | Open |
 |---|---|
+| read the findings | [`FAIRNESS_REPORT.md`](FAIRNESS_REPORT.md) |
+| annotate a new batch of photos | [`ANNOTATE.html`](ANNOTATE.html) |
 | understand what every script does and in what order | [`CODE_GUIDE.md`](CODE_GUIDE.md) |
-| understand what every *output* file contains | [`OUTPUTS_GUIDE.html`](OUTPUTS_GUIDE.html) (run `python src/build_outputs_guide.py --open`) |
+| understand what every *output* file contains | [`OUTPUTS_GUIDE.html`](OUTPUTS_GUIDE.html) (run `python src/build_outputs_guide.py`) |
 | see what each file in `results/` is | [`results/README.md`](results/README.md) |
 | know what is left to do | [`PROJECT_PLAN.md`](PROJECT_PLAN.md) |
 
@@ -50,9 +52,10 @@ detect -> align -> quality control -> embeddings -> pairs -> metrics -> fairness
 
 | Stage | Script | Output |
 |---|---|---|
-| Inventory | `src/create_inventory.py` | `metadata/image_inventory.csv` |
+| **Anonymise + file** | `src/materialise_dataset.py --apply` | `data/raw/extracted/<Angle>/P###_*.jpg` |
+| Inventory | `src/create_inventory.py --force` | `metadata/image_inventory.csv` |
 | Anonymised IDs | `src/assign_test_ids.py` | participant IDs `P001…` |
-| Detection + alignment | `src/preprocess_retinaface.py` | `data/processed/retinaface_aligned/` |
+| Detection + alignment | `src/preprocess_faces.py` | `data/processed/retinaface_aligned/` |
 | Quality control | `src/quality_check_aligned.py` | `metadata/aligned_quality_report.csv` |
 | Eligible manifest | `src/create_eligible_manifest.py` | `metadata/eligible_aligned_images.csv` |
 | Embeddings | `src/extract_embeddings.py --model <m>` | `results/<m>_embeddings.npz` |
@@ -67,12 +70,13 @@ Run everything with `bash run_all.sh`.
 
 | Stage | Script | Purpose |
 |---|---|---|
-| Annotate | `src/make_annotation_sheet.py` | builds the dropdown-validated `metadata/participants_annotation.xlsx` |
-| Merge | `src/merge_demographics.py --form <file>` | validates labels → `metadata/participants.csv` |
+| Annotate | `ANNOTATE.html` + `src/build_annotation_html.py` | self-contained page: photos, dropdowns, auto-numbered unique labels |
+| Import labels | `src/import_annotation.py --csv <export>` | validates labels → `metadata/participants.csv` |
 | Schema | `src/demographics.py` | single source of truth for allowed category values |
 | Normalisation | `src/score_normalization.py --model <m>` | cohort S-norm mitigation scores |
 | Per-group metrics | `src/fairness_analysis.py` | FR15–FR18 |
 | Cross-model | `src/cross_model_fairness.py` | FR19 |
+| Report | `src/fairness_report.py` | assembles `FAIRNESS_REPORT.md` |
 
 ---
 
@@ -82,41 +86,56 @@ Ethnicity is **self-reported only**. It is never inferred from a surname, from
 appearance, or from any other indirect cue — inferring it would invalidate the
 comparison the study exists to make, and the project requirement forbids it.
 
-Labels are entered by hand into `metadata/participants_annotation.xlsx`, which
-constrains every categorical field with an Excel dropdown, then validated by
-`src/merge_demographics.py`. See the "How to fill" sheet in that workbook for the
-collection rules, including the skin-tone procedure.
+Labels are entered in `ANNOTATE.html`, which shows each person's photos with
+their angle, offers constrained dropdowns for ethnicity, sex and age, and
+generates a unique label (`newar young girl 1`, `… 2`) so two different people
+who share every descriptor never collapse into one identity. The exported CSV is
+validated by `src/import_annotation.py` before it becomes
+`metadata/participants.csv`.
 
-**Skin tone:** one documented instrument for the whole dataset — Fitzpatrick I–VI
-or Monk Skin Tone 1–10. Monk is preferred here: Fitzpatrick was designed to
-describe sunburn response rather than skin colour and compresses the darker end,
-which is precisely where bias tends to appear. Either instrument is mapped to
-`light / medium / dark` by a fixed published rule, never by inspection.
+**Skin tone is not currently collected**, so that dimension of the fairness
+analysis has no data. Adding it requires one more dropdown and a re-annotation
+pass; the schema already supports Monk 1–10 and Fitzpatrick I–VI.
 
 ---
 
-## Results so far
+## Results
 
-Measured on the current sample (9 participants, 34 usable images, 561 pairs:
-48 genuine / 513 impostor):
+Measured on the final sample: **42 participants, 161 images collected, 141 usable
+after detection and quality control, 178 genuine / 9,692 impostor pairs.**
 
-| Model | ROC AUC | EER | TAR @ FMR=1% | TAR @ FMR=0.1% |
-|---|---|---|---|---|
-| ArcFace | 0.9939 | 6.24% | 0.896 | 0.813 |
-| AdaFace | 0.9392 | 6.24% | 0.833 | 0.813 |
-| EdgeFace | 0.9855 | 8.26% | 0.792 | 0.625 |
+| Model | ROC AUC | EER [95% CI] | TAR @ FMR=1% [95% CI] |
+|---|---|---|---|
+| ArcFace | 0.9995 | 1.2% [0.0%, 2.0%] | 98.3% [94.8%, 100%] |
+| AdaFace | 0.9977 | 2.8% [0.0%, 4.9%] | 97.2% [92.6%, 100%] |
+| EdgeFace | 0.9988 | 1.8% [0.1%, 3.5%] | 96.6% [91.7%, 100%] |
 
 Occlusion sensitivity is consistent across all three models — **eyes > nose >
 mouth > cheeks** — which is the expected, interpretable ordering and a useful
 cross-model check.
 
-Subject-clustered 95% bootstrap intervals are wide by construction at this
-sample size (ArcFace EER CI `[0.001, 0.115]`); they are reported rather than
-hidden, and they are the reason the study is framed as feasibility-oriented.
+### Fairness
 
-**Demographic analysis (FR15–FR19) is pending collection of the full
-~50-participant cohort.** The machinery is implemented and tested; it reports
-`BLOCKED` rather than a number when a group is too small to support one.
+Every group difference is reported with a subject-clustered 95% bootstrap
+interval. A difference is called a finding only where that interval excludes the
+null value.
+
+- **No TAR gap reaches significance** for ethnicity, sex or age in any model. The
+  permutation tests agree (p ≈ 0.27–0.77).
+- **A false-match-rate gap does.** At a single global threshold, Madheshi
+  participants have the highest FMR in **all three models**, and female
+  participants have a higher FMR than male participants in **all three models**
+  (ArcFace: 3.5% vs 0.3%). This is the clearest disparity in the study and it is
+  consistent across architectures.
+- The equalised-FMR view (a per-group threshold) does **not** close the TAR gap,
+  which means the difference sits in how well the model separates people, not
+  merely in where the cut was placed.
+
+Full detail, including effect sizes, Holm-corrected p-values and the limitations:
+[`FAIRNESS_REPORT.md`](FAIRNESS_REPORT.md).
+
+**Tamang_Rai has 2 participants** and is excluded from per-group comparison
+(minimum 3). That group is reported as insufficient, not as fair.
 
 ---
 
@@ -135,8 +154,14 @@ What is committed instead:
 - aggregate result tables and figures.
 
 `.gitignore` excludes `data/`, `models/`, `results/*.npz` (embeddings are
-biometric templates), model checkpoints, and the top-level `metadata/` CSVs,
-which contain original upload filenames including participants' real names.
+biometric templates), model checkpoints, and the top-level `metadata/` CSVs.
+The link between a de-identified photo and the person it came from lives only in
+`metadata/private/` (`id_map.csv`, `annotation.csv`, `photo_angles.csv`), which
+is gitignored and must never be published.
+
+Every photo the models see is named `P###_<angle>.jpg`. No filename in
+`data/raw/` contains a person's name; `src/materialise_dataset.py` enforces that
+and writes the audit trail.
 
 ---
 

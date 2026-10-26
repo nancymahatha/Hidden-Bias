@@ -2,32 +2,37 @@
 
 **Author:** Nancy Mahatha · **Type:** Individual academic project · **Duration:** 7 weeks
 **Source of truth:** `AIF PROJECT REQUIREMENT.pdf`
+**Last updated:** 26 October 2026
 
 **Objective:** Conduct a controlled, feasibility-oriented fairness audit of three pretrained face
 verification models (ArcFace, AdaFace, EdgeFace) on a newly collected Nepali facial dataset spanning
-five self-identified ethnic groups (Madhesi, Newar, Tharu, Tamang, Bahun), and report whether
-measurable demographic performance differences exist and whether they are consistent across models.
+five self-identified ethnic groups, and report whether measurable demographic performance
+differences exist and whether they are consistent across models.
 
 ---
 
 ## 1. Where the project stands today
 
-The **single-model (ArcFace) baseline pipeline is complete and has been executed end-to-end.**
+**The full pipeline — collection through fairness report — is complete and has been executed
+end-to-end on the real, annotated dataset.** All three models run the identical protocol.
 
 | Component | Evidence |
 |---|---|
-| Raw dataset collected | 36 images, 9 participants, 4 pose angles (`data/raw/extracted/`) |
-| Image inventory | `metadata/image_inventory.csv` (36 rows) |
-| Participant IDs assigned | P001–P009 via `src/assign_test_ids.py` |
-| Face detection + alignment | RetinaFace 5-point → `data/processed/retinaface_aligned/` (34/36) |
-| Quality control | `metadata/aligned_quality_report.csv` (34/34 pass) |
-| Eligible manifest | `metadata/eligible_aligned_images.csv` (34) |
-| ArcFace embeddings | `results/arcface_embeddings.npz` (34 × 512-d) |
-| Genuine + impostor pairs | `results/arcface_pair_scores.csv` (561 pairs: 48 genuine, 513 impostor) |
-| Verification metrics + curves | `results/arcface_metrics.csv`, `arcface_roc_curve.png`, `arcface_det_curve.png` |
-| Baseline result | EER ≈ 6.2% @ thr ≈ 0.184 · ROC AUC 0.994 · TAR@FMR=1% ≈ 89.6% |
+| Raw dataset collected | 161 images, 42 participants, 3 required + 1 optional angle (`data/raw/extracted/`) |
+| Anonymisation | Every filename in `data/raw/` is `P###_<angle>.jpg`; no name survives. Originals in `data/_source/`, audit map in `metadata/private/id_map.csv` |
+| Annotation → metadata | 42 rows in `metadata/participants.csv`, 0 fatal issues |
+| Face detection + alignment | SCRFD-10GF → 112×112 crops (`data/processed/`) — 141/161 usable |
+| Quality control | `metadata/aligned_quality_report.csv` |
+| Eligible manifest | `metadata/eligible_aligned_images.csv` (141) |
+| Embeddings | `results/<model>_embeddings.npz` — 3 models × 512-d |
+| Pairs | 178 genuine + 9,692 impostor, identical across models |
+| Verification metrics | EER 1.2% / 2.8% / 1.8% · AUC 0.9995 / 0.9977 / 0.9988 |
+| Fairness analysis | 9 runs (ethnicity / sex / age × 3 models); skin tone correctly BLOCKED |
+| Cross-model comparison | `results/cross_model_summary.csv` |
+| Written report | `FAIRNESS_REPORT.md` (generated, never hand-edited) |
 
-**2 images excluded:** P001 and P002 *From Top* (`no_face_detected`).
+The headline result: **Madheshi has the highest false match rate in all three models, and Female
+has the highest in all three models.** No TAR gap reaches significance anywhere.
 
 ---
 
@@ -36,135 +41,129 @@ The **single-model (ArcFace) baseline pipeline is complete and has been executed
 | ID | Requirement | Status |
 |----|-------------|--------|
 | FR1 | Participant identification (anonymised ID) | ✅ Done |
-| FR2 | Demographic recording (ethnicity, gender, age, skin tone) | ❌ **Blocked — columns empty** |
-| FR3 | Image collection, 3–5 usable images per participant | ⚠️ Partial — 9 participants, 4 angles each |
+| FR2 | Demographic recording (ethnicity, gender, age, skin tone) | ⚠️ Partial — 3 of 4 collected; **skin tone absent** |
+| FR3 | Image collection, 3–5 usable images per participant | ⚠️ Partial — 42 participants (target ~50), 141 usable images |
 | FR4 | Data validation (image + metadata completeness) | ✅ Done |
-| FR5 | Face detection | ✅ Done |
-| FR6 | Face alignment | ✅ Done |
+| FR5 | Face detection | ✅ Done (SCRFD-10GF) |
+| FR6 | Face alignment | ✅ Done (`face_align.norm_crop`) |
 | FR7 | Quality control | ✅ Done |
 | FR8 | ArcFace embeddings | ✅ Done |
 | FR9 | AdaFace embeddings | ✅ Done |
 | FR10 | EdgeFace embeddings | ✅ Done |
-| FR11 | Genuine pair generation | ✅ Done |
-| FR12 | Impostor pair generation (controlled sampling) | ⚠️ Done but uncontrolled (all 513 pairs) |
-| FR13 | Similarity calculation | ✅ Done |
-| FR14 | Verification metrics (FMR/FNMR/TAR, ROC, DET) | ✅ Done — ArcFace only |
-| FR15 | Ethnicity analysis | ❌ Not started |
-| FR16 | Gender analysis | ❌ Not started |
-| FR17 | Age analysis | ❌ Not started |
-| FR18 | Skin tone analysis | ❌ Not started |
-| FR19 | Cross-model comparison | ❌ Not started |
+| FR11 | Genuine pair generation | ✅ Done (178) |
+| FR12 | Impostor pair generation | ✅ Done (9,692, exhaustive within cohort — documented as exhaustive, not sampled) |
+| FR13 | Similarity calculation | ✅ Done (cosine) |
+| FR14 | Verification metrics (FMR/FNMR/TAR, ROC, DET) | ✅ Done — all three models |
+| FR15 | Ethnicity analysis | ✅ Done |
+| FR16 | Gender analysis | ✅ Done |
+| FR17 | Age analysis | ✅ Done (3 bands) |
+| FR18 | Skin tone analysis | ❌ **Blocked — dimension not recorded** |
+| FR19 | Cross-model comparison | ✅ Done |
 | FR20 | Occlusion-based sensitivity analysis | ✅ Done |
 
-**Also outstanding (non-functional):** per-group fairness analysis is still blocked by missing
-demographic labels (FR15–FR18); Git/GitHub version control (currently not a working repo);
-reproducibility docs (`requirements.txt`, README); and the final report + presentation.
-Bootstrap uncertainty (pair-level and subject-clustered) is now implemented; effect sizes are not.
+**Also outstanding (non-functional):** skin-tone dimension (FR18); 8 more participants (FR3);
+`git push` to GitHub (repo is committed locally but never pushed).
 
 ---
 
-## 2b. Multi-model results (all three models now run the same protocol)
+## 2b. Results (all three models, same protocol)
 
-| Model | ROC AUC | EER | TAR @ FMR=1% | TAR @ FMR=0.1% |
-|-------|---------|-----|--------------|----------------|
-| ArcFace (baseline) | 0.9939 | 6.24% | 0.896 | 0.813 |
-| AdaFace (IR-50 / MS1MV2) | 0.9392 | 6.24% | 0.833 | 0.813 |
-| EdgeFace-S (γ=0.5) | 0.9855 | 8.26% | 0.792 | 0.625 |
+| Model | ROC AUC | EER [95% CI] | TAR @ FMR=1% | TAR @ FMR=0.1% |
+|-------|---------|--------------|--------------|----------------|
+| ArcFace (baseline) | 0.9995 | 1.2% [0.0%, 2.0%] | 0.983 | 0.978 |
+| AdaFace (IR-50 / MS1MV2) | 0.9977 | 2.8% [0.0%, 4.9%] | 0.972 | 0.949 |
+| EdgeFace-S (γ=0.5) | 0.9988 | 1.8% [0.1%, 3.5%] | 0.966 | 0.944 |
 
-Subject-clustered 95% bootstrap CIs (9 participants, so these are wide by construction):
+Fairness — detected differences only (95% interval excludes the null):
 
-| Model | EER 95% CI | TAR@FMR=1% 95% CI | ROC AUC 95% CI |
-|-------|-----------|-------------------|----------------|
-| ArcFace | [0.001, 0.115] | [0.706, 1.000] | [0.980, 1.000] |
-| AdaFace | [0.000, 0.188] | [0.689, 1.000] | [0.820, 1.000] |
-| EdgeFace | [0.009, 0.138] | [0.588, 0.979] | [0.964, 0.999] |
+| Attribute | Metric | Models flagged | Worst group | Consistent? |
+|---|---|---|---|---|
+| Ethnicity | FMR gap | 3 of 3 | Madheshi | ✅ yes |
+| Sex | FMR gap | 3 of 3 | Female | ✅ yes |
+| Age band | FMR gap | 3 of 3 | adult / old / young | ❌ no |
+| Sex | EER gap | 1 of 3 (EdgeFace) | Female | — |
+| Any | TAR gap | 0 of 9 | — | permutation p 0.27–1.00 |
 
 Occlusion sensitivity (mean similarity change; more negative = more relied upon):
 
 | Region | ArcFace | AdaFace | EdgeFace |
 |--------|---------|---------|----------|
-| left eye | −0.052 | −0.076 | −0.082 |
-| right eye | −0.048 | −0.063 | −0.070 |
-| nose | −0.036 | −0.037 | −0.045 |
-| mouth | −0.026 | −0.026 | −0.029 |
-| cheeks | −0.017 | −0.015 | +0.008 |
+| left eye | −0.057 | −0.067 | −0.084 |
+| right eye | −0.050 | −0.063 | −0.077 |
+| nose | −0.039 | −0.046 | −0.053 |
+| mouth | −0.030 | −0.023 | −0.035 |
+| cheeks | −0.020 | −0.017 | −0.023 |
 
-All three models show the same ordering — **eyes > nose > mouth > cheeks** — which is the
-expected, interpretable pattern and a useful cross-model consistency check.
-
-New code: `src/model_zoo.py`, `src/verification.py`, `src/extract_embeddings.py`,
-`src/score_pairs.py`, `src/evaluate_model.py`, `src/bootstrap_ci.py`,
-`src/occlusion_sensitivity.py`.
+All three models show the same ordering — **eyes > nose > mouth > cheeks** — a cross-model
+consistency check on *where* the decision comes from. It is sensitivity, not evidence of bias.
 
 ---
 
-## 3. Blockers (resolve before any fairness work)
+## 3. Remaining blockers
 
-1. **Demographic metadata is empty.** The inventory has `ethnicity`, `gender`, `age_category`,
-   `skin_tone_category` columns but all are blank, and the source zip contains **only images — no
-   form responses**. Without self-reported labels, FR2 and FR15–FR18 are impossible.
-   → Action: export the Google Form responses (the collection was form-based) and map each row to its
-   participant ID; do **not** infer ethnicity from name or appearance (explicit requirement).
-2. **Dataset scale.** Target is ~50 participants (~10 per group); only 9 are present and their ethnic
-   composition is unknown. The audit is explicitly "feasibility-oriented", so a smaller N is
-   acceptable **if** each group has enough genuine pairs, but balance must be documented.
-3. **Skin tone procedure undefined.** A documented, consistent categorisation (e.g. Fitzpatrick scale)
-   must be chosen and applied uniformly.
+1. **Skin tone is not recorded.** FR18 has no data. Unblocking it means one more dropdown in
+   `ANNOTATE.html` plus re-annotation; the analysis code already exists and will run once the
+   column is populated (`fairness_<model>_skin_tone_category_BLOCKED.csv` is the placeholder).
+2. **Tamang_Rai n = 2.** Excluded from per-group fairness tables because two people cannot support
+   a bootstrap interval. Recruiting 6–8 more would bring it in line with the other four groups.
+3. **Dataset scale.** 42 of ~50 participants. Balance is currently Brahmin 11 / Chettri 10 /
+   Madheshi 10 / Newar 9 / Tamang_Rai 2 — the imbalance is documented, not hidden.
+4. **Not pushed to GitHub.** Committed locally only.
 
 ---
 
-## 4. Next steps (phased)
+## 4. Phases — status
 
-### Phase 0 — Unblock the data (do first)
-- Recover the demographic form responses and populate the four metadata columns per participant.
-- Choose and document the skin tone categorisation procedure.
-- Produce a **group balance report**: participants per ethnicity / gender / age band / skin tone.
-- Re-run `src/validate_metadata.py` and `src/summarize_metadata.py` to confirm completeness.
+### Phase 0 — Unblock the data ✅ Complete
+- Demographic labels recovered through the custom annotation tool, not the original form.
+- Group balance report produced; imbalance documented.
+- `validate_metadata.py` and `summarize_metadata.py` clean (0 fatal issues).
+- ⚠️ Skin-tone categorisation still undecided — see blocker 1.
 
-### Phase 1 — Grow & validate the dataset (FR3)
-- Recruit toward ~50 participants across the 5 groups, 3–5 images each, under the same protocol.
-- Re-run the existing preprocessing chain unchanged (it is already modular):
-  `create_inventory → assign_test_ids → preprocess_retinaface → quality_check_aligned → create_eligible_manifest`.
-- Review the *From Top* detection failures; decide whether to keep or drop that angle.
+### Phase 1 — Grow & validate the dataset ⚠️ Substantially complete
+- 42 participants collected under the same protocol (target ~50).
+- Preprocessing chain runs unchanged:
+  `build_roster → materialise_dataset → inventory → preprocess_faces → quality_check → eligible_manifest`.
+- *From Top* kept as an **optional** fourth angle: it is the only source of hard genuine pairs, and
+  without it every model scores AUC 1.000 and there is no error left to audit. Its absence is not a
+  data-quality defect — `missing_angles()` checks required angles only.
 
-### Phase 2 — Add the other two models (FR9, FR10)
-- Add a **pretrained AdaFace** implementation (quality-adaptive).
-- Add a **pretrained EdgeFace** implementation (lightweight).
-- Reuse the identical alignment + pairing + scoring protocol so results are comparable.
+### Phase 2 — Add the other two models ✅ Complete
+- AdaFace (IR-50 / MS1MV2) and EdgeFace-S (γ=0.5) added behind one interface in `src/model_zoo.py`.
+- Identical alignment, pairing and scoring protocol, so results are comparable.
 
-### Phase 3 — Per-demographic verification metrics (FR14–FR19)
-- Compute FMR, FNMR, TAR, ROC and DET **per demographic group** (ethnicity, gender, age, skin tone).
-- Report genuine/impostor similarity distributions per group.
-- Cross-model comparison: ArcFace vs AdaFace vs EdgeFace on the same protocol.
-- Statistical layer: bootstrap confidence intervals + effect sizes; state the small-N caveat and avoid
-  causal claims.
+### Phase 3 — Per-demographic verification metrics ✅ Complete
+- FMR, FNMR, TAR, EER, ROC, DET per group for ethnicity / sex / age.
+- Subject-clustered bootstrap CIs; Cliff's delta and Cohen's d with disagreement flags; Holm–Bonferroni.
+- Two threshold policies reported separately: global (deployment) vs per-group calibrated (equalised FMR).
+- Cross-model comparison via Kendall's tau-b on EER ranking + sign agreement.
 
-### Phase 4 — Sensitivity & explainability (FR20)
-- Occlusion-based sensitivity on representative genuine pairs (eyes, nose, mouth, cheeks).
-- Recompute similarity; report the change vs original. Interpret cautiously (not as proof of bias).
-- Produce explainability visualisations.
+### Phase 4 — Sensitivity & explainability ✅ Complete
+- Occlusion sensitivity across eyes / nose / mouth / cheeks on all 178 genuine pairs, all three models.
 
-### Phase 5 — Reporting & reproducibility
-- Final fairness audit report: findings, uncertainty, limitations, ethics/privacy.
-- Final visualisations and presentation.
-- Initialize Git + GitHub (`nancymahatha`), add `README.md` and `requirements.txt`, document the pipeline.
+### Phase 5 — Reporting & reproducibility ⚠️ Nearly complete
+- ✅ `FAIRNESS_REPORT.md` generated from the CSVs.
+- ✅ `README.md`, `RESULTS_SUMMARY.md`, `CODE_GUIDE.md`, `OUTPUTS_GUIDE.html`.
+- ✅ `run_all.sh` reproduces everything in order.
+- ✅ Git repo initialised and committed.
+- ❌ Not pushed to GitHub.
 
 ---
 
-## 5. Immediate actions (this week)
+## 5. Immediate actions (in priority order)
 
-1. Export the demographic form responses and fill the four metadata columns → unblocks FR2.
-2. Decide + document the skin tone categorisation scheme.
-3. Generate the group-balance report and assess whether recruitment must expand.
-4. Install and smoke-test pretrained AdaFace and EdgeFace on the existing 34 aligned images
-   (proves the multi-model path before the dataset grows).
-5. Initialize the Git repo and commit the current working baseline.
+1. **Decide the skin-tone scheme and add the dropdown** — the only thing standing between the
+   project and full FR coverage. One re-annotation pass.
+2. **Recruit 6–8 Tamang_Rai participants** — removes the weakest cell.
+3. **Push to GitHub** — the repo is committed but unpublished.
+4. **Optional: recruit toward 50** to tighten intervals.
 
 ---
 
 ## 6. Decisions needed from the project owner
 
-- Where are the raw demographic responses, and what are the exact category values?
-- Target final N per ethnic group, and whether the *From Top* angle stays.
-- Preferred skin tone scale.
-- Preferred AdaFace / EdgeFace checkpoint variants (accuracy vs lightweight trade-off).
+- Skin tone: Monk (1–10) or Fitzpatrick (I–VI)? The code supports both and prefers Monk when both
+  are filled, warning when they disagree. Monk is coarser and easier to apply consistently in the
+  field; Fitzpatrick is more standard in the literature.
+- Whether to re-annotate for skin tone at all, given the 7-week timeline.
+- Whether 42 participants is the final N (acceptable if documented) or recruitment continues.

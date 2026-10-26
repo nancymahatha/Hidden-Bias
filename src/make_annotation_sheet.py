@@ -31,6 +31,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+import csv
 from pathlib import Path
 
 import numpy as np
@@ -48,6 +49,7 @@ from demographics import (
     MONK_SCALE,
     SKIN_TONE_CATEGORIES,
 )
+from protocol import OPTIONAL_ANGLES, REQUIRED_ANGLES, TARGET_IMAGES_PER_PARTICIPANT
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
@@ -64,8 +66,11 @@ BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 #: (header, width, kind) - kind drives the dropdown or the number format.
 COLUMNS = (
     ("participant_id", 15, "id"),
-    ("images_in_dataset", 17, "info"),
-    ("angles_collected", 22, "info"),
+    ("images_in_dataset", 12, "info"),
+    ("photo_front", 26, "info"),
+    ("photo_34left", 26, "info"),
+    ("photo_34right", 26, "info"),
+    ("photo_top", 26, "info"),
     ("ethnicity", 16, "list:ethnicity"),
     ("gender", 20, "list:gender"),
     ("age", 8, "age"),
@@ -121,6 +126,56 @@ def existing_participants():
     return images
 
 
+def photos_by_participant():
+    """Which photo sits at each angle for each participant.
+
+    Reads the detection report rather than the inventory, so a photo that was
+    collected but rejected shows up as rejected instead of looking usable. That
+    distinction is the whole reason the report exists.
+    """
+    path = METADATA_DIR / "face_preprocessing_report.csv"
+    photos: dict[str, dict[str, str]] = {}
+    if not path.exists():
+        return photos
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            participant = (row.get("participant_id") or "").strip()
+            angle = (row.get("angle") or "").strip()
+            if not participant or not angle:
+                continue
+            source = row.get("source_file") or ""
+            stem = Path(str(source).replace("\\", "/")).stem
+            label = stem.split(" - ", 1)[1] if " - " in stem else stem
+            label = label.strip()[:24]
+            if (row.get("status") or "") == "aligned":
+                value = label
+            else:
+                reason = (row.get("reason") or "rejected").replace("_", " ")
+                value = f"{label} (rejected: {reason})"
+            photos.setdefault(participant, {})[angle] = value
+    return photos
+
+
+def ethnicity_from_inventory():
+    """Ethnicity already recorded against each participant, if the folders carry it.
+
+    Read from the inventory, which got it from a folder the collector named.
+    It is pre-filled so nobody retypes it, but it is not taken on trust - the
+    sheet says so, because the label has to be the participant's own answer.
+    """
+    path = METADATA_DIR / "image_inventory.csv"
+    if not path.exists():
+        return {}
+    found = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            participant = (row.get("participant_id") or "").strip()
+            ethnicity = (row.get("ethnicity") or "").strip()
+            if participant and ethnicity and participant not in found:
+                found[participant] = ethnicity
+    return found
+
+
 def parse_ids(spec):
     import re
 
@@ -154,9 +209,18 @@ def add_list_validation(sheet, column_letter, source, prompt, last_row):
     validation.add(f"{column_letter}2:{column_letter}{last_row}")
 
 
-def build_participants_sheet(workbook, ids, images):
+def build_participants_sheet(workbook, ids, images, ethnicity=None, photos=None):
+    ethnicity = ethnicity or {}
+    photos = photos or {}
     sheet = workbook.active
     sheet.title = "Participants"
+
+    angle_column = {
+        "Front": "photo_front",
+        "3-4 Left": "photo_34left",
+        "3-4 Right": "photo_34right",
+        "From Top": "photo_top",
+    }
 
     for position, (header, width, _) in enumerate(COLUMNS, start=1):
         cell = sheet.cell(row=1, column=position, value=header)
@@ -176,18 +240,20 @@ def build_participants_sheet(workbook, ids, images):
         values = {
             "participant_id": participant,
             "images_in_dataset": record["count"],
-            "angles_collected": ", ".join(sorted(record["angles"])) if record["angles"] else "",
+            "ethnicity": ethnicity.get(participant, ""),
             "consent": "yes",
             "self_reported": "yes",
         }
+        for angle, column in angle_column.items():
+            values[column] = photos.get(participant, {}).get(angle, "\u2014")
 
-        for position, (header, _, _) in enumerate(COLUMNS, start=1):
+        for position, (header, _, kind) in enumerate(COLUMNS, start=1):
             cell = sheet.cell(row=row, column=position, value=values.get(header, ""))
             cell.font = BODY_FONT
             cell.border = BORDER
             if present:
                 cell.fill = PRESENT_FILL
-            if header in {"participant_id", "images_in_dataset", "angles_collected"}:
+            if kind in {"info", "id"}:
                 cell.fill = INFO_FILL if not present else PRESENT_FILL
                 cell.font = Font(size=10, italic=True, color="5B6B7B")
 
@@ -229,11 +295,29 @@ def build_instructions_sheet(workbook):
         ("p", "One row per participant. Only rows with images_in_dataset > 0 are needed "
               "for the current dataset; the rest are reserved for later collection."),
         ("", ""),
+        ("p", f"Each participant contributes {TARGET_IMAGES_PER_PARTICIPANT} required images: "
+              + ", ".join(REQUIRED_ANGLES) + "."),
+        ("p", "The " + ", ".join(OPTIONAL_ANGLES) + " angle is optional. Collect it when it "
+              "can be captured cleanly - it is the only condition that produces genuinely "
+              "hard matches, so without it every model scores close to perfect and the "
+              "fairness comparison has nothing to measure. A participant without it is "
+              "still complete."),
+        ("p", "The images_in_dataset and photo_* columns are filled in "
+              "automatically from the pipeline. Do not type in them; they show which "
+              "photo sits at each angle, or that it was rejected and why."),
+        ("p", "A dash means no photo was collected at that angle. A name in brackets "
+              "means a photo exists but the detector rejected it - check that shot "
+              "before deciding the participant is complete."),
+        ("", ""),
         ("h2", "1. Ethnicity must be self-reported"),
         ("p", "Record what the participant said. Never infer ethnicity from a surname, "
               "from appearance, or from any other indirect cue - the project requirement "
               "forbids it, and an inferred label invalidates the fairness comparison."),
         ("p", "Only these five groups are in scope: " + ", ".join(ETHNIC_GROUPS) + "."),
+        ("p", "If the ethnicity column is already filled in, it came from the folder the "
+              "photos were collected into. Check that it matches what the participant "
+              "actually said - the folder records a person's answer, it is not a guess "
+              "from their name or their face."),
         ("p", "If a participant identifies with a group outside these five, they are "
               "outside the study scope - do not force them into the nearest category."),
         ("", ""),
@@ -334,6 +418,8 @@ def main():
     args = parser.parse_args()
 
     images = existing_participants()
+    ethnicity = ethnicity_from_inventory()
+    photos = photos_by_participant()
 
     if args.from_data:
         ids = sorted(images)
@@ -348,7 +434,7 @@ def main():
             print(f"Added {len(extra)} participant(s) found in the data: {', '.join(extra)}")
 
     workbook = Workbook()
-    build_participants_sheet(workbook, ids, images)
+    build_participants_sheet(workbook, ids, images, ethnicity, photos)
     build_instructions_sheet(workbook)
     build_values_sheet(workbook)
 
@@ -356,9 +442,11 @@ def main():
     workbook.save(args.out)
 
     present = sum(1 for participant in ids if images.get(participant, {}).get("count", 0))
+    prefilled = sum(1 for participant in ids if ethnicity.get(participant))
     print(f"Annotation sheet: {args.out}")
     print(f"  rows                : {len(ids)}")
     print(f"  with images in data : {present}")
+    print(f"  ethnicity pre-filled: {prefilled} (from the collection folders)")
     print(f"  sheets              : Participants, How to fill, Allowed values")
     print()
     print("Fill the Participants sheet, save, then run:")

@@ -1,0 +1,4 @@
+model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
+edgeface,age_category,raw,adult,old,76,36,0.7011,0.7389,0.1548,0.078,1.985,-0.2777,-0.2796,-0.0643,0.4678,0.585663,1.0,negligible,old > adult,Cohen's d (small) and Cliff's delta (negligible) disagree; variance ratio 2.0x - trust the rank-based delta
+edgeface,age_category,raw,adult,young,76,66,0.7011,0.7035,0.1548,0.1493,1.037,-0.0153,-0.0154,-0.0211,0.4894,0.829974,1.0,negligible,young > adult,
+edgeface,age_category,raw,old,young,36,66,0.7389,0.7035,0.078,0.1493,1.915,0.273,0.275,0.0631,0.5316,0.601892,1.0,negligible,old > young,Cohen's d (small) and Cliff's delta (negligible) disagree; variance ratio 1.9x - trust the rank-based delta

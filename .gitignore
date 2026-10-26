@@ -23,6 +23,12 @@ third_party/*/checkpoints/
 metadata/*.csv
 metadata/*.xlsx
 
+# The name -> participant ID mapping is the one file that must never leave this
+# machine: it re-links every de-identified photo to a real person. Kept out of
+# metadata/*.csv on purpose so sanitise_metadata.py cannot copy it into
+# metadata/public/ by accident.
+metadata/private/
+
 # ---------------------------------------------------------------------------
 # Synthetic demo outputs (code-validation only, never findings)
 # ---------------------------------------------------------------------------
@@ -32,7 +38,15 @@ metadata/participants_DEMO.csv
 
 # Generated reading aid - rebuild with src/build_outputs_guide.py
 OUTPUTS_GUIDE.html
-FAIRNESS_REPORT.md
+
+# The annotation tool embeds every participant photo as a base64 thumbnail, so it
+# contains the same identifiable faces as data/. Rebuild with
+#   python src/build_annotation_html.py
+ANNOTATE.html
+
+# FAIRNESS_REPORT.md is deliberately NOT ignored: it is the primary written
+# output of the study and reviewers should be able to read it without running
+# anything. Regenerate with src/fairness_report.py.
 
 # ---------------------------------------------------------------------------
 # Environments and caches

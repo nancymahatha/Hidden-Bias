@@ -1,0 +1,162 @@
+row_number,participant_id,angle,source_file,detector,face_count,confidence,status,reason,output_file
+2,P001,3-4 Left,file_f03e9221ab1f.jpg,scrfd_10g_buffalo_l,1,0.8128,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P001_3_4_left_002.jpg
+3,P002,3-4 Left,file_5c834dccde3a.jpg,scrfd_10g_buffalo_l,1,0.8381,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P002_3_4_left_003.jpg
+4,P003,3-4 Left,file_2b81578cf093.jpg,scrfd_10g_buffalo_l,1,0.8575,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P003_3_4_left_004.jpg
+5,P004,3-4 Left,file_5082de07b263.jpg,scrfd_10g_buffalo_l,1,0.8921,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P004_3_4_left_005.jpg
+6,P005,3-4 Left,file_3bbbf64afb97.jpg,scrfd_10g_buffalo_l,1,0.7626,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P005_3_4_left_006.jpg
+7,P006,3-4 Left,file_720c40202f3a.jpg,scrfd_10g_buffalo_l,1,0.8538,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P006_3_4_left_007.jpg
+8,P007,3-4 Left,file_d14cbbffcd51.jpg,scrfd_10g_buffalo_l,1,0.8853,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P007_3_4_left_008.jpg
+9,P008,3-4 Left,file_0dcebd331bfb.jpg,scrfd_10g_buffalo_l,1,0.8248,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P008_3_4_left_009.jpg
+10,P009,3-4 Left,file_6ba558289f17.jpg,scrfd_10g_buffalo_l,1,0.7632,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P009_3_4_left_010.jpg
+11,P010,3-4 Left,file_2a3ed5cc7c31.jpg,scrfd_10g_buffalo_l,1,0.8255,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P010_3_4_left_011.jpg
+12,P011,3-4 Left,file_bc2458fd29bb.jpg,scrfd_10g_buffalo_l,1,0.7942,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P011_3_4_left_012.jpg
+13,P012,3-4 Left,file_134817f2f6c9.jpg,scrfd_10g_buffalo_l,1,0.8468,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P012_3_4_left_013.jpg
+14,P013,3-4 Left,file_375d40867665.jpg,scrfd_10g_buffalo_l,1,0.7584,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P013_3_4_left_014.jpg
+15,P014,3-4 Left,file_6211b6c76b2c.jpg,scrfd_10g_buffalo_l,1,0.7056,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P014_3_4_left_015.jpg
+16,P014,3-4 Left,file_07b7f5db41a2.jpg,scrfd_10g_buffalo_l,1,0.7411,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P014_3_4_left_016.jpg
+17,P015,3-4 Left,file_2be378672093.jpg,scrfd_10g_buffalo_l,1,0.7432,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P015_3_4_left_017.jpg
+18,P016,3-4 Left,file_fae34a6328a9.jpg,scrfd_10g_buffalo_l,1,0.8505,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P016_3_4_left_018.jpg
+19,P017,3-4 Left,file_9677965a08b5.jpg,scrfd_10g_buffalo_l,1,0.7644,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P017_3_4_left_019.jpg
+20,P018,3-4 Left,file_6ca9cbc9041c.jpg,scrfd_10g_buffalo_l,1,0.7043,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P018_3_4_left_020.jpg
+21,P018,3-4 Left,file_4a90630cf88e.jpg,scrfd_10g_buffalo_l,1,0.6829,review,low_detector_confidence,
+22,P019,3-4 Left,file_0d895a7d17ad.jpg,scrfd_10g_buffalo_l,1,0.861,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P019_3_4_left_022.jpg
+23,P020,3-4 Left,file_a506b7e9a468.jpg,scrfd_10g_buffalo_l,1,0.5045,review,low_detector_confidence,
+24,P021,3-4 Left,file_7d15448ca09c.jpg,scrfd_10g_buffalo_l,1,0.7993,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P021_3_4_left_024.jpg
+25,P021,3-4 Left,file_b73f7d7ea226.jpg,scrfd_10g_buffalo_l,1,0.8593,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P021_3_4_left_025.jpg
+26,P022,3-4 Left,file_80c6a7784b42.jpg,scrfd_10g_buffalo_l,1,0.791,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P022_3_4_left_026.jpg
+27,P023,3-4 Left,file_2da2689e54ec.jpg,scrfd_10g_buffalo_l,1,0.8381,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P023_3_4_left_027.jpg
+28,P024,3-4 Left,file_f7d38174d371.jpg,scrfd_10g_buffalo_l,1,0.8452,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P024_3_4_left_028.jpg
+29,P025,3-4 Left,file_5eacf2fb3e9a.jpg,scrfd_10g_buffalo_l,1,0.7564,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P025_3_4_left_029.jpg
+30,P026,3-4 Left,file_1f7b4231850f.jpg,scrfd_10g_buffalo_l,1,0.8511,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P026_3_4_left_030.jpg
+31,P027,3-4 Left,file_d8d336bb6a11.jpg,scrfd_10g_buffalo_l,1,0.7913,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P027_3_4_left_031.jpg
+32,P028,3-4 Left,file_5b693159f0c5.jpg,scrfd_10g_buffalo_l,1,0.8743,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P028_3_4_left_032.jpg
+33,P029,3-4 Left,file_e6acb91aed24.jpg,scrfd_10g_buffalo_l,1,0.778,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P029_3_4_left_033.jpg
+34,P030,3-4 Left,file_bcbde455826a.jpg,scrfd_10g_buffalo_l,1,0.8091,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P030_3_4_left_034.jpg
+35,P031,3-4 Left,file_8e63d01f998f.jpg,scrfd_10g_buffalo_l,1,0.8645,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P031_3_4_left_035.jpg
+36,P032,3-4 Left,file_35bd617dc55d.jpg,scrfd_10g_buffalo_l,1,0.8151,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P032_3_4_left_036.jpg
+37,P033,3-4 Left,file_af56086da9d5.jpg,scrfd_10g_buffalo_l,1,0.8332,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P033_3_4_left_037.jpg
+38,P034,3-4 Left,file_8025245524b6.jpg,scrfd_10g_buffalo_l,1,0.8775,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P034_3_4_left_038.jpg
+39,P034,3-4 Left,file_a595a7865138.jpg,scrfd_10g_buffalo_l,1,0.7469,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P034_3_4_left_039.jpg
+40,P035,3-4 Left,file_8c6c65466278.jpg,scrfd_10g_buffalo_l,1,0.7952,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P035_3_4_left_040.jpg
+41,P035,3-4 Left,file_2e3f25caf520.jpg,scrfd_10g_buffalo_l,1,0.7051,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P035_3_4_left_041.jpg
+42,P036,3-4 Left,file_3de0f6ae4ee4.jpg,scrfd_10g_buffalo_l,1,0.783,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P036_3_4_left_042.jpg
+43,P036,3-4 Left,file_070b57736d87.jpg,scrfd_10g_buffalo_l,1,0.7714,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P036_3_4_left_043.jpg
+44,P037,3-4 Left,file_063093083728.jpg,scrfd_10g_buffalo_l,1,0.8108,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P037_3_4_left_044.jpg
+45,P038,3-4 Left,file_85a8e6133342.jpg,scrfd_10g_buffalo_l,1,0.799,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P038_3_4_left_045.jpg
+46,P039,3-4 Left,file_ef8e815db313.jpg,scrfd_10g_buffalo_l,1,0.844,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P039_3_4_left_046.jpg
+47,P040,3-4 Left,file_0cfcc9ca03b8.jpg,scrfd_10g_buffalo_l,1,0.8005,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P040_3_4_left_047.jpg
+48,P041,3-4 Left,file_5624b6806b1a.jpg,scrfd_10g_buffalo_l,1,0.7774,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P041_3_4_left_048.jpg
+49,P042,3-4 Left,file_560b71bf3f7d.jpg,scrfd_10g_buffalo_l,1,0.8469,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P042_3_4_left_049.jpg
+50,P001,3-4 Right,file_ec63d3fd45b0.jpg,scrfd_10g_buffalo_l,1,0.8417,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P001_3_4_right_050.jpg
+51,P002,3-4 Right,file_95c674167d36.jpg,scrfd_10g_buffalo_l,1,0.8035,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P002_3_4_right_051.jpg
+52,P003,3-4 Right,file_365c34b09a6f.jpg,scrfd_10g_buffalo_l,1,0.7952,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P003_3_4_right_052.jpg
+53,P004,3-4 Right,file_a10f34ce02fc.jpg,scrfd_10g_buffalo_l,1,0.8455,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P004_3_4_right_053.jpg
+54,P005,3-4 Right,file_932e6c72cafc.jpg,scrfd_10g_buffalo_l,1,0.8148,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P005_3_4_right_054.jpg
+55,P006,3-4 Right,file_d905f16af0bf.jpg,scrfd_10g_buffalo_l,1,0.8376,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P006_3_4_right_055.jpg
+56,P007,3-4 Right,file_1e73eb57e3f8.jpg,scrfd_10g_buffalo_l,1,0.888,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P007_3_4_right_056.jpg
+57,P008,3-4 Right,file_38ceeb4ada3e.jpg,scrfd_10g_buffalo_l,1,0.8734,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P008_3_4_right_057.jpg
+58,P009,3-4 Right,file_09109dadf972.jpg,scrfd_10g_buffalo_l,1,0.7111,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P009_3_4_right_058.jpg
+59,P010,3-4 Right,file_190e70b8a9a5.jpg,scrfd_10g_buffalo_l,1,0.842,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P010_3_4_right_059.jpg
+60,P011,3-4 Right,file_2d10cecb6022.jpg,scrfd_10g_buffalo_l,1,0.841,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P011_3_4_right_060.jpg
+61,P012,3-4 Right,file_ff795bca5717.jpg,scrfd_10g_buffalo_l,1,0.8178,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P012_3_4_right_061.jpg
+62,P013,3-4 Right,file_04fdc7418379.jpg,scrfd_10g_buffalo_l,1,0.6637,review,low_detector_confidence,
+63,P014,3-4 Right,file_24eb174bca59.jpg,scrfd_10g_buffalo_l,1,0.8426,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P014_3_4_right_063.jpg
+64,P014,3-4 Right,file_b2ce02c05cf9.jpg,scrfd_10g_buffalo_l,1,0.8111,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P014_3_4_right_064.jpg
+65,P015,3-4 Right,file_b62fa24b653c.jpg,scrfd_10g_buffalo_l,1,0.7723,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P015_3_4_right_065.jpg
+66,P015,3-4 Right,file_ea7fcbb6edb0.jpg,scrfd_10g_buffalo_l,1,0.7136,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P015_3_4_right_066.jpg
+67,P016,3-4 Right,file_65e8d0d28025.jpg,scrfd_10g_buffalo_l,1,0.7823,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P016_3_4_right_067.jpg
+68,P017,3-4 Right,file_8167f734c842.jpg,scrfd_10g_buffalo_l,1,0.7558,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P017_3_4_right_068.jpg
+69,P018,3-4 Right,file_3cdf03b44fc9.jpg,scrfd_10g_buffalo_l,1,0.5539,review,low_detector_confidence,
+70,P018,3-4 Right,file_9272e21ff687.jpg,scrfd_10g_buffalo_l,0,,review,no_face_detected,
+71,P019,3-4 Right,file_d0b82f7816c3.jpg,scrfd_10g_buffalo_l,1,0.8309,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P019_3_4_right_071.jpg
+72,P020,3-4 Right,file_4cd1ef7ba005.jpg,scrfd_10g_buffalo_l,1,0.5426,review,low_detector_confidence,
+73,P021,3-4 Right,file_87dac7dc808d.jpg,scrfd_10g_buffalo_l,1,0.7544,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P021_3_4_right_073.jpg
+74,P022,3-4 Right,file_015d4f891ee6.jpg,scrfd_10g_buffalo_l,1,0.8722,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P022_3_4_right_074.jpg
+75,P022,3-4 Right,file_68e8fa20bf37.jpg,scrfd_10g_buffalo_l,1,0.8667,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P022_3_4_right_075.jpg
+76,P022,3-4 Right,file_e416f9108e55.jpg,scrfd_10g_buffalo_l,1,0.8076,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P022_3_4_right_076.jpg
+77,P023,3-4 Right,file_b0b9ed5ba32f.jpg,scrfd_10g_buffalo_l,1,0.8411,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P023_3_4_right_077.jpg
+78,P024,3-4 Right,file_6dae99614d65.jpg,scrfd_10g_buffalo_l,1,0.8094,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P024_3_4_right_078.jpg
+79,P025,3-4 Right,file_d08b4192dfb7.jpg,scrfd_10g_buffalo_l,1,0.7615,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P025_3_4_right_079.jpg
+80,P026,3-4 Right,file_c3d7d2da9a0e.jpg,scrfd_10g_buffalo_l,0,,review,no_face_detected,
+81,P026,3-4 Right,file_3060869da9cc.jpg,scrfd_10g_buffalo_l,1,0.7047,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P026_3_4_right_081.jpg
+82,P027,3-4 Right,file_d7374d4698ca.jpg,scrfd_10g_buffalo_l,1,0.722,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P027_3_4_right_082.jpg
+83,P028,3-4 Right,file_600743dc037b.jpg,scrfd_10g_buffalo_l,1,0.7786,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P028_3_4_right_083.jpg
+84,P029,3-4 Right,file_8c165e30bd81.jpg,scrfd_10g_buffalo_l,1,0.7657,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P029_3_4_right_084.jpg
+85,P030,3-4 Right,file_f5f754bfd866.jpg,scrfd_10g_buffalo_l,1,0.8153,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P030_3_4_right_085.jpg
+86,P031,3-4 Right,file_e1b2048a3ee9.jpg,scrfd_10g_buffalo_l,1,0.8671,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P031_3_4_right_086.jpg
+87,P032,3-4 Right,file_ef91a9c1fd50.jpg,scrfd_10g_buffalo_l,1,0.7987,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P032_3_4_right_087.jpg
+88,P033,3-4 Right,file_22757b4a7b0b.jpg,scrfd_10g_buffalo_l,1,0.6585,review,low_detector_confidence,
+89,P033,3-4 Right,file_03e6776a0d46.jpg,scrfd_10g_buffalo_l,1,0.8407,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P033_3_4_right_089.jpg
+90,P034,3-4 Right,file_f54bd6680c1c.jpg,scrfd_10g_buffalo_l,1,0.8332,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P034_3_4_right_090.jpg
+91,P035,3-4 Right,file_e1fb5e39a28c.jpg,scrfd_10g_buffalo_l,1,0.7868,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P035_3_4_right_091.jpg
+92,P036,3-4 Right,file_8e7c7e72a44a.jpg,scrfd_10g_buffalo_l,1,0.7872,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P036_3_4_right_092.jpg
+93,P037,3-4 Right,file_4876cfeb9bd8.jpg,scrfd_10g_buffalo_l,1,0.8882,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P037_3_4_right_093.jpg
+94,P038,3-4 Right,file_310af04b0e7b.jpg,scrfd_10g_buffalo_l,1,0.7685,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P038_3_4_right_094.jpg
+95,P039,3-4 Right,file_b5f09eac6465.jpg,scrfd_10g_buffalo_l,1,0.823,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P039_3_4_right_095.jpg
+96,P040,3-4 Right,file_0b76f6348fae.jpg,scrfd_10g_buffalo_l,1,0.8607,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P040_3_4_right_096.jpg
+97,P041,3-4 Right,file_33b538193e95.jpg,scrfd_10g_buffalo_l,1,0.8676,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P041_3_4_right_097.jpg
+98,P042,3-4 Right,file_e3f3943788ef.jpg,scrfd_10g_buffalo_l,1,0.8308,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P042_3_4_right_098.jpg
+99,P001,From Top,file_4f683e27f8ac.jpg,scrfd_10g_buffalo_l,0,,review,no_face_detected,
+100,P002,From Top,file_2a57d7be748f.jpg,scrfd_10g_buffalo_l,1,0.5591,review,low_detector_confidence,
+101,P003,From Top,file_e4fd95ba109f.jpg,scrfd_10g_buffalo_l,2,,review,expected_one_face,
+102,P004,From Top,file_cb017d0ee3b4.jpg,scrfd_10g_buffalo_l,1,0.7297,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P004_from_top_102.jpg
+103,P005,From Top,file_9858565b4dba.jpg,scrfd_10g_buffalo_l,1,0.5731,review,low_detector_confidence,
+104,P006,From Top,file_0f1081e41e19.jpg,scrfd_10g_buffalo_l,1,0.6429,review,low_detector_confidence,
+105,P007,From Top,file_45e502436521.jpg,scrfd_10g_buffalo_l,1,0.7362,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P007_from_top_105.jpg
+106,P008,From Top,file_7cd6f1d3343e.jpg,scrfd_10g_buffalo_l,1,0.7901,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P008_from_top_106.jpg
+107,P009,From Top,file_70834078b559.jpg,scrfd_10g_buffalo_l,1,0.6612,review,low_detector_confidence,
+108,P010,From Top,file_d57fe2fba56c.jpg,scrfd_10g_buffalo_l,1,0.8576,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P010_from_top_108.jpg
+109,P011,From Top,file_f246f61aa23d.jpg,scrfd_10g_buffalo_l,1,0.6708,review,low_detector_confidence,
+110,P012,From Top,file_c0d8ce740262.jpg,scrfd_10g_buffalo_l,1,0.8183,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P012_from_top_110.jpg
+111,P017,From Top,file_f5fc31fdd593.jpg,scrfd_10g_buffalo_l,1,0.7467,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P017_from_top_111.jpg
+112,P027,From Top,file_084f3205a89f.jpg,scrfd_10g_buffalo_l,1,0.6664,review,low_detector_confidence,
+113,P029,From Top,file_a76199c1915a.jpg,scrfd_10g_buffalo_l,1,0.7716,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P029_from_top_113.jpg
+114,P030,From Top,file_4a205c71bf4c.jpg,scrfd_10g_buffalo_l,1,0.8495,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P030_from_top_114.jpg
+115,P031,From Top,file_037d3a0e7de0.jpg,scrfd_10g_buffalo_l,1,0.7598,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P031_from_top_115.jpg
+116,P037,From Top,file_f8b8db0faddf.jpg,scrfd_10g_buffalo_l,1,0.7124,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P037_from_top_116.jpg
+117,P038,From Top,file_ce860b952fe8.jpg,scrfd_10g_buffalo_l,1,0.7719,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P038_from_top_117.jpg
+118,P039,From Top,file_b9529d125a30.jpg,scrfd_10g_buffalo_l,1,0.7536,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P039_from_top_118.jpg
+119,P042,From Top,file_08b4294e159d.jpg,scrfd_10g_buffalo_l,1,0.8391,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P042_from_top_119.jpg
+120,P001,Front,file_dc836dcba74c.jpg,scrfd_10g_buffalo_l,1,0.8755,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P001_front_120.jpg
+121,P002,Front,file_9062192b1bea.jpg,scrfd_10g_buffalo_l,1,0.8791,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P002_front_121.jpg
+122,P003,Front,file_a0542de5fa37.jpg,scrfd_10g_buffalo_l,1,0.8616,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P003_front_122.jpg
+123,P004,Front,file_5be47bc0e4b8.jpg,scrfd_10g_buffalo_l,1,0.8671,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P004_front_123.jpg
+124,P005,Front,file_d98d158bfcdb.jpg,scrfd_10g_buffalo_l,1,0.8059,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P005_front_124.jpg
+125,P006,Front,file_2e7a587e8685.jpg,scrfd_10g_buffalo_l,1,0.8643,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P006_front_125.jpg
+126,P007,Front,file_1dc109c6ec7a.jpg,scrfd_10g_buffalo_l,1,0.9037,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P007_front_126.jpg
+127,P008,Front,file_a9b50cf5e879.jpg,scrfd_10g_buffalo_l,1,0.8982,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P008_front_127.jpg
+128,P009,Front,file_d5fe3e1294cb.jpg,scrfd_10g_buffalo_l,1,0.8161,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P009_front_128.jpg
+129,P010,Front,file_dfb7e4c171b4.jpg,scrfd_10g_buffalo_l,4,,review,expected_one_face,
+130,P011,Front,file_181f12f0824d.jpg,scrfd_10g_buffalo_l,1,0.8818,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P011_front_130.jpg
+131,P012,Front,file_a1aef08724c6.jpg,scrfd_10g_buffalo_l,1,0.8781,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P012_front_131.jpg
+132,P013,Front,file_fe0bdaf1c510.jpg,scrfd_10g_buffalo_l,1,0.8808,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P013_front_132.jpg
+133,P014,Front,file_50519bdd46a0.jpg,scrfd_10g_buffalo_l,3,,review,expected_one_face,
+134,P015,Front,file_2acf2c779fc6.jpg,scrfd_10g_buffalo_l,1,0.843,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P015_front_134.jpg
+135,P016,Front,file_401846ef5712.jpg,scrfd_10g_buffalo_l,1,0.8562,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P016_front_135.jpg
+136,P017,Front,file_37d061c7dbb3.jpg,scrfd_10g_buffalo_l,1,0.7954,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P017_front_136.jpg
+137,P018,Front,file_7b3c22a8a55f.jpg,scrfd_10g_buffalo_l,1,0.7953,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P018_front_137.jpg
+138,P019,Front,file_4d0447ba70be.jpg,scrfd_10g_buffalo_l,1,0.5308,review,low_detector_confidence,
+139,P020,Front,file_9510e5acaf9a.jpg,scrfd_10g_buffalo_l,1,0.835,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P020_front_139.jpg
+140,P021,Front,file_2b13b7f02d93.jpg,scrfd_10g_buffalo_l,1,0.8536,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P021_front_140.jpg
+141,P022,Front,file_4f6594d4e437.jpg,scrfd_10g_buffalo_l,1,0.846,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P022_front_141.jpg
+142,P023,Front,file_cd9dc852b848.jpg,scrfd_10g_buffalo_l,1,0.8918,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P023_front_142.jpg
+143,P024,Front,file_4568694a448c.jpg,scrfd_10g_buffalo_l,1,0.8825,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P024_front_143.jpg
+144,P024,Front,file_4d9ec95b4f44.jpg,scrfd_10g_buffalo_l,1,0.8404,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P024_front_144.jpg
+145,P025,Front,file_41c3ffbfcd2f.jpg,scrfd_10g_buffalo_l,1,0.8287,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P025_front_145.jpg
+146,P026,Front,file_9aaa08e5d576.jpg,scrfd_10g_buffalo_l,1,0.8221,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P026_front_146.jpg
+147,P027,Front,file_3ceaf6a0b6bc.jpg,scrfd_10g_buffalo_l,1,0.8326,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P027_front_147.jpg
+148,P028,Front,file_5dcf926777a6.jpg,scrfd_10g_buffalo_l,1,0.8021,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P028_front_148.jpg
+149,P029,Front,file_caf558be4ae5.jpg,scrfd_10g_buffalo_l,1,0.8475,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P029_front_149.jpg
+150,P030,Front,file_07f1d29cbefb.jpg,scrfd_10g_buffalo_l,1,0.886,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P030_front_150.jpg
+151,P031,Front,file_0ea919920bd5.jpg,scrfd_10g_buffalo_l,1,0.8785,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P031_front_151.jpg
+152,P032,Front,file_454bd37209fd.jpg,scrfd_10g_buffalo_l,1,0.9139,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P032_front_152.jpg
+153,P033,Front,file_5e94fc9f1ff6.jpg,scrfd_10g_buffalo_l,1,0.8031,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P033_front_153.jpg
+154,P034,Front,file_e87650190386.jpg,scrfd_10g_buffalo_l,1,0.884,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P034_front_154.jpg
+155,P035,Front,file_0d10db661e3b.jpg,scrfd_10g_buffalo_l,1,0.8372,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P035_front_155.jpg
+156,P036,Front,file_96921abd8e74.jpg,scrfd_10g_buffalo_l,0,,review,no_face_detected,
+157,P037,Front,file_81df78f267f6.jpg,scrfd_10g_buffalo_l,1,0.9087,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P037_front_157.jpg
+158,P038,Front,file_8563f8093af9.jpg,scrfd_10g_buffalo_l,1,0.8649,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P038_front_158.jpg
+159,P039,Front,file_8af8ded47eb6.jpg,scrfd_10g_buffalo_l,1,0.846,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P039_front_159.jpg
+160,P040,Front,file_e199bc153bde.jpg,scrfd_10g_buffalo_l,1,0.7083,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P040_front_160.jpg
+161,P041,Front,file_21eb16e443c9.jpg,scrfd_10g_buffalo_l,1,0.8674,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P041_front_161.jpg
+162,P042,Front,file_0626bfaf7e4d.jpg,scrfd_10g_buffalo_l,1,0.8861,aligned,scrfd_detected_and_aligned,C:\Users\nancy\Desktop\fusemachine\data\processed\retinaface_aligned\P042_front_162.jpg

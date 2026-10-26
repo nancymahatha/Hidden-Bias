@@ -1,0 +1,2 @@
+model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
+adaface,gender,raw,Female,Male,92,86,0.6063,0.6453,0.182,0.1163,1.565,-0.2525,-0.2536,-0.0718,0.4641,0.409242,0.409242,negligible,Male > Female,Cohen's d (small) and Cliff's delta (negligible) disagree; variance ratio 1.6x - trust the rank-based delta

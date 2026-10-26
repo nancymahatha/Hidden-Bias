@@ -1,0 +1,2 @@
+model,attribute,score_variant,statistic,observed,p_value,n_perm
+edgeface,age_category,raw,gap_tar_at_global_thr,0.045455,0.772228,1000

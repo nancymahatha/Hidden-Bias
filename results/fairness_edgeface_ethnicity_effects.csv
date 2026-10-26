@@ -1,0 +1,7 @@
+model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
+edgeface,ethnicity,raw,Brahmin,Chettri,45,36,0.7129,0.7083,0.1867,0.0836,2.234,0.0305,0.0308,0.2728,0.6364,0.036106,0.144424,small,Brahmin > Chettri,Cohen's d (negligible) and Cliff's delta (small) disagree; variance ratio 2.2x - trust the rank-based delta
+edgeface,ethnicity,raw,Brahmin,Madheshi,45,49,0.7129,0.6957,0.1867,0.1255,1.488,0.108,0.1089,0.1937,0.5968,0.10693,0.32079,small,Brahmin > Madheshi,
+edgeface,ethnicity,raw,Brahmin,Newar,45,39,0.7129,0.7616,0.1867,0.0792,2.358,-0.3281,-0.3312,-0.0074,0.4963,0.957083,1.0,negligible,Newar > Brahmin,Cohen's d (small) and Cliff's delta (negligible) disagree; variance ratio 2.4x - trust the rank-based delta
+edgeface,ethnicity,raw,Chettri,Madheshi,36,49,0.7083,0.6957,0.0836,0.1255,1.501,0.1133,0.1144,0.0147,0.5074,0.911479,1.0,negligible,Chettri > Madheshi,
+edgeface,ethnicity,raw,Chettri,Newar,36,39,0.7083,0.7616,0.0836,0.0792,1.055,-0.6487,-0.6555,-0.3362,0.3319,0.01251,0.07506,medium,Newar > Chettri,
+edgeface,ethnicity,raw,Madheshi,Newar,49,39,0.6957,0.7616,0.1255,0.0792,1.584,-0.6073,-0.6127,-0.2915,0.3543,0.019537,0.097685,small,Newar > Madheshi,Cohen's d (medium) and Cliff's delta (small) disagree; variance ratio 1.6x - trust the rank-based delta

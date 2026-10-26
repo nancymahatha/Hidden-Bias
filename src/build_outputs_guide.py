@@ -27,7 +27,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS = PROJECT_ROOT / "results"
 METADATA = PROJECT_ROOT / "metadata"
 PUBLIC = METADATA / "public"
-DEMO = RESULTS / "_demo"
 OUTPUT = PROJECT_ROOT / "OUTPUTS_GUIDE.html"
 
 MODEL_LABEL = {"arcface": "ArcFace", "adaface": "AdaFace", "edgeface": "EdgeFace"}
@@ -123,13 +122,14 @@ were dropped later because no face could be detected.</p>
         "live in participants.csv instead.",
     )
     body += file_line(
-        METADATA / "participants_annotation.xlsx",
-        "The sheet you fill in by hand. One row per participant, dropdowns on every "
-        "categorical field. Nothing downstream can be computed until this is filled.",
+        METADATA / "participants.csv",
+        "The demographic table the fairness layer reads: one row per participant, "
+        "self-reported labels only. Written by src/import_annotation.py.",
     )
     body += file_line(
-        METADATA / "participants_DEMO.csv",
-        "Synthetic labels used only to test the fairness code. Never a finding.",
+        METADATA / "private" / "id_map.csv",
+        "Audit trail linking each de-identified photo back to the name it was "
+        "collected under. Stays on this machine; never published.",
     )
     body += "</ul>"
     body += table_block(PUBLIC / "image_inventory.csv", "The inventory, first rows", 8)
@@ -149,7 +149,7 @@ blurry. Only images that pass all three steps reach the models.</p>
 <ul class="files">
 """
     body += file_line(
-        PUBLIC / "retinaface_preprocessing_report.csv",
+        PUBLIC / "face_preprocessing_report.csv",
         "Per image: how many faces were found, detector confidence, and the outcome "
         "(aligned / no_face_detected).",
     )
@@ -384,15 +384,31 @@ any region causes demographic bias. It only shows which regions the model uses.<
     return body
 
 
+KNOWN_MODELS = ("arcface", "adaface", "edgeface")
+
+
+def parse_fairness_stem(stem: str) -> tuple[str, str]:
+    """Split 'fairness_arcface_age_category_groups' into (model, attribute)."""
+    core = stem
+    if core.startswith("fairness_"):
+        core = core[len("fairness_"):]
+    for suffix in ("_groups", "_disparity", "_effects", "_permutation"):
+        if core.endswith(suffix):
+            core = core[: -len(suffix)]
+            break
+    for model in KNOWN_MODELS:
+        if core.startswith(model + "_"):
+            return model, core[len(model) + 1:]
+    return "", ""
+
+
 def fairness_matrix() -> str:
     """Compact overview of every fairness run."""
     rows = []
-    for path in sorted((DEMO).glob("fairness_*_groups.csv")):
-        stem = path.stem  # fairness_<model>_<attribute>_DEMO_groups
-        parts = stem.split("_")
-        if len(parts) < 4:
+    for path in sorted(RESULTS.glob("fairness_*_groups.csv")):
+        model, attribute = parse_fairness_stem(path.stem)
+        if not model:
             continue
-        model, attribute = parts[1], "_".join(parts[2:-2])
         header, group_rows = read_csv(path)
         if header is None:
             continue
@@ -400,12 +416,12 @@ def fairness_matrix() -> str:
         n_groups = len(group_rows)
 
         disparity, _ = read_csv(
-            DEMO / f"fairness_{model}_{attribute}_DEMO_disparity.csv"
+            RESULTS / f"fairness_{model}_{attribute}_disparity.csv"
         )
         gap = ci = ""
         if disparity:
             d_header, d_rows = read_csv(
-                DEMO / f"fairness_{model}_{attribute}_DEMO_disparity.csv"
+                RESULTS / f"fairness_{model}_{attribute}_disparity.csv"
             )
             d_index = {name: position for position, name in enumerate(d_header)}
             for row in d_rows:
@@ -417,7 +433,7 @@ def fairness_matrix() -> str:
                     break
 
         perm_header, perm_rows = read_csv(
-            DEMO / f"fairness_{model}_{attribute}_DEMO_permutation.csv"
+            RESULTS / f"fairness_{model}_{attribute}_permutation.csv"
         )
         p_value = ""
         if perm_header and perm_rows:
@@ -449,10 +465,11 @@ def fairness_matrix() -> str:
 def stage_fairness() -> str:
     body = """
 <div class="warn">
-<strong>Synthetic labels.</strong> Every file in this section was produced with
-fabricated demographic labels, purely to prove the code works. The numbers are
-meaningless and must never be reported as findings. Real numbers appear once you
-fill <code>metadata/participants_annotation.xlsx</code>.
+<strong>Read the interval, not the point estimate.</strong> A gap is only called a
+finding when its 95% confidence interval excludes zero. Most point estimates in
+this section are small and their intervals cross zero, which means "not measured",
+not "no bias". The narrative version, with that distinction applied consistently,
+is <code>FAIRNESS_REPORT.md</code>.
 </div>
 <p class="lead">This is the part the project exists for: split the pairs by
 demographic group and ask whether the model treats every group the same way. Each
@@ -467,49 +484,49 @@ eleven runs have the same shape.</p>
 <ul class="files">
 """
     body += file_line(
-        DEMO / "fairness_arcface_ethnicity_DEMO_groups.csv",
+        RESULTS / "fairness_arcface_ethnicity_groups.csv",
         "One row per group: how many participants and pairs, and the full metric set.",
     )
     body += file_line(
-        DEMO / "fairness_arcface_ethnicity_DEMO_disparity.csv",
+        RESULTS / "fairness_arcface_ethnicity_disparity.csv",
         "The gaps between groups, each with a confidence interval.",
     )
     body += file_line(
-        DEMO / "fairness_arcface_ethnicity_DEMO_effects.csv",
+        RESULTS / "fairness_arcface_ethnicity_effects.csv",
         "Pairwise effect sizes on genuine scores, with Holm-corrected p-values.",
     )
     body += file_line(
-        DEMO / "fairness_arcface_ethnicity_DEMO_permutation.csv",
+        RESULTS / "fairness_arcface_ethnicity_permutation.csv",
         "Permutation test: is the gap bigger than chance relabelling would produce?",
     )
     body += "</ul>"
 
     body += table_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_groups.csv",
+        RESULTS / "fairness_arcface_ethnicity_groups.csv",
         "1. Per-group metrics",
     )
     body += image_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_tar.png",
+        RESULTS / "fairness_arcface_ethnicity_tar.png",
         "TAR per group under two threshold policies.",
     )
     body += image_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_distributions.png",
+        RESULTS / "fairness_arcface_ethnicity_distributions.png",
         "Genuine score distributions per group, with the global threshold marked.",
     )
     body += image_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_forest.png",
+        RESULTS / "fairness_arcface_ethnicity_forest.png",
         "Each group's deviation from the pooled average.",
     )
     body += table_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_disparity.csv",
+        RESULTS / "fairness_arcface_ethnicity_disparity.csv",
         "2. Disparity between groups",
     )
     body += table_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_effects.csv",
+        RESULTS / "fairness_arcface_ethnicity_effects.csv",
         "3. Pairwise effect sizes",
     )
     body += table_block(
-        DEMO / "fairness_arcface_ethnicity_DEMO_permutation.csv",
+        RESULTS / "fairness_arcface_ethnicity_permutation.csv",
         "4. Permutation test",
     )
 
@@ -559,9 +576,10 @@ the rank-based measure is the honest one.</li>
 <p class="read"><strong>How to read the permutation test.</strong> Shuffle which
 participant belongs to which group, recompute the gap, repeat 1000 times. The
 p-value is how often a random shuffle produces a gap at least as large as the real
-one. Small p = the real gap is unlikely to be chance. With synthetic labels this
-should come out non-significant — and it does (0.19 to 0.92), which is the
-sanity check that the test is not broken.</p>
+one. Small p = the real gap is unlikely to be chance. Every permutation test in
+this section is non-significant, which is consistent with the confidence intervals
+above: at this sample size the TAR gap is not distinguishable from relabelling
+noise.</p>
 """
     return body
 
@@ -574,12 +592,13 @@ def stage_files() -> str:
         ("metadata/public/", PUBLIC, "De-identified copies — safe to publish."),
         ("results/", RESULTS, "All computed outputs from the real dataset."),
         (
-            "results/_demo/",
-            DEMO,
-            "Outputs from the synthetic-label validation run. Regenerate any time "
-            "with src/make_demo_demographics.py. Never report these.",
+            "metadata/private/",
+            METADATA / "private",
+            "Name-to-ID mapping and the raw annotation export. Never publish.",
         ),
     ):
+        if not folder.is_dir():
+            continue
         items = sorted(
             path
             for path in folder.iterdir()

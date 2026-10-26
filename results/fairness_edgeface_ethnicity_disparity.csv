@@ -1,0 +1,9 @@
+model,attribute,score_variant,metric,value,ci_low,ci_high,ci_excludes_zero,best_group,worst_group,note
+edgeface,ethnicity,raw,gap_tar_at_global_thr,0.066667,0.0,0.1875,no,Newar,Brahmin,
+edgeface,ethnicity,raw,ratio_tar_at_global_thr,0.933333,0.8125,1.0,yes,Newar,Brahmin,min/max; 0.80 is the conventional adverse-impact floor
+edgeface,ethnicity,raw,gap_tar_at_fmr_1pct,0.088889,0.0,0.291667,no,Newar,Brahmin,
+edgeface,ethnicity,raw,gap_fmr_at_global_thr,0.031721,0.008785,0.11758,yes,Chettri,Madheshi,
+edgeface,ethnicity,raw,ratio_fmr_at_global_thr,0.078514,0.0,0.351448,no,Chettri,Madheshi,min/max; 0.80 is the conventional adverse-impact floor
+edgeface,ethnicity,raw,gap_eer,0.044767,0.0,0.126295,no,Chettri,Brahmin,
+edgeface,ethnicity,raw,gap_tar_calibrated,0.0888888888888889,nan,nan,,,,residual gap after per-group threshold calibration
+edgeface,ethnicity,raw,share_of_gap_from_threshold,-0.3333266667000001,nan,nan,,,,fraction of the deployment TAR gap removed by equalising FMR
