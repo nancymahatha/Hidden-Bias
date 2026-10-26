@@ -196,4 +196,12 @@ bash run_all.sh
 
 Model code is vendored under `third_party/` (AdaFace, EdgeFace) and loaded
 through `src/model_zoo.py`, so every stage treats the three embedders
-identically.
+identically. Both are git submodules, so fetch them after cloning:
+
+```bash
+git submodule update --init --recursive
+```
+
+Without that step `third_party/AdaFace` and `third_party/edgeface` are empty and
+`model_zoo.py` cannot load the AdaFace or EdgeFace embedders. ArcFace still works,
+since it comes from the `insightface` package.

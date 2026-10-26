@@ -34,6 +34,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_roster import PROJECT_ROOT, build, parse_filename  # noqa: E402
 
 METADATA = PROJECT_ROOT / "metadata"
+PRIVATE = METADATA / "private"
+ID_MAP = PRIVATE / "id_map.csv"
 PARTICIPANTS = METADATA / "participants.csv"
 PHOTO_ANGLES = METADATA / "private" / "photo_angles.csv"
 
@@ -73,17 +75,67 @@ def read_annotation(path: Path) -> list[dict]:
     return rows
 
 
+def original_names() -> dict[str, set[str]]:
+    """participant_id -> the original upload filenames, from the private id map.
+
+    This is the durable key for matching an annotation export back to a person.
+    Participant IDs are **positional**: deleting one participant renumbers
+    everyone after them, so an export made before a deletion carries IDs that no
+    longer mean what they say (a row labelled P043 may now belong to P042).
+    Filenames survive that renumbering, but the *current* filenames are
+    ``P017_left.jpg`` while the export still records the upload name, so the
+    original name is the only value that agrees on both sides.
+    """
+    if not ID_MAP.exists():
+        return {}
+    mapping: dict[str, set[str]] = {}
+    with ID_MAP.open(newline="", encoding="utf-8-sig") as handle:
+        for row in csv.DictReader(handle):
+            pid = (row.get("participant_id") or "").strip()
+            name = (row.get("original_name") or "").strip()
+            if pid and name:
+                mapping.setdefault(pid, set()).add(name)
+    return mapping
+
+
+def candidate_sets(person: dict, originals: dict[str, set[str]]) -> list[set[str]]:
+    """Filename sets that could identify *person* in an annotation export.
+
+    Two separate sets, not their union. A union would be larger than either side
+    whenever the two disagree, so exact-set equality could never hold - and for a
+    participant whose uploads all shared one name (P009's four images are all
+    ``image - Kiran Basnet.jpg``) the union is 5 names against the export's 1.
+    """
+    current = {Path(item["path"]).name for item in person["files"]}
+    sets = [current]
+    original = originals.get(person.get("id", ""), set())
+    if original and original != current:
+        sets.append(original)
+    return sets
+
+
 def match(people: list[dict], rows: list[dict]) -> tuple[dict, list[dict]]:
-    """Pair each roster person with the annotation row sharing their filenames."""
+    """Pair each roster person with the annotation row that belongs to them.
+
+    Matching is on filenames, never on the exported participant ID, because IDs
+    are positional and an export made before a deletion carries stale ones.
+    Each person is compared against both their current filenames and their
+    original upload names, so the match works before *and* after materialisation.
+
+    Two passes: exact filename-set equality first, so the overlap heuristic can
+    never steal a row that belongs somewhere else; then best overlap >= 0.5.
+    """
+    originals = original_names()
     remaining = list(rows)
     pairs: dict[str, dict] = {}
     unmatched_people: list[dict] = []
 
-    # exact filename-set matches first, so an overlap heuristic can never
-    # steal a row that belongs somewhere else
+    # exact filename-set matches first
     for person in people:
-        files = {Path(item["path"]).name for item in person["files"]}
-        hit = next((r for r in remaining if r["_files"] == files), None)
+        sets = candidate_sets(person, originals)
+        hit = next(
+            (row for row in remaining if any(row["_files"] == s for s in sets)), None
+        )
         if hit:
             pairs[person["id"]] = hit
             remaining.remove(hit)
@@ -93,10 +145,12 @@ def match(people: list[dict], rows: list[dict]) -> tuple[dict, list[dict]]:
     # then best-overlap for anything left
     still: list[dict] = []
     for person in unmatched_people:
-        files = {Path(item["path"]).name for item in person["files"]}
+        sets = candidate_sets(person, originals)
         best, score = None, 0.0
         for row in remaining:
-            overlap = len(files & row["_files"]) / max(len(files), 1)
+            overlap = max(
+                (len(s & row["_files"]) / max(len(s), 1) for s in sets), default=0.0
+            )
             if overlap > score:
                 best, score = row, overlap
         if best is not None and score >= 0.5:
@@ -156,6 +210,12 @@ def main() -> int:
         )
 
     # --- corrected angles --------------------------------------------------
+    # The annotator is looking at the photo, so their angle always wins over the
+    # one implied by the filename or folder. This applies to already-materialised
+    # participants too: the export now names their photos (P049_left.jpg), so a
+    # correction there is just as meaningful as one for a fresh upload. Angles are
+    # labels only - they never decide which pairs are compared - so honouring a
+    # correction cannot move any metric.
     angle_rows = []
     corrections = 0
     for person in people:
@@ -164,16 +224,10 @@ def main() -> int:
             continue
         for item in person["files"]:
             name = Path(item["path"]).name
-            if person["pool"] == "imported":
-                # these names carry no angle and repeat across folders, so the
-                # folder-derived angle stays authoritative
-                angle = item["angle"]
-            else:
-                angle = row["_photos"].get(name) or item["angle"]
-                _, derived = parse_filename(Path(name).stem)
-                expected = derived[0] if len(derived) == 1 else ""
-                if expected and angle and angle != expected:
-                    corrections += 1
+            chosen = row["_photos"].get(name)
+            angle = chosen or item["angle"]
+            if chosen and item["angle"] and chosen != item["angle"]:
+                corrections += 1
             angle_rows.append(
                 {
                     "participant_id": person["id"],

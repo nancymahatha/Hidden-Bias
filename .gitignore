@@ -43,6 +43,7 @@ OUTPUTS_GUIDE.html
 # contains the same identifiable faces as data/. Rebuild with
 #   python src/build_annotation_html.py
 ANNOTATE.html
+DATA_REVIEW.html
 
 # FAIRNESS_REPORT.md is deliberately NOT ignored: it is the primary written
 # output of the study and reviewers should be able to read it without running

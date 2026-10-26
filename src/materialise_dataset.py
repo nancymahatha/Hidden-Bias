@@ -105,10 +105,29 @@ def main() -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--apply", action="store_true", help="actually move the files")
     parser.add_argument("--dry-run", action="store_true", help="print the plan only")
+    parser.add_argument(
+        "--only-new",
+        action="store_true",
+        help="process only participants not already in the id map, and append to it "
+             "instead of rewriting. Use this when adding a batch to an existing dataset.",
+    )
     args = parser.parse_args()
     apply = args.apply and not args.dry_run
 
     operations, problems = plan()
+
+    # Participants already materialised. Re-processing them would rewrite the
+    # audit map with the post-move source path and lose the true original, so a
+    # batch addition must touch only the new IDs and append to the map.
+    existing: list[dict] = []
+    if args.only_new and ID_MAP.exists():
+        with ID_MAP.open(newline="", encoding="utf-8-sig") as handle:
+            existing = list(csv.DictReader(handle))
+        known = {(row.get("participant_id") or "").strip() for row in existing}
+        before = len(operations)
+        operations = [op for op in operations if op["participant_id"] not in known]
+        print(f"--only-new: {len(operations)} of {before} photos are new "
+              f"({len(known)} participants already in the id map)")
 
     missing = [op for op in operations if not op["source"].exists()]
     print(f"photos planned      : {len(operations)}")
@@ -184,6 +203,8 @@ def main() -> int:
             fieldnames=("participant_id", "new_file", "angle", "original_name", "original_path"),
         )
         writer.writeheader()
+        for row in existing:
+            writer.writerow(row)
         for op in operations:
             writer.writerow(
                 {
@@ -194,7 +215,8 @@ def main() -> int:
                     "original_path": str(op["source"]),
                 }
             )
-    print(f"audit map written to {ID_MAP.relative_to(PROJECT_ROOT)}")
+    print(f"audit map written to {ID_MAP.relative_to(PROJECT_ROOT)} "
+          f"({len(existing)} existing + {len(operations)} new rows)")
 
     # --- clear the emptied collection tree --------------------------------
     for folder in sorted(EXTRACTED.rglob("*"), reverse=True):

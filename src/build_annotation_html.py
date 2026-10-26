@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import csv
 import io
 import json
 import sys
@@ -38,6 +39,19 @@ from build_roster import PROJECT_ROOT, build  # noqa: E402
 from import_annotation import match, read_annotation  # noqa: E402
 
 EXTRACTED = PROJECT_ROOT / "data" / "raw" / "extracted"
+PARTICIPANTS_CSV = PROJECT_ROOT / "metadata" / "participants.csv"
+
+
+def annotated_ids() -> set[str]:
+    """Participant IDs that already have a row in metadata/participants.csv."""
+    if not PARTICIPANTS_CSV.exists():
+        return set()
+    with PARTICIPANTS_CSV.open(newline="", encoding="utf-8-sig") as handle:
+        return {
+            (row.get("participant_id") or "").strip()
+            for row in csv.DictReader(handle)
+            if (row.get("participant_id") or "").strip()
+        }
 
 #: The five groups as the annotator asked for them. Tamang and Rai are merged
 #: into one label because both are represented by a single participant pair.
@@ -226,6 +240,14 @@ button.ghost:hover{background:#eef1f6;color:var(--ink)}
 .note ul{margin:8px 0 0;padding-left:18px}
 .note li{margin:3px 0}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(430px,1fr))}
+/* grouped mode: the outer container stops being a grid so the section
+   headings can sit between full-width rows of cards */
+#grid.grouped{display:block}
+.grouphead{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px;
+  padding-bottom:8px;border-bottom:2px solid var(--line)}
+#grid.grouped > .grouphead:first-child{margin-top:2px}
+.grouphead h2{font-size:16px;margin:0;letter-spacing:.2px}
+.grouphead .gcount{color:var(--muted);font-size:12.5px;margin-left:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:14px;box-shadow:var(--shadow);transition:.18s}
 .card.done{border-color:#bfe4d0;background:linear-gradient(0deg,var(--ok-soft),var(--ok-soft)) content-box,#fff}
@@ -273,6 +295,8 @@ JS = """
 const DATA = window.__PEOPLE__;
 const ETH = window.__ETH__, SEX = window.__SEX__, AGE = window.__AGE__, ANG = window.__ANG__;
 const KEY = 'fusemachine_annotation_v2';
+// when true the cards are rendered in one section per ethnicity
+const GROUP = !!window.__GROUP__;
 
 // answers already exported are baked in as a starting point; anything saved in
 // this browser since then wins over them
@@ -332,7 +356,7 @@ function opts(list, current, blank){
 function render(){
   const grid = document.getElementById('grid');
   const L = labels();
-  grid.innerHTML = DATA.map(p => {
+  const card = p => {
     const r = rec(p.id);
     const complete = r.ethnicity && r.sex && r.age;
     const hint = p.hint || {};
@@ -371,7 +395,35 @@ function render(){
         hintBtn +
       '</div>' +
     '</article>';
-  }).join('');
+  };
+
+  grid.classList.toggle('grouped', !!GROUP);
+
+  if(!GROUP){
+    grid.innerHTML = DATA.map(card).join('');
+  } else {
+    // section per ethnicity, in the canonical order; anyone whose ethnicity is
+    // still blank collects at the end so an unfinished row cannot hide
+    const buckets = {};
+    DATA.forEach(p => {
+      const key = rec(p.id).ethnicity || '__none__';
+      (buckets[key] = buckets[key] || []).push(p);
+    });
+    const order = ETH.concat(['__none__']);
+    let markup = '';
+    order.forEach(key => {
+      const items = buckets[key];
+      if(!items || !items.length) return;
+      const photos = items.reduce((n, p) => n + p.photos.length, 0);
+      const name = key === '__none__' ? 'Ethnicity not set' : key;
+      markup += '<div class="grouphead"><h2>' + name + '</h2>' +
+        '<span class="gcount">' + items.length +
+        (items.length === 1 ? ' person' : ' people') + ' &middot; ' + photos +
+        (photos === 1 ? ' photo' : ' photos') + '</span></div>';
+      markup += '<div class="grid">' + items.map(card).join('') + '</div>';
+    });
+    grid.innerHTML = markup;
+  }
   applyFilter();
   save();
 }
@@ -475,23 +527,33 @@ document.getElementById('search').addEventListener('input', e => {
     const orig = (card.querySelector('.orig') || {}).textContent || '';
     card.classList.toggle('hidden', q && !id.includes(q) && !orig.toLowerCase().includes(q));
   });
+  // in grouped mode, drop a heading whose whole section was filtered out
+  if(GROUP){
+    document.querySelectorAll('.grouphead').forEach(head => {
+      const section = head.nextElementSibling;
+      const any = section && section.querySelector('.card:not(.hidden)');
+      head.style.display = any ? '' : 'none';
+      if(section) section.style.display = any ? '' : 'none';
+    });
+  }
 });
 
 render();
 """
 
 
-def html(payload: list[dict], seed: dict) -> str:
+def html(payload: list[dict], seed: dict, group: bool = False) -> str:
     data = json.dumps(payload, ensure_ascii=False)
     seed_json = json.dumps(seed, ensure_ascii=False)
+    title = "Participants by ethnicity" if group else "Annotate participants"
     return (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
         "<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
-        "<title>Annotate participants</title>\n"
+        f"<title>{title}</title>\n"
         f"<style>{CSS}</style>\n</head>\n<body>\n"
         '<div class="bar"><div class="bar-in">\n'
-        "  <h1>Annotate participants</h1>\n"
+        f"  <h1>{title}</h1>\n"
         '  <div class="progress"><div class="track"><div class="fill" id="fill"></div></div>\n'
         '    <div class="count" id="count"></div></div>\n'
         '  <div class="seg">\n'
@@ -529,6 +591,7 @@ def html(payload: list[dict], seed: dict) -> str:
         f"window.__SEX__ = {json.dumps(list(SEX_OPTIONS))};\n"
         f"window.__AGE__ = {json.dumps(list(AGE_OPTIONS))};\n"
         f"window.__ANG__ = {json.dumps(list(ANGLE_OPTIONS))};\n"
+        f"window.__GROUP__ = {json.dumps(bool(group))};\n"
         f"{JS}\n"
         "</script>\n</body>\n</html>\n"
     )
@@ -543,9 +606,23 @@ def main() -> int:
                         help="JPEG quality of the embedded thumbnails")
     parser.add_argument("--from-csv", type=Path, default=None,
                         help="pre-fill the page with answers from an earlier annotation export")
+    parser.add_argument("--only-new", action="store_true",
+                        help="show only people not yet in metadata/participants.csv, so a "
+                             "batch can be annotated without re-exporting everyone")
+    parser.add_argument("--group", action="store_true",
+                        help="render one section per ethnicity instead of a flat list")
     args = parser.parse_args()
 
     people = build()
+
+    if args.only_new:
+        already = annotated_ids()
+        before = len(people)
+        people = [p for p in people if p["id"] not in already]
+        print(f"--only-new: {len(people)} of {before} people still need annotating")
+        if not people:
+            print("nothing to annotate - every person in the roster already has a row")
+            return 0
     pairs: dict = {}
     if args.from_csv:
         rows = read_annotation(args.from_csv)
@@ -555,7 +632,7 @@ def main() -> int:
     print("Collecting people and embedding photos...")
     payload, seed = collect(people, pairs, args.max_side, args.quality)
 
-    document = html(payload, seed)
+    document = html(payload, seed, group=args.group)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(document, encoding="utf-8")
     size = args.out.stat().st_size / (1024 * 1024)

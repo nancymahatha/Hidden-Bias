@@ -192,9 +192,27 @@ def build() -> list[dict]:
     people = imported_people()
     people += loose_people(RAW, "new")
     people += loose_people(DATA, "stray")
-    for order, record in enumerate(people, start=1):
-        # the participant id is positional: roster order defines it
-        record["id"] = f"P{order:03d}"
+
+    # An imported participant's ID is already written into their filenames
+    # (P017_left.jpg), so it is permanent. Assigning by roster position instead
+    # would renumber everyone after a deleted participant, silently desyncing
+    # every ID from the file it names - which is how a stale export once paired
+    # one person's labels with another's face. Positional numbering is only used
+    # to mint IDs for people who do not have one yet, and it continues after the
+    # highest ID in use so a gap is never reused.
+    used = {
+        record["person_key"]
+        for record in people
+        if record["pool"] == "imported" and record["person_key"]
+    }
+    next_number = max((int(pid[1:]) for pid in used if pid[1:].isdigit()), default=0)
+
+    for record in people:
+        if record["pool"] == "imported" and record["person_key"]:
+            record["id"] = record["person_key"]
+        else:
+            next_number += 1
+            record["id"] = f"P{next_number:03d}"
         record["issues"] = issues_for(record)
         record["angles"] = sorted(
             {item["angle"] for item in record["files"] if item["angle"]}

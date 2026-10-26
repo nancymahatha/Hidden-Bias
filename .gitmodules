@@ -1,0 +1,6 @@
+[submodule "third_party/AdaFace"]
+	path = third_party/AdaFace
+	url = https://github.com/mk-minchul/AdaFace.git
+[submodule "third_party/edgeface"]
+	path = third_party/edgeface
+	url = https://github.com/otroshi/edgeface.git

@@ -10,7 +10,7 @@ detectable**, and **the labels exist and are self-reported**. Nothing else.
 
 ## Part 0 — before the first session (30 minutes, once)
 
-1. **Assign the IDs.** P001–P042 are taken. Start new participants at **P043**.
+1. **Assign the IDs.** P001–P049 are taken. Start new participants at **P050**.
    Write the ID on a slip and hand it to the participant, or keep a paper list.
    The ID is what ties photos to labels, so it has to be decided *before* the
    camera comes out.
