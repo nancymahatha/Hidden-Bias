@@ -53,6 +53,32 @@ def annotated_ids() -> set[str]:
             if (row.get("participant_id") or "").strip()
         }
 
+def seed_from_participants() -> dict:
+    """Existing answers from metadata/participants.csv, shaped like an export.
+
+    Returned in the same form ``match()`` produces so ``collect()`` does not need
+    to know where the answers came from. ``_photos`` is empty on purpose: angle
+    corrections are already applied to the roster from ``photo_angles.csv``, so
+    there is nothing to override here.
+    """
+    if not PARTICIPANTS_CSV.exists():
+        return {}
+    seeded: dict = {}
+    with PARTICIPANTS_CSV.open(newline="", encoding="utf-8-sig") as handle:
+        for row in csv.DictReader(handle):
+            pid = (row.get("participant_id") or "").strip()
+            if not pid:
+                continue
+            seeded[pid] = {
+                "ethnicity": (row.get("ethnicity") or "").strip(),
+                "gender": (row.get("gender") or "").strip(),
+                "age_category": (row.get("age_category") or "").strip(),
+                "skin_tone_monk": (row.get("skin_tone_monk") or "").strip(),
+                "_photos": {},
+            }
+    return seeded
+
+
 #: The five groups as the annotator asked for them. Tamang and Rai are merged
 #: into one label because both are represented by a single participant pair.
 ETHNICITY_OPTIONS = ("Newar", "Madheshi", "Brahmin", "Chettri", "Tamang_Rai")
@@ -60,6 +86,14 @@ ETHNICITY_OPTIONS = ("Newar", "Madheshi", "Brahmin", "Chettri", "Tamang_Rai")
 SEX_OPTIONS = ("Female", "Male", "Other")
 
 AGE_OPTIONS = ("young", "adult", "old")
+
+#: Monk Skin Tone scale, recorded from what the participant says about
+#: themselves - never judged from the photograph. Deliberately optional: it does
+#: not gate the "done" state, because the cohort collected before this field
+#: existed has no values and a required field would mark every one of them
+#: incomplete. "unknown" is an explicit answer so that a blank is never silently
+#: read as a value.
+MONK_OPTIONS = tuple(str(value) for value in range(1, 11)) + ("unknown",)
 
 ANGLE_OPTIONS = ("Front", "3-4 Left", "3-4 Right", "From Top", "Exclude")
 
@@ -194,6 +228,7 @@ def collect(people: list[dict], pairs: dict, max_side: int, quality: int) -> tup
                 "ethnicity": row.get("ethnicity", "").strip(),
                 "sex": row.get("gender", "").strip(),
                 "age": row.get("age_category", "").strip(),
+                "monk": row.get("skin_tone_monk", "").strip(),
                 "angles": angles,
                 "confirmed": False,
             }
@@ -268,9 +303,10 @@ figcaption{margin-top:4px}
   border-radius:6px;background:#f4f6f9;padding:3px 4px;cursor:pointer}
 .angle:hover{border-color:var(--line)}
 .angle.changed{background:var(--warn-soft);color:var(--warn);font-weight:600}
-.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600;
   text-transform:uppercase;letter-spacing:.03em}
+.field label .opt{font-weight:400;text-transform:none;letter-spacing:0;opacity:.7}
 .field select{width:100%;font:inherit;font-size:13.5px;padding:7px 8px;border-radius:8px;
   border:1px solid var(--line);background:#fff;color:var(--ink)}
 .field select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
@@ -293,7 +329,8 @@ figcaption{margin-top:4px}
 
 JS = """
 const DATA = window.__PEOPLE__;
-const ETH = window.__ETH__, SEX = window.__SEX__, AGE = window.__AGE__, ANG = window.__ANG__;
+const ETH = window.__ETH__, SEX = window.__SEX__, AGE = window.__AGE__, ANG = window.__ANG__,
+      MONK = window.__MONK__;
 const KEY = 'fusemachine_annotation_v2';
 // when true the cards are rendered in one section per ethnicity
 const GROUP = !!window.__GROUP__;
@@ -312,7 +349,7 @@ function save(){
   document.getElementById('fill').style.width = (100*done()/DATA.length) + '%';
 }
 function rec(id){
-  if(!state[id]) state[id] = {ethnicity:'', sex:'', age:'', angles:{}, confirmed:false};
+  if(!state[id]) state[id] = {ethnicity:'', sex:'', age:'', monk:'', angles:{}, confirmed:false};
   return state[id];
 }
 function done(){
@@ -387,6 +424,9 @@ function render(){
           (r.sex ? '' : 'empty') + '">' + opts(SEX, r.sex, 'choose...') + '</select></div>' +
         '<div class="field"><label>Age</label><select data-id="' + p.id + '" data-k="age" class="' +
           (r.age ? '' : 'empty') + '">' + opts(AGE, r.age, 'choose...') + '</select></div>' +
+        '<div class="field"><label>Monk skin tone <span class="opt">optional</span></label>' +
+          '<select data-id="' + p.id + '" data-k="monk" class="' + (r.monk ? '' : 'empty') + '">' +
+          opts(MONK, r.monk, 'not recorded') + '</select></div>' +
       '</div>' +
       '<div class="result">' +
         (L[p.id]
@@ -492,7 +532,7 @@ document.getElementById('export').addEventListener('click', () => {
   // Column names match metadata/participants.csv so the file drops straight
   // into merge_demographics.py without a conversion step.
   const head = ['participant_id','unique_label','ethnicity','gender','age_category',
-                'consent','self_reported','notes'];
+                'skin_tone_monk','consent','self_reported','notes'];
   const rows = DATA.map(p => {
     const r = rec(p.id);
     const photos = p.photos.map((ph, i) => {
@@ -500,7 +540,7 @@ document.getElementById('export').addEventListener('click', () => {
       return ph.file + '=' + angle;
     }).join(' | ');
     return [p.id, L[p.id] || '', r.ethnicity || '', r.sex || '', r.age || '',
-            'yes', 'yes', 'photos: ' + photos];
+            r.monk || '', 'yes', 'yes', 'photos: ' + photos];
   });
   const csv = [head, ...rows]
     .map(row => row.map(cell => '"' + String(cell).replace(/"/g,'""') + '"').join(','))
@@ -574,6 +614,9 @@ def html(payload: list[dict], seed: dict, group: bool = False) -> str:
         "    <ul>\n"
         "      <li><b>Ethnicity</b> must be what the participant told you. Never judge it from the face.</li>\n"
         "      <li><b>Age</b> is a band: young, adult, old.</li>\n"
+        "      <li><b>Monk skin tone</b> (1-10) is optional, and must be the participant's "
+        "own answer about themselves - never judged from the photograph. If they would "
+        "rather not say, leave it as <i>not recorded</i> instead of guessing.</li>\n"
         "      <li><b>The unique label</b> appears once all three are set, e.g.\n"
         "      <code>newar young girl 1</code>. Two different people with identical answers\n"
         "      get <code>1</code> and <code>2</code>, so they never merge into one identity.</li>\n"
@@ -589,8 +632,8 @@ def html(payload: list[dict], seed: dict, group: bool = False) -> str:
         f"window.__SEED__ = {seed_json};\n"
         f"window.__ETH__ = {json.dumps(list(ETHNICITY_OPTIONS))};\n"
         f"window.__SEX__ = {json.dumps(list(SEX_OPTIONS))};\n"
-        f"window.__AGE__ = {json.dumps(list(AGE_OPTIONS))};\n"
-        f"window.__ANG__ = {json.dumps(list(ANGLE_OPTIONS))};\n"
+        f"window.__MONK__ = {json.dumps(list(MONK_OPTIONS))};\n"
+        f"window.__AGE__ = {json.dumps(list(AGE_OPTIONS))};\n"        f"window.__ANG__ = {json.dumps(list(ANGLE_OPTIONS))};\n"
         f"window.__GROUP__ = {json.dumps(bool(group))};\n"
         f"{JS}\n"
         "</script>\n</body>\n</html>\n"
@@ -628,6 +671,13 @@ def main() -> int:
         rows = read_annotation(args.from_csv)
         pairs, _ = match(people, rows)
         print(f"pre-filling from {args.from_csv.name}: {len(pairs)} matched")
+    else:
+        # With no export supplied, start from the canonical participant table so
+        # the page opens showing what has already been recorded. Otherwise every
+        # already-annotated person looks blank and the annotator has to redo 48
+        # people to reach a state the project is already in.
+        pairs = seed_from_participants()
+        print(f"pre-filling from metadata/participants.csv: {len(pairs)} matched")
 
     print("Collecting people and embedding photos...")
     payload, seed = collect(people, pairs, args.max_side, args.quality)

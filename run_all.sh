@@ -71,11 +71,19 @@ done
 echo ""
 if [ -f metadata/participants.csv ]; then
   echo ">>>>>>>>>>>>>>>>>> fairness analysis <<<<<<<<<<<<<<<<<<<<<<"
-  "$PY" src/fairness_analysis.py --all-models --all-attributes
+  "$PY" src/fairness_analysis.py --all-models --all-attributes --n-perm 10000
 
   echo ""
   echo ">>>>>>>>>>>>>>>>>> cross-model agreement (FR19) <<<<<<<<<<<<"
   "$PY" src/cross_model_fairness.py
+
+  echo ""
+  echo ">>>>>>>>>>>>>>>>>> quality confound check <<<<<<<<<<<<<<<<<<"
+  "$PY" src/quality_stratified.py --models $MODELS
+
+  echo ""
+  echo ">>>>>>>>>>>>>>>>>> cluster-robust model <<<<<<<<<<<<<<<<<<<<"
+  "$PY" src/cluster_robust.py --models $MODELS
 
   echo ""
   echo ">>>>>>>>>>>>>>>>>> fairness report <<<<<<<<<<<<<<<<<<<<<<<<<"

@@ -7,9 +7,34 @@ exactly the same protocol.
 from pathlib import Path
 
 import numpy as np
+from scipy import stats as scipy_stats
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
+
+
+def clopper_pearson(successes: int, trials: int, alpha: float = 0.05):
+    """Exact (Clopper-Pearson) interval for a binomial proportion.
+
+    The normal approximation is unusable at the sample sizes this audit runs at:
+    several groups record 0 false matches out of ~3,500 impostor comparisons,
+    where the Wald interval collapses to a zero-width point at 0 and reports
+    impossible certainty - precisely where the between-group comparison is being
+    made. The exact interval gives an honest upper bound instead.
+    """
+    if trials <= 0:
+        return float("nan"), float("nan")
+    successes = int(successes)
+    trials = int(trials)
+    if successes <= 0:
+        low = 0.0
+    else:
+        low = float(scipy_stats.beta.ppf(alpha / 2.0, successes, trials - successes + 1))
+    if successes >= trials:
+        high = 1.0
+    else:
+        high = float(scipy_stats.beta.ppf(1.0 - alpha / 2.0, successes + 1, trials - successes))
+    return low, high
 
 
 def load_pair_scores(model: str):
@@ -85,7 +110,9 @@ def summarise(genuine: np.ndarray, impostor: np.ndarray) -> dict:
     """Compact metric bundle for a single (genuine, impostor) score pair."""
     eer_stats = eer(genuine, impostor)
     tar_1, _ = tar_at_fmr(genuine, impostor, 0.01)
-    tar_01, _ = tar_at_fmr(genuine, impostor, 0.001)
+    # No TAR @ FMR=0.1% is produced. At ~10,000 impostor pairs that operating
+    # point is set by about ten pairs, so the estimate swings several points
+    # between resamples and cannot support a claim. Only FMR >= 1% is reported.
     return {
         "genuine_pairs": int(len(genuine)),
         "impostor_pairs": int(len(impostor)),
@@ -94,7 +121,6 @@ def summarise(genuine: np.ndarray, impostor: np.ndarray) -> dict:
         "fmr_at_eer": eer_stats["fmr"],
         "fnmr_at_eer": eer_stats["fnmr"],
         "tar_at_fmr_1pct": tar_1,
-        "tar_at_fmr_0.1pct": tar_01,
         "roc_auc": roc_auc(genuine, impostor),
         "genuine_mean": float(np.mean(genuine)),
         "impostor_mean": float(np.mean(impostor)),

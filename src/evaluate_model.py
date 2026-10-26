@@ -108,7 +108,6 @@ def main():
         )
     )
     print(f"TAR @ FMR=1%: {summary['tar_at_fmr_1pct']:.4f}")
-    print(f"TAR @ FMR=0.1%: {summary['tar_at_fmr_0.1pct']:.4f}")
     print(f"Saved: {metrics_file.name}, {summary_file.name}, ROC and DET curves")
 
 

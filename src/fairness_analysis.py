@@ -71,13 +71,12 @@ from demographics import (
     participant_index,
 )
 from model_zoo import AVAILABLE_MODELS
-from verification import eer, roc_auc, tar_at_fmr
+from verification import clopper_pearson, eer, roc_auc, tar_at_fmr
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
 
 TARGET_FMR = 0.01
-SECONDARY_FMR = 0.001
 
 GROUP_COLUMNS = (
     "model",
@@ -92,11 +91,17 @@ GROUP_COLUMNS = (
     "n_impostor_cross",
     "global_threshold",
     "group_threshold",
+    "n_false_matches",
     "fmr_at_global_thr",
+    "fmr_ci_low",
+    "fmr_ci_high",
+    "n_true_accepts",
+    "n_false_rejects",
     "fnmr_at_global_thr",
     "tar_at_global_thr",
+    "tar_ci_low",
+    "tar_ci_high",
     "tar_at_fmr_1pct",
-    "tar_at_fmr_0.1pct",
     "eer",
     "eer_threshold",
     "roc_auc",
@@ -151,10 +156,13 @@ NUMERIC_METRICS = (
     "global_threshold",
     "group_threshold",
     "fmr_at_global_thr",
+    "fmr_ci_low",
+    "fmr_ci_high",
     "fnmr_at_global_thr",
     "tar_at_global_thr",
+    "tar_ci_low",
+    "tar_ci_high",
     "tar_at_fmr_1pct",
-    "tar_at_fmr_0.1pct",
     "eer",
     "eer_threshold",
     "roc_auc",
@@ -164,6 +172,12 @@ NUMERIC_METRICS = (
     "impostor_mean",
     "impostor_std",
 )
+
+# Counts behind each rate. A rate without its denominator is not evidence, so
+# every proportion reported by this module is written out with the raw numerator
+# and denominator beside it, and the exact intervals below are computed from
+# these counts rather than from a normal approximation.
+COUNT_METRICS = ("n_false_matches", "n_true_accepts", "n_false_rejects")
 
 
 # --------------------------------------------------------------------------- #
@@ -271,17 +285,36 @@ def group_metrics(genuine, impostor_within, impostor_cross, global_threshold, ta
 
     if n_genuine == 0 or n_impostor == 0:
         result.update({key: float("nan") for key in NUMERIC_METRICS})
+        result.update({key: 0 for key in COUNT_METRICS})
         return result
 
     group_threshold = threshold_at_fmr(impostor_within, target)
+
+    # Counts first, rates second. Every proportion below is derived from these
+    # integers so a reader can recompute it, and so that a zero reads as
+    # "0 of 3,618" rather than a bare 0.000 that looks like certainty.
+    n_false_matches = int(np.sum(impostor_within >= global_threshold))
+    n_true_accepts = int(np.sum(genuine >= global_threshold))
+    n_false_rejects = int(n_genuine - n_true_accepts)
+    fmr = n_false_matches / n_impostor
+    tar = n_true_accepts / n_genuine
+    fmr_low, fmr_high = clopper_pearson(n_false_matches, n_impostor)
+    tar_low, tar_high = clopper_pearson(n_true_accepts, n_genuine)
 
     result.update(
         {
             "global_threshold": global_threshold,
             "group_threshold": group_threshold,
-            "fmr_at_global_thr": float(np.mean(impostor_within >= global_threshold)),
+            "n_false_matches": n_false_matches,
+            "fmr_at_global_thr": fmr,
+            "fmr_ci_low": fmr_low,
+            "fmr_ci_high": fmr_high,
+            "n_true_accepts": n_true_accepts,
+            "n_false_rejects": n_false_rejects,
             "fnmr_at_global_thr": float(np.mean(genuine < global_threshold)),
-            "tar_at_global_thr": float(np.mean(genuine >= global_threshold)),
+            "tar_at_global_thr": tar,
+            "tar_ci_low": tar_low,
+            "tar_ci_high": tar_high,
             "tar_at_fmr_1pct": float(np.mean(genuine >= group_threshold)),
             "genuine_mean": float(np.mean(genuine)),
             "genuine_std": float(np.std(genuine, ddof=1)) if n_genuine > 1 else float("nan"),
@@ -292,13 +325,11 @@ def group_metrics(genuine, impostor_within, impostor_cross, global_threshold, ta
         }
     )
 
-    if n_impostor >= 100:
-        result["tar_at_fmr_0.1pct"] = float(
-            np.mean(genuine >= threshold_at_fmr(impostor_within, SECONDARY_FMR))
-        )
-    else:
-        result["tar_at_fmr_0.1pct"] = float("nan")
-
+    # No TAR @ FMR=0.1% is reported. Estimating a 0.1% rate needs roughly
+    # 10,000 impostor comparisons before even one false match is expected; at
+    # this cohort's ~3,500 within-group comparisons the estimate is driven by a
+    # handful of pairs and moves by several points under resampling. Reporting
+    # it would put a number in the paper that the data cannot support.
     result["eer"], result["eer_threshold"] = safe_eer(genuine, impostor_within)
     result["roc_auc"] = safe_auc(genuine, impostor_within)
     result["d_prime"] = d_prime(genuine, impostor_within)
@@ -1119,7 +1150,7 @@ def main():
         help="raw cosine similarity, or cohort-normalised scores",
     )
     parser.add_argument("--n-boot", type=int, default=1000)
-    parser.add_argument("--n-perm", type=int, default=1000)
+    parser.add_argument("--n-perm", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--min-participants-per-group", type=int, default=3)
     parser.add_argument("--min-genuine-pairs", type=int, default=10)

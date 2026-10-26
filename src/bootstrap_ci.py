@@ -39,7 +39,7 @@ from verification import eer, roc_auc, tar_at_fmr
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
 
-METRIC_NAMES = ("eer", "tar_at_fmr_1pct", "tar_at_fmr_0.1pct", "roc_auc")
+METRIC_NAMES = ("eer", "tar_at_fmr_1pct", "roc_auc")
 
 
 def compute_metrics(genuine: np.ndarray, impostor: np.ndarray) -> dict:
@@ -48,12 +48,10 @@ def compute_metrics(genuine: np.ndarray, impostor: np.ndarray) -> dict:
 
     eer_stats = eer(genuine, impostor)
     tar_1, _ = tar_at_fmr(genuine, impostor, 0.01)
-    tar_01, _ = tar_at_fmr(genuine, impostor, 0.001)
 
     return {
         "eer": eer_stats["fmr"] / 2.0 + eer_stats["fnmr"] / 2.0,
         "tar_at_fmr_1pct": tar_1,
-        "tar_at_fmr_0.1pct": tar_01,
         "roc_auc": roc_auc(genuine, impostor),
     }
 

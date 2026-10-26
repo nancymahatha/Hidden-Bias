@@ -3,7 +3,7 @@
 The annotation page writes ``annotation.csv`` with the columns
 
     participant_id, unique_label, ethnicity, gender, age_category,
-    consent, self_reported, notes
+    skin_tone_monk, consent, self_reported, notes
 
 Two things make the import non-trivial:
 
@@ -114,6 +114,25 @@ def candidate_sets(person: dict, originals: dict[str, set[str]]) -> list[set[str
     return sets
 
 
+def clean_monk(value: str) -> str:
+    """Normalise a Monk skin tone answer to "1".."10", or blank.
+
+    The dropdown offers 1-10 plus "unknown". Anything else - a stray float from
+    a spreadsheet, an empty cell, the literal "unknown" - becomes blank, so the
+    downstream derivation treats it as *not recorded* rather than inventing a
+    category. Blank and "unknown" are deliberately the same value: neither is
+    data, and distinguishing them would suggest one carries information.
+    """
+    text = (value or "").strip()
+    if not text or text.lower() in {"unknown", "na", "n/a", "-"}:
+        return ""
+    try:
+        number = int(float(text))
+    except ValueError:
+        return ""
+    return str(number) if 1 <= number <= 10 else ""
+
+
 def match(people: list[dict], rows: list[dict]) -> tuple[dict, list[dict]]:
     """Pair each roster person with the annotation row that belongs to them.
 
@@ -199,7 +218,7 @@ def main() -> int:
                 "age": "",
                 "age_category": row.get("age_category", "").strip(),
                 "skin_tone_fitzpatrick": "",
-                "skin_tone_monk": "",
+                "skin_tone_monk": clean_monk(row.get("skin_tone_monk", "")),
                 "skin_tone_category": "",
                 "consent": row.get("consent", "yes").strip() or "yes",
                 "self_reported": row.get("self_reported", "yes").strip() or "yes",

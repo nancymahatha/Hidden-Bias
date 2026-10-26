@@ -123,11 +123,37 @@ ID, so it survives a renumbering. It also writes the annotator's corrected angle
 
 | Script | Input | Output | Command |
 |---|---|---|---|
-| `fairness_analysis.py` | pair scores + `participants.csv` | `fairness_<model>_<attr>_groups/disparity/effects/permutation.csv` + 3 PNGs | `python src/fairness_analysis.py --all-models --all-attributes` |
+| `fairness_analysis.py` | pair scores + `participants.csv` | `fairness_<model>_<attr>_groups/disparity/effects/permutation.csv` + 3 PNGs | `python src/fairness_analysis.py --all-models --all-attributes --n-perm 10000` |
+| `quality_stratified.py` | pair scores + quality report | `quality_stratified_<model>.csv`, `quality_stratified_summary.csv`, PNG | `python src/quality_stratified.py --models arcface adaface edgeface` |
+| `cluster_robust.py` | pair scores + `participants.csv` | `cluster_robust_<model>_<attr>.csv` | `python src/cluster_robust.py --models arcface adaface edgeface` |
 
 Two threshold policies are computed and reported separately: **global** (one threshold for
 everyone — the deployment view) and **per-group calibrated** (equalised FMR — isolates whether a
 gap is threshold placement or genuine score separation).
+
+Three conventions hold across all three scripts and should not be relaxed:
+
+- **Every rate carries its counts.** `fmr_at_global_thr` is always accompanied by
+  `n_false_matches` / `n_impostor_within`, and `fmr_ci_low/high` is the exact Clopper-Pearson
+  interval, not a normal approximation. At this sample size the approximation collapses to a
+  zero-width interval wherever a group records no errors, which asserts certainty exactly where
+  the comparison is being made.
+- **Nothing below a 1% false match rate is reported.** TAR at FMR = 0.1% was removed from
+  `verification.summarise`, `bootstrap_ci` and the per-group tables: the impostor pair count is an
+  order of magnitude short of what that operating point needs.
+- **Permutations default to 10,000**, with a fixed seed (`--seed 42`). At 1,000 the p-value
+  resolution near 0.05 is too coarse to support a claim either way.
+
+`quality_stratified.py` answers the confound question directly — impostor pairs are scored by the
+quality of their worse image, cut into tertiles, and each group's FMR is recomputed inside each
+tertile. Its `top_participant_share` column reports how much of a cell's false matches come from
+one participant, so a look-alike pair is visible rather than being read as a group rate.
+
+`cluster_robust.py` fits a **linear probability model** with two-way cluster-robust standard
+errors (Cameron-Gelbach-Miller, clustered on both participants). It is not logistic regression
+because two groups record zero false matches, where the logistic coefficient diverges — dropping
+them would destroy the comparison being made. Coefficients are risk differences in percentage
+points.
 
 ## Stage 9 — Cross-model comparison and report (FR19)
 

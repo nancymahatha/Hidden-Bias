@@ -38,6 +38,26 @@ MODELS = ("arcface", "adaface", "edgeface")
 MODEL_LABEL = {"arcface": "ArcFace", "adaface": "AdaFace", "edgeface": "EdgeFace"}
 ATTRIBUTES = ("ethnicity", "gender", "age_category")
 
+# The TAR wording is load-bearing, so it lives here as constants rather than
+# being improvised per section. "No significant TAR gap" is not the same claim
+# as "equal treatment": where TAR sits at 1.000 the metric is physically unable
+# to express a difference, and a null result there is an absence of measurable
+# room. Saying otherwise would be the single easiest way to overclaim in this
+# report.
+TAR_CEILING_NOTE = (
+    "\n> **Read this p-value as underpowered, not as fairness.** {at_ceiling} of {total} "
+    "groups sit at a TAR of 1.000, so the metric has hit its ceiling and cannot express a "
+    "difference. A non-significant permutation test on a saturated metric is an absence of "
+    "measurable room, not evidence of equal treatment. The FMR columns are the ones with "
+    "room to vary, and that is where the findings are.\n"
+)
+
+TAR_UNPOWERED_NOTE = (
+    "\n> **This test is underpowered at this sample size.** With {total} groups and a few "
+    "hundred genuine pairs in total, only a very large TAR difference could reach "
+    "significance. A non-significant result here means *not measured*, not *equal*.\n"
+)
+
 
 def read(path: Path) -> list[dict]:
     if not path.exists():
@@ -57,6 +77,34 @@ def number(value, digits: int = 3, percent: bool = False) -> str:
     if percent:
         return f"{parsed * 100:.1f}%"
     return f"{parsed:.{digits}f}"
+
+
+def rate(count, total) -> str:
+    """A proportion written with its raw numerator and denominator.
+
+    "6.4% (278/4361)" is checkable by a reader; "6.4%" is not. Every rate in this
+    report is printed with its counts for exactly that reason - and because a
+    group at "0.0%" needs to be visibly "0 of 3,618", not a bare zero that reads
+    like perfect fairness.
+    """
+    try:
+        events, trials = int(float(count)), int(float(total))
+    except (TypeError, ValueError):
+        return "-"
+    if trials <= 0:
+        return "-"
+    return f"{events / trials * 100:.1f}% ({events}/{trials})"
+
+
+def exact_ci(low, high) -> str:
+    """Exact binomial (Clopper-Pearson) interval, printed beside its rate."""
+    try:
+        lo, hi = float(low), float(high)
+    except (TypeError, ValueError):
+        return "-"
+    if lo != lo or hi != hi:  # NaN
+        return "-"
+    return f"[{lo * 100:.1f}%, {hi * 100:.1f}%]"
 
 
 def table(headers: list[str], rows: list[list[str]]) -> str:
@@ -184,6 +232,14 @@ def performance_section() -> str:
 def attribute_section(attribute: str) -> str:
     label = ATTRIBUTE_LABELS.get(attribute, attribute)
     blocks = [f"### {label}\n"]
+    blocks.append(
+        "Every rate below is written with its raw counts, and every interval is the exact "
+        "(Clopper-Pearson) binomial interval rather than a normal approximation. At these "
+        "sample sizes the approximation collapses to a zero-width interval whenever a group "
+        "records no errors, which would assert certainty precisely where the comparison "
+        "matters most. A group shown as `0.0% (0/3618)` is bounded, not proven perfect: its "
+        "exact upper limit is in the next column.\n"
+    )
 
     any_data = False
     for model in MODELS:
@@ -198,10 +254,12 @@ def attribute_section(attribute: str) -> str:
                 row["n_participants"],
                 row["n_genuine"],
                 row["n_impostor_within"],
-                number(row["tar_at_global_thr"]),
-                number(row["tar_at_fmr_1pct"]),
-                number(row["fmr_at_global_thr"]),
-                number(row["eer"]),
+                rate(row.get("n_false_matches"), row["n_impostor_within"]),
+                exact_ci(row.get("fmr_ci_low"), row.get("fmr_ci_high")),
+                rate(row.get("n_true_accepts"), row["n_genuine"]),
+                exact_ci(row.get("tar_ci_low"), row.get("tar_ci_high")),
+                number(row["tar_at_fmr_1pct"], percent=True),
+                number(row["eer"], percent=True),
                 number(row["roc_auc"]),
                 "" if row["status"] == "ok" else row["status"],
             ]
@@ -210,8 +268,8 @@ def attribute_section(attribute: str) -> str:
         blocks.append(f"**{MODEL_LABEL[model]}** - per-group metrics\n")
         blocks.append(
             table(
-                ["Group", "n", "Genuine", "Impostor (within)", "TAR @ global",
-                 "TAR @ FMR 1%", "FMR", "EER", "AUC", "Status"],
+                ["Group", "n", "Genuine", "Impostor (within)", "FMR", "FMR 95% CI",
+                 "TAR", "TAR 95% CI", "TAR @ FMR 1%", "EER", "AUC", "Status"],
                 group_rows,
             )
         )
@@ -265,11 +323,20 @@ def attribute_section(attribute: str) -> str:
         permutation = read(RESULTS / f"fairness_{model}_{attribute}_permutation.csv")
         if permutation:
             row = permutation[0]
+            at_ceiling = 0
+            for item in groups:
+                try:
+                    if float(item.get("tar_at_global_thr", "nan")) >= 0.999:
+                        at_ceiling += 1
+                except (TypeError, ValueError):
+                    pass
             blocks.append(
                 f"\nPermutation test on the deployment TAR gap: observed "
                 f"{number(row['observed'])}, p = {number(row['p_value'], 4)} "
                 f"({row['n_perm']} permutations).\n"
             )
+            template = TAR_CEILING_NOTE if at_ceiling else TAR_UNPOWERED_NOTE
+            blocks.append(template.format(at_ceiling=at_ceiling, total=len(groups)))
         blocks.append("")
 
     if not any_data:
@@ -390,8 +457,189 @@ def limitations_section() -> str:
         "but the raw pair counts in the tables overstate the effective sample size.",
         "- **Ethnicity is self-reported and not inferred.** Group sizes reflect who was "
         "recruited, not the population.",
+        "- **The study is underpowered for TAR.** With a few hundred genuine pairs in total, "
+        "and most groups already at a TAR of 1.000, a true accept disparity would have to be "
+        "very large to be detected. The absence of a significant TAR gap is a statement "
+        "about this sample, not about the models.",
+        "- **No metric below a 1% false match rate is reported.** TAR at FMR = 0.1% is "
+        "omitted because the impostor pair count is roughly an order of magnitude short of "
+        "what that operating point needs to be estimated stably.",
+        "- **The three models are not independent replications.** They were scored on the "
+        "same images, so their errors are correlated. Cross-model agreement shows a pattern "
+        "is not a quirk of one architecture; it is not independent confirmation.",
+        "- **One device and one session** also makes the absolute numbers optimistic: "
+        "same-session genuine pairs are easier than the cross-session pairs used in "
+        "benchmark evaluations.",
     ]
     return "\n".join(lines) + "\n"
+
+
+def ethics_section() -> str:
+    """Ethics statement. The four approval fields are intentionally blank."""
+    return "\n".join([
+        "> **To be completed before submission.** The approval fields below are placeholders. "
+        "An ethics statement carrying an invented reference number is worse than no "
+        "statement, so they are left explicitly blank for the author to fill in.\n",
+        "| Item | Value |",
+        "|---|---|",
+        "| Reviewing body | _TO FILL: institution / ethics committee_ |",
+        "| Approval reference | _TO FILL: reference number_ |",
+        "| Date of approval | _TO FILL: date_ |",
+        "| Consent instrument | _TO FILL: written or verbal, version_ |",
+        "",
+        "**What can be stated about this dataset** - each line should be checked against the "
+        "actual consent form before it is signed off:",
+        "",
+        "- Participation was voluntary and each participant gave informed consent covering "
+        "the use of their photographs for academic face-verification research.",
+        "- Every demographic label - ethnicity, sex, age band - was **self-reported by the "
+        "participant**. No attribute was inferred from pixels, and no participant was "
+        "assigned to a group by the software.",
+        "- Ethnic group membership is a self-identification, not an official or legal "
+        "category.",
+        "- Photographs and embeddings are **not published** and are absent from the "
+        "version-controlled repository. Only aggregate tables are released.",
+        "- A participant may withdraw their images on request; withdrawal is actioned by "
+        "removing their identity from the private mapping and re-running the pipeline.",
+    ]) + "\n"
+
+
+def data_availability_section() -> str:
+    """Why the images are withheld, and what is released instead."""
+    return "\n".join([
+        "**The dataset is not available, and that is a deliberate restriction rather than an "
+        "omission.** It consists of facial photographs and 512-dimensional embeddings of "
+        "identifiable volunteers. Embeddings are not anonymised data - they can be matched "
+        "back to a face - so releasing them would defeat the consent under which they were "
+        "collected. No subset is released either: a small subset of a cohort this size is "
+        "re-identifiable by anyone who knows the participants.",
+        "",
+        "**What is released**, and what is enough to reproduce every number in this report "
+        "given the images:",
+        "",
+        "- the full pipeline in `src/`, with fixed seeds and the exact model checkpoints "
+        "named in `README.md`;",
+        "- `metadata/participants.csv` - demographic labels only, no images;",
+        "- every result table in `results/`, including the per-pair similarity scores;",
+        "- the collection protocol in `DATA_COLLECTION.md`, so the cohort can be re-collected.",
+        "",
+        "**Access for verification.** An examiner or reviewer who needs to check the analysis "
+        "against the images can be given supervised access to the local dataset under the "
+        "original consent terms. Requests requiring images to be transferred off-site cannot "
+        "be granted.",
+    ]) + "\n"
+
+
+def quality_section() -> str:
+    """Does the ethnicity gap survive holding image quality roughly constant?"""
+    rows = read(RESULTS / "quality_stratified_summary.csv")
+    if not rows:
+        return "_Not computed. Run `quality_stratified.py`._\n"
+
+    blocks = [
+        "The first objection to any demographic false-match disparity is that it is really "
+        "an image-quality disparity in disguise. This section tests that directly: impostor "
+        "pairs are scored by the quality of their *worse* image, cut into three quality "
+        "tertiles, and each group's false match rate is recomputed **inside each tertile**. "
+        "If the ordering survives within tertiles, quality is not the explanation.\n",
+    ]
+    for model in MODELS:
+        subset = [row for row in rows if row["model"] == model]
+        if not subset:
+            continue
+        blocks.append(f"**{MODEL_LABEL[model]}** - gap by quality tertile\n")
+        blocks.append(
+            table(
+                ["Tertile", "Blur range", "Impostor pairs", "Worst group", "Gap", "95% CI", "Verdict"],
+                [
+                    [
+                        row["tertile"],
+                        f"{float(row['blur_low']):.0f}-{float(row['blur_high']):.0f}",
+                        row["n_impostor"],
+                        row.get("worst_group") or "-",
+                        number(row["gap"], percent=True),
+                        f"[{number(row['ci_low'], percent=True)}, "
+                        f"{number(row['ci_high'], percent=True)}]"
+                        if str(row.get("ci_low", "")).strip() not in ("", "nan")
+                        else "-",
+                        row.get("verdict", ""),
+                    ]
+                    for row in subset
+                ],
+            )
+        )
+    blocks.append(
+        "\n**How to read the verdict.** A gap that survives every tertile with the same worst "
+        "group is evidence that quality does not explain it. A gap that appears in only some "
+        "tertiles, or whose worst group changes between tertiles, means the disparity is "
+        "**unstable** - it should be reported as suggestive and the paper should say so. "
+        "Cells here are small (a handful of participants each), so a single look-alike pair "
+        "can move a cell; `results/quality_stratified_<model>.csv` records the share of false "
+        "matches contributed by the single most-affected participant, and a value near 1.0 "
+        "means that cell is measuring one person rather than a group.\n"
+    )
+    return "\n".join(blocks)
+
+
+def cluster_section() -> str:
+    """Group coefficients with two-way cluster-robust standard errors."""
+    blocks = [
+        "The tables above compare one rate against another. This section asks whether the "
+        "group coefficient survives once the dependence between pairs is accounted for, "
+        "because an impostor pair involves two people and is not independent of other pairs "
+        "sharing either of them. The model is a linear probability model on the 0/1 "
+        "false-match outcome with **two-way cluster-robust standard errors** (clustered on "
+        "both participants, Cameron-Gelbach-Miller). Coefficients are risk differences in "
+        "percentage points.\n",
+        "A linear probability model is used rather than logistic regression because two "
+        "groups record zero false matches, and a logistic coefficient for a zero-event group "
+        "does not exist - the likelihood has no finite maximum. Dropping those groups would "
+        "destroy exactly the comparison being made, so the risk-difference model is used and "
+        "declared.\n",
+    ]
+    found = False
+    for model in MODELS:
+        rows = read(RESULTS / f"cluster_robust_{model}_ethnicity.csv")
+        if not rows:
+            continue
+        found = True
+        blocks.append(f"**{MODEL_LABEL[model]}** - risk difference vs "
+                      f"{rows[0]['reference_group']}\n")
+        blocks.append(
+            table(
+                ["Adjustment", "Contrast", "Risk difference", "95% CI", "p"],
+                [
+                    [
+                        row["variant"].replace("_", " "),
+                        row["term"],
+                        number(row["risk_difference"], percent=True),
+                        f"[{number(row['ci_low'], percent=True)}, "
+                        f"{number(row['ci_high'], percent=True)}]",
+                        number(row["p_value"], 4),
+                    ]
+                    for row in rows
+                    if row["term"].startswith("group[")
+                ],
+            )
+        )
+        head = rows[0]
+        blocks.append(
+            f"Joint Wald test that all group coefficients are zero: "
+            f"chi2 = {number(head.get('joint_wald_chi2'), 2)}, "
+            f"df = {head.get('joint_wald_df')}, "
+            f"p = {number(head.get('joint_wald_p'), 4)}. "
+            f"Clusters: {head['n_clusters_first']} first participants, "
+            f"{head['n_clusters_second']} second.\n"
+        )
+    if not found:
+        return "_Not computed. Run `cluster_robust.py`._\n"
+    blocks.append(
+        "\nThe `quality adjusted` rows add standardised blur as a covariate, so the group "
+        "coefficient there is the difference that remains after image sharpness is held "
+        "constant. If the group coefficients barely move between the two rows, quality is "
+        "not driving them.\n"
+    )
+    return "\n".join(blocks)
 
 
 def main() -> int:
@@ -421,7 +669,14 @@ def main() -> int:
         "how well the model *separates* people, not in where the cut was placed.\n",
         "Uncertainty is a subject-clustered bootstrap (resampling people, not pairs), and "
         "every group difference is reported with a 95% interval. A difference is only "
-        "called a finding when that interval excludes zero.\n",
+        "called a finding when that interval excludes zero. Per-group rates are printed with "
+        "their raw counts and exact binomial intervals, so a group with no observed errors "
+        "reads as *bounded*, never as *perfect*.\n",
+        "Two deliberate omissions. **TAR at a false match rate of 0.1% is not reported**, "
+        "because this cohort holds roughly an order of magnitude fewer impostor pairs than "
+        "that operating point requires. And **no claim is made that TAR disparities are "
+        "absent** - only that none was measurable at this sample size, which is a weaker "
+        "statement and the one the data supports.\n",
         "## 2. Dataset\n",
         dataset_section(),
         "## 3. Overall verification performance\n",
@@ -448,13 +703,21 @@ def main() -> int:
         "used for the ranking because TAR saturates at 1.000 for most groups at this sample "
         "size, which ties every group and makes the ranking uninformative.\n",
         cross_model_section(),
-        "\n## 7. Explainability: occlusion sensitivity\n",
+        "\n## 7. Is the disparity a quality artefact?\n",
+        quality_section(),
+        "\n## 8. Cluster-robust model of the group effect\n",
+        cluster_section(),
+        "\n## 9. Explainability: occlusion sensitivity\n",
         "Each facial region was occluded in turn and the genuine-pair similarity re-measured. "
         "A larger negative change means the model relies on that region more.\n",
         occlusion_section(),
-        "\n## 8. What this analysis cannot show\n",
+        "\n## 10. What this analysis cannot show\n",
         limitations_section(),
-        "\n## 9. Where the numbers live\n",
+        "\n## 11. Ethics\n",
+        ethics_section(),
+        "\n## 12. Data availability\n",
+        data_availability_section(),
+        "\n## 13. Where the numbers live\n",
         table(
             ["Question", "File"],
             [

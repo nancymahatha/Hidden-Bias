@@ -156,7 +156,7 @@ embedded as a thumbnail, so it works offline, from a USB stick, or on a differen
 For each person you get:
 
 - a **thumbnail strip** of their photos, with the angle pre-filled from the filename
-- three dropdowns: **ethnicity**, **sex**, **age band**
+- four dropdowns: **ethnicity**, **sex**, **age band**, and an optional **Monk skin tone**
 - a **per-photo angle dropdown** pre-filled from the filename, with an **Exclude** option
   for a photo that should not be used
 - an **auto-numbered unique label** — `newar young girl 1`, then `newar young girl 2` —
@@ -190,10 +190,22 @@ change it in the per-photo dropdown. The correction is stored and used as the la
 not rename the file. Angle is a label only — it never decides which pairs get compared — so a
 corrected angle cannot change any metric.
 
-### Skin tone — not yet collected
+### Skin tone — collected from now on
 
-Skin tone is the one demographic dimension this dataset does not have, so FR18 is reported as
-BLOCKED rather than silently omitted. If it is added later, the rule is:
+The annotation page now has a **Monk skin tone** dropdown (1–10, plus *not recorded*). The
+cohort collected before the field existed has no values, which is why FR18 is still reported as
+BLOCKED for the current data — but it is now one pass of annotation away from being unblocked,
+not a missing feature.
+
+**Monk is recorded from what the participant says about themselves.** It is never judged from
+the photograph by the annotator, for the same reason ethnicity is not: the requirement forbids
+inferring demographic attributes, and a judgement made by looking at a face is exactly that. If
+a participant would rather not answer, leave it as *not recorded* rather than guessing — a blank
+is honest, a guess is data contamination that nobody can later detect.
+
+The dropdown is deliberately **optional**: it does not gate the "done" state on a card. A
+required field would mark all 48 existing participants incomplete and invite the annotator to
+fill them in from the photos.
 
 | You record | Group used |
 |---|---|
@@ -210,8 +222,12 @@ If the two disagree, the validation report flags the row rather than resolving i
 
 Monk is the better choice for this study: Fitzpatrick was designed to describe sunburn
 response and compresses darker tones into V–VI, which is exactly the range that matters here.
-Compare against a printed Monk chart in neutral daylight, once per participant, and have the
-same person do all of them.
+Show the participant a printed Monk chart in neutral daylight, once, and have the same person
+administer it to everyone.
+
+**How much work is it.** One pass over 48 participants in `ANNOTATE.html`, then
+`python src/import_annotation.py --csv annotation.csv`. Note that a full import re-derives
+`skin_tone_category` for every row, so run it before the final pipeline run, not after.
 
 ---
 
