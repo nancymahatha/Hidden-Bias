@@ -22,6 +22,22 @@ echo " Project : $(pwd)"
 echo " Python  : $PY"
 line
 
+echo ""
+echo ">>>>>>>>>>>>>>>>>> collection readiness <<<<<<<<<<<<<<<<<<<"
+"$PY" src/check_collection.py || echo "  (continuing - see the warnings above)"
+
+echo ""
+echo ">>>>>>>>>>>>>>>>>> detection + alignment <<<<<<<<<<<<<<<<<<"
+"$PY" src/preprocess_faces.py
+
+echo ""
+echo ">>>>>>>>>>>>>>>>>> quality control <<<<<<<<<<<<<<<<<<<<<<<<<"
+"$PY" src/quality_check_aligned.py
+
+echo ""
+echo ">>>>>>>>>>>>>>>>>> eligible manifest <<<<<<<<<<<<<<<<<<<<<<<"
+"$PY" src/create_eligible_manifest.py
+
 for model in $MODELS; do
   echo ""
   echo ">>>>>>>>>>>>>>>>>> $model : embeddings <<<<<<<<<<<<<<<<<<"
@@ -56,11 +72,19 @@ echo ""
 if [ -f metadata/participants.csv ]; then
   echo ">>>>>>>>>>>>>>>>>> fairness analysis <<<<<<<<<<<<<<<<<<<<<<"
   "$PY" src/fairness_analysis.py --all-models --all-attributes
+
+  echo ""
+  echo ">>>>>>>>>>>>>>>>>> cross-model agreement (FR19) <<<<<<<<<<<<"
+  "$PY" src/cross_model_fairness.py
+
+  echo ""
+  echo ">>>>>>>>>>>>>>>>>> fairness report <<<<<<<<<<<<<<<<<<<<<<<<<"
+  "$PY" src/fairness_report.py
 else
   echo ">>>>>>>>>>>>>>>>>> fairness analysis: SKIPPED <<<<<<<<<<<<<<"
   echo "  metadata/participants.csv not found."
   echo "  Fill metadata/participants_annotation.xlsx, then run:"
-  echo "    python src/merge_demographics.py --form metadata/participants_annotation.xlsx"
+  echo "    python src/import_annotation.py --csv metadata/annotation.csv"
   echo "    python src/fairness_analysis.py --all-models --all-attributes"
 fi
 

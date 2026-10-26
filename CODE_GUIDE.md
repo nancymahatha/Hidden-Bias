@@ -17,9 +17,10 @@ These three hold the logic that must not diverge between stages.
 
 | File | What it is | Used by |
 |---|---|---|
+| `src/protocol.py` | The collection protocol: which angles are required, which is optional, how many images per participant. **Single source of truth** — never hardcode an angle list anywhere else. `missing_angles()` checks required angles only, which is why an absent *From Top* is not a defect. | `build_roster.py`, `check_collection.py`, `materialise_dataset.py`, `quality_check.py` |
 | `src/model_zoo.py` | Uniform wrapper over ArcFace / AdaFace / EdgeFace. Handles each model's input convention (BGR vs RGB, scaling) and L2-normalises the output, so cosine similarity is a dot product everywhere. | `extract_embeddings.py`, `score_pairs.py`, `occlusion_sensitivity.py` |
 | `src/verification.py` | The metric definitions: `eer()`, `tar_at_fmr()`, `roc_auc()`, `summarise()`. One implementation, so every model is scored identically. | `evaluate_model.py`, `bootstrap_ci.py`, `fairness_analysis.py` |
-| `src/demographics.py` | The demographic schema: allowed category values, validation rules, age-banding, skin-tone grouping, and the self-report guard. Single source of truth for what a valid label is. | `merge_demographics.py`, `make_annotation_sheet.py`, `fairness_analysis.py` |
+| `src/demographics.py` | The demographic schema: allowed category values, validation rules, age-banding, skin-tone grouping, and the self-report guard. Single source of truth for what a valid label is. | `import_annotation.py`, `fairness_analysis.py`, `fairness_report.py` |
 
 ---
 
@@ -27,19 +28,43 @@ These three hold the logic that must not diverge between stages.
 
 | Script | Input | Output | Command |
 |---|---|---|---|
+| `assign_ids_from_names.py` | files named `Name_front.jpg` | files renamed `P###_front.jpg`, `metadata/private/id_map.csv` | `python src/assign_ids_from_names.py --apply` — **older, simpler route; `build_roster.py` + `materialise_dataset.py` below is what the current dataset used** |
+| `build_roster.py` | `data/raw/extracted/<Angle>/` | one ordered roster across all pools, `metadata/private/person_roster.csv` | `python src/build_roster.py` |
 | `create_inventory.py` | `data/raw/extracted/` | `metadata/image_inventory.csv` | `python src/create_inventory.py` |
 | `assign_test_ids.py` | inventory | participant IDs `P001…` | `python src/assign_test_ids.py` |
+| `check_collection.py` | inventory | readiness verdict, `metadata/collection_readiness.csv` | `python src/check_collection.py` |
+| `apply_angle_scope.py` | inventory | drops out-of-scope angles (reversible) | `python src/apply_angle_scope.py` |
 | `validate_images.py` | raw images | validation report | `python src/validate_images.py` |
 | `validate_metadata.py` | inventory | completeness check | `python src/validate_metadata.py` |
 | `summarize_metadata.py` | inventory | counts per angle/participant | `python src/summarize_metadata.py` |
+
+`build_roster.py` is where participant IDs are minted — `record["id"] = f"P{order:03d}"` is the
+single place that happens. IDs are **positional**, so deleting a participant renumbers everyone
+after them; this is why every downstream join is on **filenames**, never on IDs.
+
+## Stage 1b — Anonymisation
+
+| Script | Input | Output | Command |
+|---|---|---|---|
+| `materialise_dataset.py` | annotated roster | `data/raw/extracted/<Angle>/P017_left.jpg`, `metadata/private/id_map.csv`; originals moved to `data/_source/` | `python src/materialise_dataset.py` |
+
+After this stage **no filename in `data/raw/` contains a real name**. The pretrained models only
+ever see `P###_<angle>.jpg`. The name→ID mapping survives only in `metadata/private/`, which is
+gitignored. The script copies, verifies the file count, then moves the originals — it will not
+leave you with a half-renamed dataset.
 
 ## Stage 2 — Detection, alignment, quality
 
 | Script | Input | Output | Command |
 |---|---|---|---|
-| `preprocess_retinaface.py` | raw images | `data/processed/retinaface_aligned/`, `metadata/retinaface_preprocessing_report.csv` | `python src/preprocess_retinaface.py` |
+| `preprocess_faces.py` | raw images | `data/processed/retinaface_aligned/`, `metadata/face_preprocessing_report.csv` | `python src/preprocess_faces.py` |
 | `quality_check_aligned.py` | aligned crops | `metadata/aligned_quality_report.csv` | `python src/quality_check_aligned.py` |
 | `create_eligible_manifest.py` | the two reports above | `metadata/eligible_aligned_images.csv` | `python src/create_eligible_manifest.py` |
+
+The detector is **SCRFD-10GF** (`det_10g.onnx`) on onnxruntime, aligned with `face_align.norm_crop`
+to 112×112. `MIN_CONFIDENCE` is **0.70** and that value is detector-specific: SCRFD scores clean
+faces at a median of 0.846, so the 0.90 inherited from RetinaFace rejected good images.
+The output folder keeps its old `retinaface_aligned` name for continuity.
 
 ## Stage 3 — Embeddings
 
@@ -71,18 +96,55 @@ artefact rather than a real difference.
 |---|---|---|---|
 | `occlusion_sensitivity.py` | aligned crops + models | `occlusion_sensitivity.csv`, `_summary.csv`, 2 PNGs | `python src/occlusion_sensitivity.py --models arcface adaface edgeface` |
 
-## Stage 7 — Demographics (FR2)
+## Stage 7 — Annotation and demographics (FR2)
+
+The annotator works in a browser, not a spreadsheet. `build_annotation_html.py` produces a
+single self-contained HTML file with every photo embedded as a base64 thumbnail, so it opens
+anywhere with no path dependencies.
 
 | Script | Input | Output | Command |
 |---|---|---|---|
-| `make_annotation_sheet.py` | current embeddings | `metadata/participants_annotation.xlsx` | `python src/make_annotation_sheet.py` |
-| `merge_demographics.py` | the filled sheet **or** a form export | `metadata/participants.csv`, `metadata/demographics_validation_report.csv` | `python src/merge_demographics.py --form metadata/participants_annotation.xlsx` |
+| `build_annotation_html.py` | roster + images | `ANNOTATE.html` (self-contained, ~2.2 MB) | `python src/build_annotation_html.py` |
+| `import_annotation.py` | exported `annotation.csv` | `metadata/participants.csv`, `metadata/private/photo_angles.csv` | `python src/import_annotation.py --csv annotation.csv` |
+
+`ANNOTATE.html` gives three dropdowns (ethnicity, sex, age band), one angle dropdown per photo
+pre-filled from the filename with an "Exclude" option, autosave to `localStorage`, and
+auto-numbered unique labels — `newar young girl 1`, `newar young girl 2` — so two people in the
+same category never collapse into one row. `--from-csv` re-loads an earlier export.
+
+`import_annotation.py` matches each annotation row back to its images by **filename set**, not by
+ID, so it survives a renumbering. It also writes the annotator's corrected angle per photo into
+`metadata/private/photo_angles.csv`.
+
+> `make_annotation_sheet.py` / `merge_demographics.py` are the older xlsx route. They still work,
+> but the HTML tool is what the actual dataset was annotated with.
 
 ## Stage 8 — Fairness analysis (FR15–FR18)
 
 | Script | Input | Output | Command |
 |---|---|---|---|
 | `fairness_analysis.py` | pair scores + `participants.csv` | `fairness_<model>_<attr>_groups/disparity/effects/permutation.csv` + 3 PNGs | `python src/fairness_analysis.py --all-models --all-attributes` |
+
+Two threshold policies are computed and reported separately: **global** (one threshold for
+everyone — the deployment view) and **per-group calibrated** (equalised FMR — isolates whether a
+gap is threshold placement or genuine score separation).
+
+## Stage 9 — Cross-model comparison and report (FR19)
+
+| Script | Input | Output | Command |
+|---|---|---|---|
+| `cross_model_fairness.py` | the fairness tables | `cross_model_<attr>_ranks/pairs.csv`, `cross_model_summary.csv`, heatmaps | `python src/cross_model_fairness.py` |
+| `fairness_report.py` | every table in `results/` | `FAIRNESS_REPORT.md` | `python src/fairness_report.py` |
+
+`cross_model_fairness.py` ranks groups by **EER**, not TAR (`RANK_METRIC = "eer"`): with 178
+genuine pairs TAR saturates at 1.000 for most groups, which ties every group and makes the ranking
+uninformative. `fairness_report.py` imports that same constant, so the table and the prose can
+never disagree about which metric was ranked.
+
+`fairness_report.py` is generated, never hand-edited. Its editorial rule: a difference is only
+called a finding when the 95% interval excludes the null — and the null is **0** for `gap_*`
+metrics but **1.0** for `ratio_*` metrics. `verdict()` branches on that, so a ratio CI containing
+1.0 reads "inconclusive", not "no disparity".
 
 ## Utilities
 
@@ -103,13 +165,15 @@ generalised replacements instead.
 
 | Legacy script | Superseded by |
 |---|---|
-| `legacy/detect_faces.py` | `preprocess_retinaface.py` |
-| `legacy/preprocess_yunet.py` | `preprocess_retinaface.py` (YuNet path abandoned — it missed too many faces) |
+| `legacy/detect_faces.py` | `preprocess_faces.py` |
+| `legacy/preprocess_yunet.py` | `preprocess_faces.py` (YuNet path abandoned — it missed too many faces) |
+| `legacy/preprocess_retinaface.py` | `preprocess_faces.py` (same 5-point template; detector moved from the TensorFlow `retinaface` package to SCRFD on onnxruntime) |
 | `legacy/extract_arcface_embeddings.py` | `extract_embeddings.py --model arcface` |
 | `legacy/score_arcface_pairs.py` | `score_pairs.py --model arcface` |
 | `legacy/evaluate_arcface.py` | `evaluate_model.py --model arcface` |
 | `legacy/validate_aligned.py` | `quality_check_aligned.py` |
 | `legacy/test_torch_input.py` | one-off debugging scratch |
+| `make_annotation_sheet.py` | `build_annotation_html.py` + `import_annotation.py` (xlsx sheet → in-browser annotator) |
 
 ---
 
@@ -118,38 +182,49 @@ generalised replacements instead.
 ```
 fusemachine/
 ├── data/                       images — NEVER commit (gitignored)
-│   ├── raw/extracted/          original uploads
+│   ├── raw/extracted/<Angle>/  anonymised P###_<angle>.jpg
+│   ├── _source/                original named uploads, preserved
 │   └── processed/              aligned 112x112 crops
-├── metadata/                   participant + processing metadata (private)
-│   ├── participants_annotation.xlsx    ← the sheet you fill in
-│   ├── participants.csv               ← generated from it
-│   └── public/                        ← de-identified, safe to publish
+├── metadata/                   participant + processing metadata
+│   ├── participants.csv        ← generated by import_annotation.py
+│   ├── private/                ← GITIGNORED: id_map, photo_angles, annotation, person_roster
+│   └── public/                 ← de-identified, safe to publish
 ├── models/                     pretrained weights — never commit
-├── results/                    computed outputs
-│   └── _demo/                  synthetic-label validation run
+├── results/                    computed outputs (flat, no subfolders)
 ├── src/                        all code
 │   └── legacy/                 superseded ArcFace-only scripts
 ├── third_party/                vendored AdaFace / EdgeFace model code
+├── ANNOTATE.html               the annotation tool (self-contained)
+├── FAIRNESS_REPORT.md          generated report — the primary written output
 ├── OUTPUTS_GUIDE.html          generated reading guide (open this)
-├── run_all.sh                  runs stages 3–6 end to end
+├── run_all.sh                  runs the full pipeline end to end
 └── show_results.py             terminal summary of results/
 ```
+
+`metadata/private/` is the only place a participant's real identity is recoverable. It is
+gitignored, and `sanitise_metadata.py` writes the publishable subset to `metadata/public/`.
 
 ---
 
 ## Running the whole thing
 
 ```bash
-bash run_all.sh                      # stages 3-6 for all three models
-python show_results.py               # what did we get?
+bash run_all.sh                            # full pipeline, all three models
+python show_results.py                     # what did we get?
 python src/build_outputs_guide.py --open   # visual guide to every output
 ```
 
-Then, once the annotation sheet is filled:
+`run_all.sh` runs preprocessing, embeddings, pairing, metrics, bootstrap, occlusion, and — if
+`metadata/participants.csv` exists — the nine fairness runs, cross-model comparison and the report.
+If the metadata is missing it skips those stages and tells you to run `import_annotation.py`
+first, rather than silently producing a report with no fairness section.
+
+Individual stages, if you need to re-run one after a fix:
 
 ```bash
-python src/merge_demographics.py --form metadata/participants_annotation.xlsx
 python src/fairness_analysis.py --all-models --all-attributes
+python src/cross_model_fairness.py
+python src/fairness_report.py
 ```
 
 ---
@@ -158,8 +233,11 @@ python src/fairness_analysis.py --all-models --all-attributes
 
 1. `src/verification.py` — 105 lines, defines every metric. Start here.
 2. `src/model_zoo.py` — how the three models are made interchangeable.
-3. `src/score_pairs.py` — how genuine/impostor pairs are built.
-4. `src/evaluate_model.py` — how metrics become a table and a curve.
-5. `src/bootstrap_ci.py` — why the interval matters more than the number.
-6. `src/fairness_analysis.py` — the same metrics, computed per group, with the
+3. `src/protocol.py` — the collection contract, and why *From Top* is optional.
+4. `src/score_pairs.py` — how genuine/impostor pairs are built.
+5. `src/evaluate_model.py` — how metrics become a table and a curve.
+6. `src/bootstrap_ci.py` — why the interval matters more than the number.
+7. `src/fairness_analysis.py` — the same metrics, computed per group, with the
    gap treated as the thing that needs an error bar.
+8. `src/cross_model_fairness.py` — whether the gaps survive a change of embedder.
+9. `src/fairness_report.py` — how the numbers become sentences without drifting from them.

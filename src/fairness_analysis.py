@@ -1147,7 +1147,11 @@ def main():
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    participants, issues = load_participants(path=args.participants, strict=False)
+    participants, issues = (
+        load_participants(path=args.participants, strict=False)
+        if args.participants
+        else load_participants(strict=False)
+    )
     demo = is_demo(participants)
     if demo and not args.allow_demo:
         raise SystemExit(

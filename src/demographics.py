@@ -20,10 +20,10 @@ Design rules that come straight from the project requirement:
 Schema (``metadata/participants.csv``)
 -------------------------------------
 participant_id        P001, P002, ...                       required
-ethnicity             Madhesi|Newar|Tharu|Tamang|Bahun      required
-gender                Female|Male|Other|Prefer not to say   required
-age                   integer years, or blank               one of age / age_category
-age_category          18-24|25-34|35-44|45-54|55+           derived from age if blank
+ethnicity             Newar|Madheshi|Brahmin|Chettri|Tamang_Rai   required
+gender                Female|Male|Other|Prefer not to say      required
+age                   integer years, or blank                  one of age / age_category
+age_category          young|adult|old                           derived from age if blank
 skin_tone_fitzpatrick I|II|III|IV|V|VI                      one of fitzpatrick / monk
 skin_tone_monk        1..10                                 one of fitzpatrick / monk
 skin_tone_category    light|medium|dark                     derived if blank
@@ -45,9 +45,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 METADATA_DIR = PROJECT_ROOT / "metadata"
 PARTICIPANTS_FILE = METADATA_DIR / "participants.csv"
 
-ETHNIC_GROUPS = ("Madhesi", "Newar", "Tharu", "Tamang", "Bahun")
+ETHNIC_GROUPS = ("Newar", "Madheshi", "Brahmin", "Chettri", "Tamang_Rai")
 GENDERS = ("Female", "Male", "Other", "Prefer not to say")
-AGE_BANDS = ("18-24", "25-34", "35-44", "45-54", "55+")
+AGE_BANDS = ("young", "adult", "old")
 FITZPATRICK_SCALE = ("I", "II", "III", "IV", "V", "VI")
 MONK_SCALE = tuple(str(value) for value in range(1, 11))
 SKIN_TONE_CATEGORIES = ("light", "medium", "dark")
@@ -123,17 +123,22 @@ def canonical_ethnicity(value: str) -> str:
     for group in ETHNIC_GROUPS:
         if normalise_key(group) == key:
             return group
-    # Common self-report variants.
+    # Self-report variants, plus the spellings used in the collection filenames.
     aliases = {
-        "madheshi": "Madhesi",
-        "madheshiya": "Madhesi",
         "newari": "Newar",
-        "tharu": "Tharu",
-        "tamang": "Tamang",
-        "bahun": "Bahun",
-        "brahmin": "Bahun",
-        "braman": "Bahun",
-        "khasarya": "Bahun",
+        "madhesi": "Madheshi",
+        "madheshiya": "Madheshi",
+        "madhesiya": "Madheshi",
+        "brahmin": "Brahmin",
+        "bahun": "Brahmin",
+        "braman": "Brahmin",
+        "khasarya": "Brahmin",
+        "chhetri": "Chettri",
+        "chetri": "Chettri",
+        "kchettri": "Chettri",
+        "tamang": "Tamang_Rai",
+        "tamangrai": "Tamang_Rai",
+        "rai": "Tamang_Rai",
     }
     return aliases.get(key, "")
 
@@ -157,27 +162,58 @@ def canonical_gender(value: str) -> str:
 
 
 def age_band(age: int) -> str:
-    """Map a numeric age onto the documented age bands."""
+    """Map a numeric age onto the documented age bands.
+
+    The study now records three broad bands (young / adult / old) rather than
+    five-year brackets, because the annotator assigns the band directly. The
+    cutoffs below are only used when a numeric age is supplied instead; they
+    are an assumption to confirm, not a published standard.
+    """
     if age < 25:
-        return "18-24"
-    if age < 35:
-        return "25-34"
-    if age < 45:
-        return "35-44"
+        return "young"
     if age < 55:
-        return "45-54"
-    return "55+"
+        return "adult"
+    return "old"
 
 
 def skin_tone_category(fitzpatrick: str = "", monk: str = "") -> str:
-    """Derive the analysis grouping from whichever instrument was recorded."""
-    fitz = (fitzpatrick or "").strip().upper().replace("TYPE", "").strip()
-    if fitz in FITZPATRICK_TO_CATEGORY:
-        return FITZPATRICK_TO_CATEGORY[fitz]
+    """Derive the analysis grouping from whichever instrument was recorded.
+
+    Monk wins when both are present. It has ten levels against Fitzpatrick's
+    six, and its extra resolution sits exactly where Fitzpatrick compresses -
+    the darker end - so it is the better measurement of the same thing. Letting
+    Fitzpatrick override it would throw that resolution away.
+    """
     monk_value = (monk or "").strip()
     if monk_value.isdigit() and 1 <= int(monk_value) <= 10:
         return monk_to_category(monk_value)
+    fitz = (fitzpatrick or "").strip().upper().replace("TYPE", "").strip()
+    if fitz in FITZPATRICK_TO_CATEGORY:
+        return FITZPATRICK_TO_CATEGORY[fitz]
     return ""
+
+
+def skin_tone_conflict(fitzpatrick: str = "", monk: str = "") -> str:
+    """Describe a disagreement between the two instruments, or return ''.
+
+    Both being present is fine; both being present and pointing at different
+    groupings means one of the two is wrong, and which one decides the analysis
+    matters. Worth surfacing rather than silently resolving.
+    """
+    fitz = (fitzpatrick or "").strip().upper().replace("TYPE", "").strip()
+    monk_value = (monk or "").strip()
+    if fitz not in FITZPATRICK_TO_CATEGORY:
+        return ""
+    if not (monk_value.isdigit() and 1 <= int(monk_value) <= 10):
+        return ""
+    from_fitz = FITZPATRICK_TO_CATEGORY[fitz]
+    from_monk = monk_to_category(monk_value)
+    if from_fitz == from_monk:
+        return ""
+    return (
+        f"Monk {monk_value} implies '{from_monk}' but Fitzpatrick {fitz} "
+        f"implies '{from_fitz}'; using Monk"
+    )
 
 
 def is_demo(rows) -> bool:
@@ -263,6 +299,13 @@ def validate_participants(rows, strict: bool = True):
                 age_value = int(digits)
                 if not 16 <= age_value <= 100:
                     add(pid, "age", "warning", f"implausible age {age_value}")
+                elif age_value < 18:
+                    add(
+                        pid,
+                        "age",
+                        "warning",
+                        "under 18: below the study's adult range, confirm consent covers it",
+                    )
                 row["age"] = str(age_value)
             else:
                 add(pid, "age", "warning", f"could not parse age '{age_text}'")
@@ -280,6 +323,11 @@ def validate_participants(rows, strict: bool = True):
         tone = skin_tone_category(
             row["skin_tone_fitzpatrick"], row["skin_tone_monk"]
         )
+        conflict = skin_tone_conflict(
+            row["skin_tone_fitzpatrick"], row["skin_tone_monk"]
+        )
+        if conflict:
+            add(pid, "skin_tone_category", "warning", conflict)
         declared = row["skin_tone_category"].lower()
         if declared and declared not in SKIN_TONE_CATEGORIES:
             add(

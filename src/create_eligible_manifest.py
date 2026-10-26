@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 PREPROCESSING_REPORT = Path(
-    "metadata/retinaface_preprocessing_report.csv"
+    "metadata/face_preprocessing_report.csv"
 )
 QUALITY_REPORT = Path(
     "metadata/aligned_quality_report.csv"
