@@ -1,9 +1,8 @@
 model,attribute,score_variant,metric,value,ci_low,ci_high,ci_excludes_zero,best_group,worst_group,note
-arcface,gender,raw,gap_tar_at_global_thr,0.032609,0.0,0.102302,no,Male,Female,
-arcface,gender,raw,ratio_tar_at_global_thr,0.967391,0.897698,1.0,yes,Male,Female,min/max; 0.80 is the conventional adverse-impact floor
-arcface,gender,raw,gap_tar_at_fmr_1pct,0.032609,0.0,0.112158,no,Male,Female,
-arcface,gender,raw,gap_fmr_at_global_thr,0.031434,0.002874,0.075577,yes,Male,Female,
-arcface,gender,raw,ratio_fmr_at_global_thr,0.098511,0.0,0.64281,no,Male,Female,min/max; 0.80 is the conventional adverse-impact floor
-arcface,gender,raw,gap_eer,0.032663,0.0,0.060621,no,Male,Female,
-arcface,gender,raw,gap_tar_calibrated,0.03260869565217395,nan,nan,,,,residual gap after per-group threshold calibration
-arcface,gender,raw,share_of_gap_from_threshold,9.333246221987501e-06,nan,nan,,,,fraction of the deployment TAR gap removed by equalising FMR
+arcface,gender,raw,gap_tar_at_global_thr,0.0,0.0,0.0,no,,,no spread: every group scored the same
+arcface,gender,raw,ratio_tar_at_global_thr,1.0,1.0,1.0,yes,,,min/max; 0.80 is the conventional adverse-impact floor
+arcface,gender,raw,gap_tar_at_fmr_1pct,0.0,0.0,0.0,no,,,no spread: every group scored the same
+arcface,gender,raw,gap_fmr_at_global_thr,0.024444,0.002243,0.063447,yes,Male,Female,
+arcface,gender,raw,ratio_fmr_at_global_thr,0.175,0.0,0.779045,no,Male,Female,min/max; 0.80 is the conventional adverse-impact floor
+arcface,gender,raw,gap_eer,0.001481,0.0,0.010485,no,Male,Female,
+arcface,gender,raw,gap_tar_calibrated,0.0,nan,nan,,,,residual gap after per-group threshold calibration

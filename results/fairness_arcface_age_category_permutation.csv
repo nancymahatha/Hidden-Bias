@@ -1,2 +1,2 @@
 model,attribute,score_variant,statistic,observed,p_value,n_perm
-arcface,age_category,raw,gap_tar_at_global_thr,0.045455,0.310689,1000
+arcface,age_category,raw,gap_tar_at_global_thr,0.0,1.0,10000

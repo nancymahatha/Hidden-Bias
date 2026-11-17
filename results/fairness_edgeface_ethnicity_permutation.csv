@@ -1,2 +1,2 @@
 model,attribute,score_variant,statistic,observed,p_value,n_perm
-edgeface,ethnicity,raw,gap_tar_at_global_thr,0.066667,0.55045,1000
+edgeface,ethnicity,raw,gap_tar_at_global_thr,0.0,1.0,10000

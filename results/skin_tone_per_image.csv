@@ -1,0 +1,151 @@
+participant_id,aligned_file,angle,ethnicity,gender,ita,L,b,skin_pixels
+P001,P001_front_002.jpg,Front,Chettri,Male,9.644,52.549,15.0,1440
+P001,P001_3_4_left_003.jpg,3-4 Left,Chettri,Male,67.258,78.627,12.0,1440
+P001,P001_3_4_right_004.jpg,3-4 Right,Chettri,Male,-17.74,43.922,19.0,1440
+P002,P002_front_005.jpg,Front,Brahmin,Male,51.882,67.843,14.0,1440
+P002,P002_3_4_left_006.jpg,3-4 Left,Brahmin,Male,63.597,72.157,11.0,1440
+P002,P002_3_4_right_007.jpg,3-4 Right,Brahmin,Male,39.472,62.353,15.0,1414
+P003,P003_front_008.jpg,Front,Brahmin,Female,23.334,58.627,20.0,1440
+P003,P003_3_4_left_009.jpg,3-4 Left,Brahmin,Female,30.466,58.824,15.0,1440
+P003,P003_3_4_right_010.jpg,3-4 Right,Brahmin,Female,33.853,62.745,19.0,1440
+P004,P004_front_011.jpg,Front,Brahmin,Female,12.885,54.118,18.0,1440
+P004,P004_3_4_left_012.jpg,3-4 Left,Brahmin,Female,28.677,60.392,19.0,1102
+P004,P004_3_4_right_013.jpg,3-4 Right,Brahmin,Female,22.934,58.039,19.0,1050
+P005,P005_front_014.jpg,Front,Brahmin,Male,-85.891,36.078,1.0,239
+P005,P005_3_4_left_015.jpg,3-4 Left,Brahmin,Male,57.482,48.431,-1.0,1436
+P005,P005_3_4_right_016.jpg,3-4 Right,Brahmin,Male,nan,59.608,0.0,1437
+P006,P006_front_017.jpg,Front,Brahmin,Female,50.453,70.588,17.0,1440
+P006,P006_3_4_left_018.jpg,3-4 Left,Brahmin,Female,35.714,60.784,15.0,1440
+P006,P006_3_4_right_019.jpg,3-4 Right,Brahmin,Female,40.217,63.529,16.0,1440
+P007,P007_front_020.jpg,Front,Tamang_Rai,Female,-13.477,47.843,9.0,1440
+P007,P007_3_4_left_021.jpg,3-4 Left,Tamang_Rai,Female,7.973,50.98,7.0,1440
+P007,P007_3_4_right_022.jpg,3-4 Right,Tamang_Rai,Female,32.905,56.471,10.0,1440
+P008,P008_front_023.jpg,Front,Brahmin,Female,-17.125,43.529,21.0,1440
+P008,P008_3_4_left_024.jpg,3-4 Left,Brahmin,Female,38.514,63.529,17.0,1440
+P008,P008_3_4_right_025.jpg,3-4 Right,Brahmin,Female,52.834,71.765,16.5,1440
+P009,P009_front_026.jpg,Front,Chettri,Male,38.492,64.314,18.0,1440
+P009,P009_3_4_left_027.jpg,3-4 Left,Chettri,Male,69.837,74.51,9.0,788
+P009,P009_3_4_right_028.jpg,3-4 Right,Chettri,Male,57.775,67.451,11.0,744
+P010,P010_front_029.jpg,Front,Brahmin,Male,27.457,60.392,20.0,1440
+P010,P010_3_4_left_030.jpg,3-4 Left,Brahmin,Male,41.833,70.588,23.0,1433
+P010,P010_3_4_right_031.jpg,3-4 Right,Brahmin,Male,34.461,65.098,22.0,1431
+P011,P011_front_032.jpg,Front,Newar,Male,28.501,57.059,13.0,1440
+P011,P011_3_4_left_033.jpg,3-4 Left,Newar,Male,53.181,71.373,16.0,1440
+P011,P011_3_4_right_034.jpg,3-4 Right,Newar,Male,32.966,58.431,13.0,1440
+P012,P012_front_035.jpg,Front,Newar,Female,55.335,61.569,8.0,1440
+P012,P012_3_4_left_036.jpg,3-4 Left,Newar,Female,57.884,62.745,8.0,1440
+P012,P012_3_4_right_037.jpg,3-4 Right,Newar,Female,-3.366,49.412,10.0,1440
+P013,P013_front_038.jpg,Front,Madheshi,Male,50.845,73.333,19.0,1440
+P013,P013_3_4_left_039.jpg,3-4 Left,Madheshi,Male,73.066,63.137,4.0,1440
+P013,P013_3_4_right_040.jpg,3-4 Right,Madheshi,Male,72.19,74.902,8.0,1273
+P014,P014_front_041.jpg,Front,Brahmin,Male,39.004,68.627,23.0,1440
+P014,P014_3_4_left_042.jpg,3-4 Left,Brahmin,Male,16.819,57.255,24.0,988
+P014,P014_3_4_right_043.jpg,3-4 Right,Brahmin,Male,42.616,61.961,13.0,1434
+P016,P016_front_044.jpg,Front,Brahmin,Male,1.07,50.392,21.0,1440
+P016,P016_3_4_left_045.jpg,3-4 Left,Brahmin,Male,-50.153,39.216,9.0,1440
+P016,P016_3_4_right_046.jpg,3-4 Right,Brahmin,Male,20.132,58.431,23.0,1440
+P017,P017_front_047.jpg,Front,Madheshi,Female,41.833,70.588,23.0,1440
+P017,P017_3_4_left_048.jpg,3-4 Left,Madheshi,Female,42.371,70.98,23.0,856
+P017,P017_3_4_right_049.jpg,3-4 Right,Madheshi,Female,34.461,65.098,22.0,805
+P018,P018_front_050.jpg,Front,Chettri,Male,45.935,76.863,26.0,1440
+P018,P018_3_4_left_051.jpg,3-4 Left,Chettri,Male,61.56,72.157,12.0,1440
+P018,P018_3_4_right_052.jpg,3-4 Right,Chettri,Male,-15.089,47.843,8.0,1425
+P019,P019_front_053.jpg,Front,Chettri,Female,42.552,70.196,22.0,1440
+P019,P019_3_4_left_054.jpg,3-4 Left,Chettri,Female,41.906,73.333,26.0,1440
+P019,P019_3_4_right_055.jpg,3-4 Right,Chettri,Female,24.832,61.569,25.0,1440
+P020,P020_front_056.jpg,Front,Chettri,Female,32.508,57.647,12.0,1440
+P020,P020_3_4_left_057.jpg,3-4 Left,Chettri,Female,67.805,64.706,6.0,725
+P020,P020_3_4_right_058.jpg,3-4 Right,Chettri,Female,39.315,63.922,17.0,1440
+P021,P021_front_059.jpg,Front,Chettri,Male,66.084,72.549,10.0,1440
+P021,P021_3_4_left_060.jpg,3-4 Left,Chettri,Male,56.439,74.118,16.0,1392
+P021,P021_3_4_right_061.jpg,3-4 Right,Chettri,Male,26.114,60.784,22.0,1440
+P022,P022_front_062.jpg,Front,Chettri,Female,-9.951,46.667,19.0,1440
+P022,P022_3_4_left_063.jpg,3-4 Left,Chettri,Female,61.408,75.686,14.0,1415
+P022,P022_3_4_right_064.jpg,3-4 Right,Chettri,Female,22.293,54.51,11.0,1431
+P023,P023_front_065.jpg,Front,Chettri,Female,57.013,60.784,7.0,1436
+P023,P023_3_4_left_066.jpg,3-4 Left,Chettri,Female,48.428,72.549,20.0,1440
+P023,P023_3_4_right_067.jpg,3-4 Right,Chettri,Female,27.93,64.314,27.0,1440
+P024,P024_front_068.jpg,Front,Chettri,Male,33.634,68.627,28.0,1422
+P024,P024_3_4_left_069.jpg,3-4 Left,Chettri,Male,6.063,52.549,24.0,1440
+P024,P024_3_4_right_070.jpg,3-4 Right,Chettri,Male,31.837,53.725,6.0,758
+P025,P025_front_071.jpg,Front,Chettri,Female,45.099,67.059,17.0,1440
+P025,P025_3_4_left_072.jpg,3-4 Left,Chettri,Female,40.969,68.235,21.0,1440
+P025,P025_3_4_right_073.jpg,3-4 Right,Chettri,Female,-15.57,44.706,19.0,1440
+P026,P026_front_074.jpg,Front,Newar,Female,13.772,54.902,20.0,1440
+P026,P026_3_4_left_075.jpg,3-4 Left,Newar,Female,22.293,54.51,11.0,1440
+P026,P026_3_4_right_076.jpg,3-4 Right,Newar,Female,50.217,59.608,8.0,1440
+P027,P027_front_077.jpg,Front,Madheshi,Female,32.106,59.412,15.0,1436
+P027,P027_3_4_left_078.jpg,3-4 Left,Madheshi,Female,42.255,77.255,30.0,1410
+P027,P027_3_4_right_079.jpg,3-4 Right,Madheshi,Female,-0.468,49.804,24.0,1142
+P028,P028_front_080.jpg,Front,Madheshi,Male,37.719,63.922,18.0,1440
+P028,P028_3_4_left_081.jpg,3-4 Left,Madheshi,Male,55.294,65.882,11.0,794
+P028,P028_3_4_right_082.jpg,3-4 Right,Madheshi,Male,-27.897,44.706,10.0,1440
+P029,P029_front_083.jpg,Front,Madheshi,Female,-0.562,49.804,20.0,1440
+P029,P029_3_4_left_084.jpg,3-4 Left,Madheshi,Female,31.837,61.176,18.0,1024
+P029,P029_3_4_right_085.jpg,3-4 Right,Madheshi,Female,15.871,55.686,20.0,1202
+P030,P030_front_086.jpg,Front,Madheshi,Male,10.416,52.941,16.0,1433
+P030,P030_3_4_left_087.jpg,3-4 Left,Madheshi,Male,-4.006,49.02,14.0,1219
+P030,P030_3_4_right_088.jpg,3-4 Right,Madheshi,Male,13.616,54.118,17.0,1043
+P031,P031_front_089.jpg,Front,Madheshi,Female,36.821,58.235,11.0,1440
+P031,P031_3_4_left_090.jpg,3-4 Left,Madheshi,Female,24.067,58.039,18.0,1088
+P031,P031_3_4_right_091.jpg,3-4 Right,Madheshi,Female,37.47,58.431,11.0,1359
+P032,P032_front_092.jpg,Front,Newar,Male,-3.57,48.627,22.0,1440
+P032,P032_3_4_left_093.jpg,3-4 Left,Newar,Male,29.579,60.784,19.0,853
+P032,P032_3_4_right_094.jpg,3-4 Right,Newar,Male,0.548,50.196,20.5,1440
+P033,P033_front_095.jpg,Front,Newar,Male,-63.208,30.196,10.0,1440
+P033,P033_3_4_left_096.jpg,3-4 Left,Newar,Male,-16.786,46.078,13.0,1440
+P033,P033_3_4_right_097.jpg,3-4 Right,Newar,Male,43.951,61.569,12.0,1326
+P034,P034_front_098.jpg,Front,Newar,Female,46.409,64.706,14.0,1440
+P034,P034_3_4_left_099.jpg,3-4 Left,Newar,Female,74.784,64.706,4.0,1438
+P034,P034_3_4_right_100.jpg,3-4 Right,Newar,Female,19.772,52.157,6.0,996
+P035,P035_front_101.jpg,Front,Newar,Male,22.019,56.471,16.0,1440
+P035,P035_3_4_left_102.jpg,3-4 Left,Newar,Male,39.189,65.49,19.0,1440
+P035,P035_3_4_right_103.jpg,3-4 Right,Newar,Male,-65.323,28.235,10.0,1440
+P036,P036_front_104.jpg,Front,Newar,Female,62.766,71.373,11.0,1440
+P036,P036_3_4_left_105.jpg,3-4 Left,Newar,Female,11.864,55.882,28.0,1440
+P036,P036_3_4_right_106.jpg,3-4 Right,Newar,Female,40.582,66.275,19.0,1440
+P037,P037_front_107.jpg,Front,Madheshi,Female,23.806,58.824,20.0,1440
+P037,P037_3_4_left_108.jpg,3-4 Left,Madheshi,Female,33.981,60.784,16.0,1325
+P037,P037_3_4_right_109.jpg,3-4 Right,Madheshi,Female,26.114,58.824,18.0,1176
+P038,P038_front_110.jpg,Front,Madheshi,Male,-50.025,35.686,12.0,1440
+P038,P038_3_4_left_111.jpg,3-4 Left,Madheshi,Male,3.301,50.98,17.0,1059
+P038,P038_3_4_right_112.jpg,3-4 Right,Madheshi,Male,-36.93,40.98,12.0,842
+P039,P039_front_113.jpg,Front,Madheshi,Male,45.372,68.235,18.0,1436
+P039,P039_3_4_left_114.jpg,3-4 Left,Madheshi,Male,60.876,73.333,13.0,1440
+P039,P039_3_4_right_115.jpg,3-4 Right,Madheshi,Male,60.876,73.333,13.0,1394
+P040,P040_front_116.jpg,Front,Tamang_Rai,Female,28.717,68.627,34.0,1244
+P040,P040_3_4_left_117.jpg,3-4 Left,Tamang_Rai,Female,23.806,58.824,20.0,1438
+P040,P040_3_4_right_118.jpg,3-4 Right,Tamang_Rai,Female,48.428,63.529,12.0,1440
+P041,P041_front_119.jpg,Front,Brahmin,Female,39.472,62.353,15.0,1440
+P041,P041_3_4_left_120.jpg,3-4 Left,Brahmin,Female,34.279,64.314,21.0,1429
+P041,P041_3_4_right_121.jpg,3-4 Right,Brahmin,Female,14.557,59.608,37.0,1440
+P042,P042_front_122.jpg,Front,Newar,Male,29.734,63.137,23.0,1440
+P042,P042_3_4_left_123.jpg,3-4 Left,Newar,Male,28.022,61.176,21.0,1396
+P042,P042_3_4_right_124.jpg,3-4 Right,Newar,Male,32.246,64.51,23.0,1440
+P043,P043_front_125.jpg,Front,Tamang_Rai,Female,22.729,59.216,22.0,1440
+P043,P043_3_4_left_126.jpg,3-4 Left,Tamang_Rai,Female,-23.499,40.0,23.0,837
+P043,P043_3_4_right_127.jpg,3-4 Right,Tamang_Rai,Female,0.702,50.196,16.0,1440
+P044,P044_front_128.jpg,Front,Tamang_Rai,Male,38.422,67.451,22.0,1440
+P044,P044_3_4_left_129.jpg,3-4 Left,Tamang_Rai,Male,52.306,69.412,15.0,1366
+P044,P044_3_4_right_130.jpg,3-4 Right,Tamang_Rai,Male,19.772,56.471,18.0,964
+P045,P045_front_131.jpg,Front,Tamang_Rai,Male,55.008,70.0,14.0,1440
+P045,P045_3_4_left_132.jpg,3-4 Left,Tamang_Rai,Male,22.859,58.431,20.0,1107
+P045,P045_3_4_right_133.jpg,3-4 Right,Tamang_Rai,Male,14.3,52.549,10.0,1440
+P046,P046_front_134.jpg,Front,Tamang_Rai,Male,-1.773,49.412,19.0,1440
+P046,P046_3_4_left_135.jpg,3-4 Left,Tamang_Rai,Male,39.893,65.882,19.0,1440
+P046,P046_3_4_right_136.jpg,3-4 Right,Tamang_Rai,Male,44.113,67.451,18.0,1440
+P047,P047_front_137.jpg,Front,Tamang_Rai,Female,15.871,55.686,20.0,1440
+P047,P047_3_4_left_138.jpg,3-4 Left,Tamang_Rai,Female,51.382,66.275,13.0,1261
+P047,P047_3_4_right_139.jpg,3-4 Right,Tamang_Rai,Female,0.661,50.196,17.0,1108
+P048,P048_front_140.jpg,Front,Tamang_Rai,Female,15.151,55.686,21.0,1440
+P048,P048_3_4_left_141.jpg,3-4 Left,Tamang_Rai,Female,58.12,58.039,5.0,720
+P048,P048_3_4_right_142.jpg,3-4 Right,Tamang_Rai,Female,48.28,78.039,25.0,1235
+P049,P049_front_143.jpg,Front,Newar,Female,47.802,58.824,8.0,1440
+P049,P049_3_4_left_144.jpg,3-4 Left,Newar,Female,-16.858,46.667,11.0,1440
+P049,P049_3_4_right_145.jpg,3-4 Right,Newar,Female,51.686,63.922,11.0,1440
+P050,P050_front_146.jpg,Front,Tamang_Rai,Male,5.306,51.765,19.0,1440
+P050,P050_3_4_left_147.jpg,3-4 Left,Tamang_Rai,Male,24.22,57.647,17.0,1430
+P050,P050_3_4_right_148.jpg,3-4 Right,Tamang_Rai,Male,20.899,57.255,19.0,1433
+P051,P051_front_149.jpg,Front,Tamang_Rai,Male,52.148,70.588,16.0,1440
+P051,P051_3_4_left_150.jpg,3-4 Left,Tamang_Rai,Male,19.565,55.686,16.0,1440
+P051,P051_3_4_right_151.jpg,3-4 Right,Tamang_Rai,Male,22.293,54.51,11.0,1440

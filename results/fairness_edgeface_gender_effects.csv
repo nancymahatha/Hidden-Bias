@@ -1,2 +1,2 @@
 model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
-edgeface,gender,raw,Female,Male,92,86,0.6859,0.7351,0.1618,0.109,1.484,-0.353,-0.3546,-0.1552,0.4224,0.07413,0.07413,small,Male > Female,
+edgeface,gender,raw,Female,Male,75,75,0.7345,0.7651,0.1103,0.0908,1.215,-0.3009,-0.3024,-0.1358,0.4321,0.151585,0.151585,negligible,Male > Female,

@@ -188,22 +188,7 @@ same direction; two different people should not.</p>
             f"{MODEL_LABEL[model]}: 34 vectors of 512 numbers. Binary, not readable "
             "in a spreadsheet. Excluded from git — these are biometric templates.",
         )
-    body += file_line(
-        RESULTS / "arcface_cohort_stats.csv",
-        "Per image: its average similarity to all other-identity images, and the "
-        "spread of that similarity. Used by the normalisation step.",
-    )
     body += "</ul>"
-    body += table_block(
-        RESULTS / "arcface_cohort_stats.csv", "Cohort statistics, first rows", 8
-    )
-    body += """
-<p class="read"><strong>How to read it:</strong> <code>cohort_mean</code> is how
-much this particular face looks like everybody else. Some faces sit near the
-population centre and score high against everyone — that is a property of the
-face, not of the model, and it is what cohort normalisation removes.
-<code>cohort_std</code> is how spread out those similarities are.</p>
-"""
     return body
 
 
@@ -220,10 +205,6 @@ people (impostor). With 34 images that is 561 pairs.</p>
             f"{MODEL_LABEL[model]}: 561 rows — pair type, the two participant IDs, "
             "the two angles, and the cosine similarity.",
         )
-    body += file_line(
-        RESULTS / "arcface_pair_scores_znorm.csv",
-        "ArcFace scores after cohort normalisation. Same rows, rescaled.",
-    )
     body += "</ul>"
     body += table_block(RESULTS / "arcface_pair_scores.csv", "ArcFace pairs, first rows", 8)
     body += """

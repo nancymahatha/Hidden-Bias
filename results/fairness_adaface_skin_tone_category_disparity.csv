@@ -1,0 +1,8 @@
+model,attribute,score_variant,metric,value,ci_low,ci_high,ci_excludes_zero,best_group,worst_group,note
+adaface,skin_tone_category,raw,gap_tar_at_global_thr,0.0,0.0,0.0,no,,,no spread: every group scored the same
+adaface,skin_tone_category,raw,ratio_tar_at_global_thr,1.0,1.0,1.0,yes,,,min/max; 0.80 is the conventional adverse-impact floor
+adaface,skin_tone_category,raw,gap_tar_at_fmr_1pct,0.0,0.0,0.0,no,,,no spread: every group scored the same
+adaface,skin_tone_category,raw,gap_fmr_at_global_thr,0.037037,0.003091,0.222222,yes,light,dark,
+adaface,skin_tone_category,raw,ratio_fmr_at_global_thr,0.0,0.0,0.0,no,light,dark,min/max; 0.80 is the conventional adverse-impact floor
+adaface,skin_tone_category,raw,gap_eer,0.0,0.0,0.0,no,,,no spread: every group scored the same
+adaface,skin_tone_category,raw,gap_tar_calibrated,0.0,nan,nan,,,,residual gap after per-group threshold calibration

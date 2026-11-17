@@ -36,7 +36,7 @@ METADATA = PROJECT_ROOT / "metadata"
 
 MODELS = ("arcface", "adaface", "edgeface")
 MODEL_LABEL = {"arcface": "ArcFace", "adaface": "AdaFace", "edgeface": "EdgeFace"}
-ATTRIBUTES = ("ethnicity", "gender", "age_category")
+ATTRIBUTES = ("ethnicity", "gender", "age_category", "skin_tone_category")
 
 # The TAR wording is load-bearing, so it lives here as constants rather than
 # being improvised per section. "No significant TAR gap" is not the same claim
@@ -447,8 +447,17 @@ def limitations_section() -> str:
         f"- **Smallest group is {smallest[0]} with {smallest[1]} participants.** "
         "Confidence intervals for that group will be wide; any comparison involving "
         "it should be read as suggestive at best.",
-        "- **Skin tone is not recorded**, so that fairness dimension has no data. "
-        "The requirement asks for it; the report cannot supply it.",
+        "- **Skin tone is now self-annotated on the Monk Skin Tone Scale (1-10) for all 50 "
+        "participants** (light 8 / medium 38 / dark 4), and FR18 (skin-tone fairness) has a "
+        "full section below. A significant false-match-rate gap by skin tone appears in all "
+        "three models (dark is worst for AdaFace and EdgeFace at ~3.7 pp; medium is worst for "
+        "ArcFace at ~1.1 pp), while the true-accept gap is 0 everywhere and the permutation "
+        "test (p = 1.0) is underpowered because every skin-tone group sits at TAR 1.000. The "
+        "dark group has only 4 participants, so its cells are flagged as having too few "
+        "impostor pairs; treat that comparison as suggestive. The tones are a coarse "
+        "self-report - a dermatometric ITA proxy was explored but did not track the "
+        "self-annotation (Spearman -0.34, p = 0.016, weak), so the analysis uses the "
+        "self-annotated Monk labels.",
         "- **Age is a three-band self-report** (young / adult / old), not a numeric age, "
         "so no age-gradient analysis is possible.",
         "- **One session per participant.** No cross-session or cross-camera claim is supported.",

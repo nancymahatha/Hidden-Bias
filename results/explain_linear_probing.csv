@@ -1,0 +1,7 @@
+model,attribute,n_samples,n_classes,baseline,accuracy_mean,accuracy_std
+arcface,ethnicity,150,5,0.2,0.4333,0.1193
+arcface,gender,150,2,0.5,0.68,0.1392
+adaface,ethnicity,150,5,0.2,0.34,0.0646
+adaface,gender,150,2,0.5,0.7533,0.0499
+edgeface,ethnicity,150,5,0.2,0.3667,0.0989
+edgeface,gender,150,2,0.5,0.84,0.0854

@@ -1,0 +1,4 @@
+model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
+arcface,skin_tone_category,raw,dark,light,12,24,0.6027,0.6379,0.1362,0.1193,1.142,-0.2751,-0.2814,-0.0903,0.4549,0.674871,0.674871,negligible,light > dark,
+arcface,skin_tone_category,raw,dark,medium,12,114,0.6027,0.705,0.1362,0.0967,1.409,-1.0079,-1.0141,-0.4561,0.2719,0.00963,0.01926,medium,medium > dark,
+arcface,skin_tone_category,raw,light,medium,24,114,0.6379,0.705,0.1193,0.0967,1.234,-0.6612,-0.6649,-0.3677,0.3162,0.004762,0.014286,medium,medium > light,

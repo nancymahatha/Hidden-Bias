@@ -48,7 +48,7 @@ def main():
     print()
 
     print("--- Verification metrics by model ---")
-    print(f"{'model':<10}{'ROC AUC':>10}{'EER':>9}{'TAR@1%':>10}{'TAR@0.1%':>11}")
+    print(f"{'model':<10}{'ROC AUC':>10}{'EER':>9}{'TAR@1%':>10}")
     for model in MODELS:
         rows = summaries[model]
         if not rows:
@@ -58,7 +58,6 @@ def main():
             f"{model:<10}{float(row['roc_auc']):>10.4f}"
             f"{float(row['eer']) * 100:>8.2f}%"
             f"{float(row['tar_at_fmr_1pct']):>10.4f}"
-            f"{float(row['tar_at_fmr_0.1pct']):>11.4f}"
         )
     print()
 

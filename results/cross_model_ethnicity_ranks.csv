@@ -1,5 +1,6 @@
 group,n_participants,adaface_eer,adaface_rank,arcface_eer,arcface_rank,edgeface_eer,edgeface_rank,rank_spread
-Chettri,9,0.0,1,0.0,1,0.0,1,0
-Newar,9,0.0,2,0.0,3,0.0,2,1
-Madheshi,10,0.0009,3,0.0,2,0.0154,3,1
-Brahmin,11,0.0448,4,0.0032,4,0.0448,4,0
+Brahmin,10,0.0,1,0.0,1,0.0,1,0
+Chettri,10,0.0,2,0.0,2,0.0,2,0
+Madheshi,10,0.0,3,0.0,3,0.0012,5,2
+Newar,10,0.0,4,0.0,4,0.0,3,1
+Tamang_Rai,10,0.0,5,0.0,5,0.0,4,1

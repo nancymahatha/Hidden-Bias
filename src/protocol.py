@@ -44,7 +44,7 @@ OPTIONAL_ANGLES: tuple[str, ...] = ("From Top",)
 ANGLES_IN_SCOPE: tuple[str, ...] = REQUIRED_ANGLES + OPTIONAL_ANGLES
 
 #: Angles collected but deliberately excluded from the current analysis.
-EXCLUDED_ANGLES: tuple[str, ...] = ()
+EXCLUDED_ANGLES: tuple[str, ...] = ("From Top",)
 
 #: Images a participant must contribute.
 TARGET_IMAGES_PER_PARTICIPANT: int = len(REQUIRED_ANGLES)
@@ -98,10 +98,10 @@ def split_by_scope(rows):
     in_scope, excluded, unknown = [], [], []
     for row in rows:
         angle = row.get("angle", "")
-        if angle_in_scope(angle):
-            in_scope.append(row)
-        elif angle_is_excluded(angle):
+        if angle_is_excluded(angle):
             excluded.append(row)
+        elif angle_in_scope(angle):
+            in_scope.append(row)
         else:
             unknown.append(row)
     return in_scope, excluded, unknown

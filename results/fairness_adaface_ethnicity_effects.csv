@@ -1,7 +1,11 @@
 model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
-adaface,ethnicity,raw,Brahmin,Chettri,45,36,0.6386,0.6062,0.1942,0.1152,1.686,0.1961,0.198,0.2852,0.6426,0.028468,0.170808,small,Brahmin > Chettri,Cohen's d (negligible) and Cliff's delta (small) disagree; variance ratio 1.7x - trust the rank-based delta
-adaface,ethnicity,raw,Brahmin,Madheshi,45,49,0.6386,0.6258,0.1942,0.1282,1.515,0.078,0.0786,0.1864,0.5932,0.120759,0.483036,small,Brahmin > Madheshi,Cohen's d (negligible) and Cliff's delta (small) disagree; variance ratio 1.5x - trust the rank-based delta
-adaface,ethnicity,raw,Brahmin,Newar,45,39,0.6386,0.6627,0.1942,0.0996,1.95,-0.1509,-0.1523,0.0952,0.5476,0.45662,0.70881,negligible,Brahmin > Newar,
-adaface,ethnicity,raw,Chettri,Madheshi,36,49,0.6062,0.6258,0.1152,0.1282,1.113,-0.1584,-0.1599,-0.1224,0.4388,0.339025,0.70881,negligible,Madheshi > Chettri,
-adaface,ethnicity,raw,Chettri,Newar,36,39,0.6062,0.6627,0.1152,0.0996,1.156,-0.5206,-0.526,-0.2735,0.3632,0.042274,0.21137,small,Newar > Chettri,
-adaface,ethnicity,raw,Madheshi,Newar,49,39,0.6258,0.6627,0.1282,0.0996,1.287,-0.3136,-0.3164,-0.1481,0.426,0.23627,0.70881,small,Newar > Madheshi,
+adaface,ethnicity,raw,Brahmin,Chettri,30,30,0.7182,0.6026,0.0944,0.1065,1.128,1.1333,1.1482,0.5756,0.7878,0.000132,0.00132,large,Brahmin > Chettri,
+adaface,ethnicity,raw,Brahmin,Madheshi,30,30,0.7182,0.6787,0.0944,0.0969,1.027,0.4072,0.4126,0.2356,0.6178,0.118817,0.712902,small,Brahmin > Madheshi,
+adaface,ethnicity,raw,Brahmin,Newar,30,30,0.7182,0.6775,0.0944,0.1149,1.217,0.3819,0.3869,0.2044,0.6022,0.176128,0.88064,small,Brahmin > Newar,
+adaface,ethnicity,raw,Brahmin,Tamang_Rai,30,30,0.7182,0.6454,0.0944,0.1378,1.459,0.6084,0.6164,0.3311,0.6656,0.028129,0.196903,medium,Brahmin > Tamang_Rai,
+adaface,ethnicity,raw,Chettri,Madheshi,30,30,0.6026,0.6787,0.1065,0.0969,1.099,-0.7374,-0.7471,-0.4333,0.2833,0.004033,0.036297,medium,Madheshi > Chettri,
+adaface,ethnicity,raw,Chettri,Newar,30,30,0.6026,0.6775,0.1065,0.1149,1.079,-0.667,-0.6758,-0.3711,0.3144,0.013832,0.110656,medium,Newar > Chettri,
+adaface,ethnicity,raw,Chettri,Tamang_Rai,30,30,0.6026,0.6454,0.1065,0.1378,1.294,-0.3427,-0.3472,-0.1733,0.4133,0.251881,1.0,small,Tamang_Rai > Chettri,
+adaface,ethnicity,raw,Madheshi,Newar,30,30,0.6787,0.6775,0.0969,0.1149,1.185,0.0112,0.0114,-0.0133,0.4933,0.935192,1.0,negligible,Newar > Madheshi,
+adaface,ethnicity,raw,Madheshi,Tamang_Rai,30,30,0.6787,0.6454,0.0969,0.1378,1.421,0.2761,0.2797,0.1444,0.5722,0.340288,1.0,negligible,Madheshi > Tamang_Rai,
+adaface,ethnicity,raw,Newar,Tamang_Rai,30,30,0.6775,0.6454,0.1149,0.1378,1.199,0.2498,0.2531,0.1533,0.5767,0.311188,1.0,small,Newar > Tamang_Rai,

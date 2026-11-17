@@ -1,0 +1,4 @@
+model,attribute,n_permutations,chance,observed_accuracy,null_mean,null_p95,p_value
+arcface,ethnicity,100,0.2,0.4333,0.1311,0.207,0.0099
+adaface,ethnicity,100,0.2,0.34,0.1307,0.22,0.0099
+edgeface,ethnicity,100,0.2,0.3667,0.1462,0.22,0.0099

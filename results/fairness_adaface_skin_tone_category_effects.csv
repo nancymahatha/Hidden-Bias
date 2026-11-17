@@ -1,0 +1,4 @@
+model,attribute,score_variant,group_a,group_b,n_genuine_a,n_genuine_b,genuine_mean_a,genuine_mean_b,sd_a,sd_b,variance_ratio,cohens_d,cohens_d_raw,cliffs_delta,cles,mwu_p,mwu_p_holm,magnitude,direction,caution
+adaface,skin_tone_category,raw,dark,light,12,24,0.5767,0.6076,0.1221,0.1282,1.05,-0.2393,-0.2448,-0.125,0.4375,0.557028,0.557028,negligible,light > dark,
+adaface,skin_tone_category,raw,dark,medium,12,114,0.5767,0.6857,0.1221,0.1053,1.159,-1.0137,-1.0199,-0.5073,0.2463,0.00398,0.01194,large,medium > dark,
+adaface,skin_tone_category,raw,light,medium,24,114,0.6076,0.6857,0.1282,0.1053,1.217,-0.7094,-0.7133,-0.3655,0.3173,0.005019,0.01194,medium,medium > light,
