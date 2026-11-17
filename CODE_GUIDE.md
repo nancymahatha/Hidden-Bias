@@ -172,6 +172,27 @@ called a finding when the 95% interval excludes the null — and the null is **0
 metrics but **1.0** for `ratio_*` metrics. `verdict()` branches on that, so a ratio CI containing
 1.0 reads "inconclusive", not "no disparity".
 
+Two threshold policies are computed and reported separately: **global** (one threshold for
+everyone — the deployment view) and **per-group calibrated** (equalised FMR — isolates whether a
+gap is threshold placement or genuine score separation).
+
+## Stage 9 — Cross-model comparison and report (FR19)
+
+| Script | Input | Output | Command |
+|---|---|---|---|
+| `cross_model_fairness.py` | the fairness tables | `cross_model_<attr>_ranks/pairs.csv`, `cross_model_summary.csv`, heatmaps | `python src/cross_model_fairness.py` |
+| `fairness_report.py` | every table in `results/` | `FAIRNESS_REPORT.md` | `python src/fairness_report.py` |
+
+`cross_model_fairness.py` ranks groups by **EER**, not TAR (`RANK_METRIC = "eer"`): with 178
+genuine pairs TAR saturates at 1.000 for most groups, which ties every group and makes the ranking
+uninformative. `fairness_report.py` imports that same constant, so the table and the prose can
+never disagree about which metric was ranked.
+
+`fairness_report.py` is generated, never hand-edited. Its editorial rule: a difference is only
+called a finding when the 95% interval excludes the null — and the null is **0** for `gap_*`
+metrics but **1.0** for `ratio_*` metrics. `verdict()` branches on that, so a ratio CI containing
+1.0 reads "inconclusive", not "no disparity".
+
 ## Utilities
 
 | Script | Purpose | Command |
