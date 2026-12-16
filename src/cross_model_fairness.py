@@ -53,12 +53,11 @@ METRICS = {
     "fmr_at_global_thr": False,
 }
 
-#: The ranking metric. TAR is the natural choice but it saturates at 1.000 once
-#: a group's genuine pairs all clear the threshold, which happens for most
-#: groups at this sample size - every group then ties and Kendall's tau
-#: collapses to 0 for a reason that has nothing to do with disagreement.
-#: EER stays continuous in that regime, so it carries the ranking instead.
-RANK_METRIC = "eer"
+#: The ranking metric. Both TAR and EER saturate on the 50-participant dataset
+#: (TAR = 1.000, EER = 0.0% for almost every group), which ties the groups and
+#: makes rankings uninformative. FMR at the global threshold stays continuous
+#: across every group and model, so it carries the cross-model ranking.
+RANK_METRIC = "fmr_at_global_thr"
 
 #: Two groups is enough for a sign comparison (one pair); tau needs three.
 MIN_GROUPS_FOR_SIGN = 2

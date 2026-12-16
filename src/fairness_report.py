@@ -442,11 +442,23 @@ def occlusion_section() -> str:
 def limitations_section() -> str:
     participants = read(METADATA / "participants.csv")
     groups = Counter(row["ethnicity"] for row in participants)
-    smallest = min(groups.items(), key=lambda kv: kv[1]) if groups else ("-", 0)
+    counts = sorted(groups.values()) if groups else [0]
+    if groups and counts[0] == counts[-1]:
+        size_line = (
+            f"- **Every ethnic group has {counts[0]} participants** (balanced design, "
+            f"n = {len(participants)} total). Confidence intervals per group remain wide; "
+            "per-group comparisons should be read as a controlled pilot rather than a "
+            "population-level estimate."
+        )
+    else:
+        smallest = min(groups.items(), key=lambda kv: kv[1]) if groups else ("-", 0)
+        size_line = (
+            f"- **Smallest ethnic group is {smallest[0]} with {smallest[1]} participants.** "
+            "Confidence intervals for that group will be wide; any comparison involving "
+            "it should be read as suggestive at best."
+        )
     lines = [
-        f"- **Smallest group is {smallest[0]} with {smallest[1]} participants.** "
-        "Confidence intervals for that group will be wide; any comparison involving "
-        "it should be read as suggestive at best.",
+        size_line,
         "- **Skin tone is now self-annotated on the Monk Skin Tone Scale (1-10) for all 50 "
         "participants** (light 8 / medium 38 / dark 4), and FR18 (skin-tone fairness) has a "
         "full section below. A significant false-match-rate gap by skin tone appears in all "
@@ -707,10 +719,11 @@ def main() -> int:
         headline_section(),
         "## 6. Cross-model agreement\n",
         "A group difference is only a property of the population if it survives a change of "
-        "embedder. Kendall's tau compares the ordering of groups by EER between two models; "
-        "sign agreement is the fraction of group pairs ordered the same way by both. EER is "
-        "used for the ranking because TAR saturates at 1.000 for most groups at this sample "
-        "size, which ties every group and makes the ranking uninformative.\n",
+        "embedder. Kendall's tau compares the ordering of groups by FMR at the global "
+        "threshold between two models; sign agreement is the fraction of group pairs ordered "
+        "the same way by both. FMR at the global threshold is used for the ranking because "
+        "both TAR (1.000) and EER (0.0%) saturate for almost every group at this sample size, "
+        "which ties the groups and makes rankings on those metrics uninformative.\n",
         cross_model_section(),
         "\n## 7. Is the disparity a quality artefact?\n",
         quality_section(),
