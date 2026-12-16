@@ -52,7 +52,7 @@ for ax, m in zip(axes, MODELS):
     ax.grid(True, axis="x", alpha=0.2)
     ax.set_xlim(left=-0.6)
 fig.suptitle("False-match rate by ethnic group — 95% Clopper-Pearson intervals\n"
-             "Chettri 0.00% in all three models; Madheshi highest in ArcFace and AdaFace",
+             "Madheshi highest in ArcFace (6.67%) and AdaFace (6.42%); Newar highest in EdgeFace (3.95%)",
              fontsize=12.5, weight="bold", y=1.02)
 fig.tight_layout()
 fig.savefig("results/FIG_fmr_by_ethnicity.png", bbox_inches="tight")
