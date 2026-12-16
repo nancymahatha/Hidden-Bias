@@ -204,23 +204,12 @@ metrics but **1.0** for `ratio_*` metrics. `verdict()` branches on that, so a ra
 
 ---
 
-## Superseded scripts — `src/legacy/`
+## Superseded scripts
 
-These are the original ArcFace-only versions, kept for provenance. They are
-**not** part of the current pipeline and nothing imports them. Use the
-generalised replacements instead.
-
-| Legacy script | Superseded by |
-|---|---|
-| `legacy/detect_faces.py` | `preprocess_faces.py` |
-| `legacy/preprocess_yunet.py` | `preprocess_faces.py` (YuNet path abandoned — it missed too many faces) |
-| `legacy/preprocess_retinaface.py` | `preprocess_faces.py` (same 5-point template; detector moved from the TensorFlow `retinaface` package to SCRFD on onnxruntime) |
-| `legacy/extract_arcface_embeddings.py` | `extract_embeddings.py --model arcface` |
-| `legacy/score_arcface_pairs.py` | `score_pairs.py --model arcface` |
-| `legacy/evaluate_arcface.py` | `evaluate_model.py --model arcface` |
-| `legacy/validate_aligned.py` | `quality_check_aligned.py` |
-| `legacy/test_torch_input.py` | one-off debugging scratch |
-| `make_annotation_sheet.py` | `build_annotation_html.py` + `import_annotation.py` (xlsx sheet → in-browser annotator) |
+The old ArcFace-only scripts have been removed. They were kept for provenance
+but were not part of the current pipeline and nothing imported them. Each had a
+generalised replacement, listed in the git history. `make_annotation_sheet.py`
+is superseded by `build_annotation_html.py` + `import_annotation.py`.
 
 ---
 
@@ -239,7 +228,6 @@ fusemachine/
 ├── models/                     pretrained weights — never commit
 ├── results/                    computed outputs (flat, no subfolders)
 ├── src/                        all code
-│   └── legacy/                 superseded ArcFace-only scripts
 ├── third_party/                vendored AdaFace / EdgeFace model code
 ├── ANNOTATE.html               the annotation tool (self-contained)
 ├── FAIRNESS_REPORT.md          generated report — the primary written output

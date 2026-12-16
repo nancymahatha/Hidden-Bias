@@ -20,8 +20,8 @@ fairness across the population of Nepal.
 | annotate a new batch of photos | [`ANNOTATE.html`](ANNOTATE.html) |
 | understand what every script does and in what order | [`CODE_GUIDE.md`](CODE_GUIDE.md) |
 | understand what every *output* file contains | [`OUTPUTS_GUIDE.html`](OUTPUTS_GUIDE.html) (run `python src/build_outputs_guide.py`) |
-| see what each file in `results/` is | [`results/README.md`](results/README.md) |
-| know what is left to do | [`PROJECT_PLAN.md`](PROJECT_PLAN.md) |
+| read the complete terminating report | [`FINAL_PROJECT_REPORT.html`](FINAL_PROJECT_REPORT.html) |
+| read the meeting script | [`MEETING_SCRIPTS.html`](MEETING_SCRIPTS.html) |
 
 ---
 
@@ -93,26 +93,29 @@ who share every descriptor never collapse into one identity. The exported CSV is
 validated by `src/import_annotation.py` before it becomes
 `metadata/participants.csv`.
 
-**Skin tone is not currently collected**, so that dimension of the fairness
-analysis has no data. Adding it requires one more dropdown and a re-annotation
-pass; the schema already supports Monk 1–10 and Fitzpatrick I–VI.
+**Skin tone is self-annotated** on the Monk Skin Tone Scale (1–10) for all 50
+participants and binned into `light` (8), `medium` (38), and `dark` (4). Because
+the dark group has only 4 participants, skin-tone comparisons involving that
+cell are flagged as suggestive.
 
 ---
 
 ## Results
 
-Measured on the final sample: **42 participants, 161 images collected, 141 usable
-after detection and quality control, 178 genuine / 9,692 impostor pairs.**
+Measured on the final balanced sample: **50 participants (10 per ethnic group;
+25 female, 25 male; 20 young, 20 adult, 10 old), 150 images collected, 150
+usable after detection and quality control, 150 genuine / 11,025 impostor
+pairs.**
 
 | Model | ROC AUC | EER [95% CI] | TAR @ FMR=1% [95% CI] |
 |---|---|---|---|
-| ArcFace | 0.9995 | 1.2% [0.0%, 2.0%] | 98.3% [94.8%, 100%] |
-| AdaFace | 0.9977 | 2.8% [0.0%, 4.9%] | 97.2% [92.6%, 100%] |
-| EdgeFace | 0.9988 | 1.8% [0.1%, 3.5%] | 96.6% [91.7%, 100%] |
+| ArcFace | 1.0000 | 0.0% [0.0%, 0.1%] | 100.0% [100.0%, 100.0%] |
+| AdaFace | 1.0000 | 0.0% [0.0%, 0.0%] | 100.0% [100.0%, 100.0%] |
+| EdgeFace | 1.0000 | 0.0% [0.0%, 0.0%] | 100.0% [100.0%, 100.0%] |
 
-Occlusion sensitivity is consistent across all three models — **eyes > nose >
-mouth > cheeks** — which is the expected, interpretable ordering and a useful
-cross-model check.
+Occlusion sensitivity is consistent across all three models — **left eye >
+right eye > nose > mouth > cheeks** — which is the expected, interpretable
+ordering and a useful cross-model check.
 
 ### Fairness
 
@@ -120,22 +123,28 @@ Every group difference is reported with a subject-clustered 95% bootstrap
 interval. A difference is called a finding only where that interval excludes the
 null value.
 
-- **No TAR gap reaches significance** for ethnicity, sex or age in any model. The
-  permutation tests agree (p ≈ 0.27–0.77).
-- **A false-match-rate gap does.** At a single global threshold, Madheshi
-  participants have the highest FMR in **all three models**, and female
-  participants have a higher FMR than male participants in **all three models**
-  (ArcFace: 3.5% vs 0.3%). This is the clearest disparity in the study and it is
-  consistent across architectures.
-- The equalised-FMR view (a per-group threshold) does **not** close the TAR gap,
-  which means the difference sits in how well the model separates people, not
-  merely in where the cut was placed.
+- **TAR sits at its ceiling (100.0%)** across all ethnic, gender, age, and
+  skin-tone groups in all three models. The permutation tests on TAR return
+  `p = 1.0` because there is no measurable room to vary at this sample size —
+  this is read as underpowered for TAR, **not** as proof of equal treatment.
+- **False-match-rate (FMR) disparities are detected in all three models.** At a
+  single global threshold (global FMR = 1%):
+  - **Ethnicity:** Chettri has the lowest FMR across all three models (ArcFace
+    0.0%, AdaFace 0.2%, EdgeFace 0.2%), whereas **Madheshi** is highest in
+    ArcFace (6.7%) and AdaFace (6.4%) and **Newar** is highest in EdgeFace
+    (4.0%, with Madheshi at 3.7%). Two-way cluster-robust joint Wald tests
+    confirm overall ethnic FMR variation in all three models (p = 0.0198,
+    p < 0.0001, p = 0.0096).
+  - **Gender:** **Female** participants have a higher FMR than male participants
+    in **all three models** (ArcFace: 3.0% vs 0.5%). This is the most consistent
+    directional disparity across architectures.
+  - **Skin tone & age:** FMR gaps also exclude zero in all three models, though
+    the worst group varies by model and the dark skin-tone cell has only 4
+    participants.
 
-Full detail, including effect sizes, Holm-corrected p-values and the limitations:
-[`FAIRNESS_REPORT.md`](FAIRNESS_REPORT.md).
-
-**Tamang_Rai has 2 participants** and is excluded from per-group comparison
-(minimum 3). That group is reported as insufficient, not as fair.
+Full detail, including exact Clopper-Pearson intervals, Holm-corrected effect
+sizes, quality-stratified confound checks, cluster-robust regression, and
+limitations: [`FAIRNESS_REPORT.md`](FAIRNESS_REPORT.md).
 
 ---
 
