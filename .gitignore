@@ -39,11 +39,24 @@ metadata/participants_DEMO.csv
 # Generated reading aid - rebuild with src/build_outputs_guide.py
 OUTPUTS_GUIDE.html
 
-# The annotation tool embeds every participant photo as a base64 thumbnail, so it
-# contains the same identifiable faces as data/. Rebuild with
-#   python src/build_annotation_html.py
+# Generated HTML reports, dashboards, and Grad-CAM folders that embed
+# identifiable participant photographs (base64 or PNG grids). Never commit or
+# push these. Rebuild locally from the scripts in src/.
 ANNOTATE.html
 DATA_REVIEW.html
+SKIN_TONE_ANNOTATE.html
+FINAL_DATASET_USED.html
+DEMO_DASHBOARD.html
+FINAL_PROJECT_REPORT.html
+FINAL_PRESENTATION_DECK.html
+DATASET_LABELLED.html
+PRESENTATION_DECK.html
+MEETING_SCRIPTS.html
+MEETING_SCRIPTS_NEPALI.html
+GRADCAM_ETHNICITY_REPORT.html
+arcface_gradcam/
+adaface_gradcam/
+edgeface_gradcam/
 
 # FAIRNESS_REPORT.md is deliberately NOT ignored: it is the primary written
 # output of the study and reviewers should be able to read it without running
@@ -63,6 +76,7 @@ __pycache__/
 # ---------------------------------------------------------------------------
 # Agent/workspace scratch and editor noise
 # ---------------------------------------------------------------------------
+.workbuddy/
 .workbuddy-ai/
 .slidep/
 *.pptx
