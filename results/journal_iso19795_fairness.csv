@@ -1,0 +1,13 @@
+model,attribute,n_groups,best_group,worst_group,fmr_min,fmr_max,fmr_gap,fnmr_gap,fdr_alpha_0_5,fdr_alpha_1_0,gini_fmr,garbe_fmr,worst_to_global_fmr_ratio,worst_to_best_fmr_ratio
+arcface,ethnicity,5,Chettri,Madheshi,0.0,0.066667,0.066667,0.0,0.966667,0.933333,0.337662,0.422078,6.667,inf
+arcface,gender,2,Male,Female,0.005185,0.02963,0.024444,0.0,0.987778,0.975556,0.351064,0.702128,2.963,5.714
+arcface,age_category,3,old,adult,0.002469,0.011111,0.008642,0.0,0.995679,0.991358,0.305747,0.458621,1.111,4.5
+arcface,skin_tone_category,3,dark,medium,0.0,0.010748,0.010748,0.0,0.994626,0.989252,0.486894,0.730341,1.075,inf
+adaface,ethnicity,5,Chettri,Madheshi,0.002469,0.064198,0.061728,0.0,0.969136,0.938272,0.421053,0.526316,6.42,26.0
+adaface,gender,2,Male,Female,0.007778,0.029259,0.021481,0.0,0.989259,0.978519,0.29,0.58,2.926,3.762
+adaface,age_category,3,old,young,0.0,0.016374,0.016374,0.0,0.991813,0.983626,0.358974,0.538462,1.637,inf
+adaface,skin_tone_category,3,light,dark,0.0,0.037037,0.037037,0.0,0.981481,0.962963,0.536232,0.804348,3.704,inf
+edgeface,ethnicity,5,Chettri,Newar,0.002469,0.039506,0.037037,0.0,0.981481,0.962963,0.334694,0.418367,3.951,16.0
+edgeface,gender,2,Male,Female,0.004815,0.025556,0.020741,0.0,0.98963,0.979259,0.341463,0.682927,2.556,5.308
+edgeface,age_category,3,young,old,0.009942,0.019753,0.009812,0.0,0.995094,0.990188,0.149579,0.224368,1.975,1.987
+edgeface,skin_tone_category,3,light,dark,0.003968,0.037037,0.033069,0.0,0.983466,0.966931,0.414588,0.621882,3.704,9.333

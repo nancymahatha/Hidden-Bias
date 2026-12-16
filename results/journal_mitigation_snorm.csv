@@ -1,0 +1,7 @@
+model,attribute,raw_overall_tar,snorm_overall_tar,raw_fmr_gap,snorm_fmr_gap,fmr_gap_change_pp,fmr_gap_rel_change_pct,raw_fdr_0_5,snorm_fdr_0_5,raw_worst_group,snorm_worst_group,raw_best_group,snorm_best_group
+arcface,ethnicity,1.0,1.0,0.066667,0.041975,-2.469,-37.0,0.966667,0.979012,Madheshi (6.67%),Brahmin (4.44%),Chettri (0.00%),Chettri (0.25%)
+arcface,gender,1.0,1.0,0.024444,0.014074,-1.037,-42.4,0.987778,0.992963,Female (2.96%),Female (2.37%),Male (0.52%),Male (0.96%)
+adaface,ethnicity,1.0,1.0,0.061728,0.041975,-1.975,-32.0,0.969136,0.979012,Madheshi (6.42%),Madheshi (4.94%),Chettri (0.25%),Chettri (0.74%)
+adaface,gender,1.0,1.0,0.021481,0.011852,-0.963,-44.8,0.989259,0.994074,Female (2.93%),Female (2.48%),Male (0.78%),Male (1.30%)
+edgeface,ethnicity,1.0,1.0,0.037037,0.034568,-0.247,-6.7,0.981481,0.982716,Newar (3.95%),Newar (3.95%),Chettri (0.25%),Chettri (0.49%)
+edgeface,gender,1.0,1.0,0.020741,0.013333,-0.741,-35.7,0.98963,0.993333,Female (2.56%),Female (2.26%),Male (0.48%),Male (0.93%)
