@@ -57,6 +57,10 @@ GRADCAM_ETHNICITY_REPORT.html
 arcface_gradcam/
 adaface_gradcam/
 edgeface_gradcam/
+results/gradcam/*.html
+results/gradcam/*/*.html
+results/gradcam/*.png
+results/gradcam/*/*.png
 
 # FAIRNESS_REPORT.md is deliberately NOT ignored: it is the primary written
 # output of the study and reviewers should be able to read it without running
