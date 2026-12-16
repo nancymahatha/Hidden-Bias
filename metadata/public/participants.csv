@@ -1,43 +1,51 @@
 participant_id,ethnicity,gender,age,age_category,skin_tone_fitzpatrick,skin_tone_monk,skin_tone_category,consent,self_reported,session_date,data_source,notes
-P001,Chettri,Male,,adult,,,,yes,yes,,collected,chettri adult man 1
-P002,Brahmin,Male,,adult,,,,yes,yes,,collected,brahmin adult man 1
-P003,Brahmin,Female,,young,,,,yes,yes,,collected,brahmin young girl 1
-P004,Brahmin,Female,,adult,,,,yes,yes,,collected,brahmin adult woman 1
-P005,Brahmin,Male,,young,,,,yes,yes,,collected,brahmin young boy 1
-P006,Brahmin,Female,,young,,,,yes,yes,,collected,brahmin young girl 2
-P007,Tamang_Rai,Female,,young,,,,yes,yes,,collected,tamang rai young girl 1
-P008,Brahmin,Female,,adult,,,,yes,yes,,collected,brahmin adult woman 2
-P009,Chettri,Male,,young,,,,yes,yes,,collected,chettri young boy 1
-P010,Brahmin,Male,,young,,,,yes,yes,,collected,brahmin young boy 2
-P011,Newar,Male,,adult,,,,yes,yes,,collected,newar adult man 1
-P012,Newar,Female,,adult,,,,yes,yes,,collected,newar adult woman 1
-P013,Madheshi,Male,,young,,,,yes,yes,,collected,madheshi young boy 1
-P014,Brahmin,Male,,adult,,,,yes,yes,,collected,brahmin adult man 2
-P015,Brahmin,Male,,adult,,,,yes,yes,,collected,brahmin adult man 3
-P016,Brahmin,Male,,old,,,,yes,yes,,collected,brahmin old man 1
-P017,Madheshi,Female,,young,,,,yes,yes,,collected,madheshi young girl 1
-P018,Chettri,Male,,young,,,,yes,yes,,collected,chettri young boy 2
-P019,Chettri,Female,,adult,,,,yes,yes,,collected,chettri adult woman 1
-P020,Chettri,Female,,adult,,,,yes,yes,,collected,chettri adult woman 2
-P021,Chettri,Male,,adult,,,,yes,yes,,collected,chettri adult man 2
-P022,Chettri,Female,,young,,,,yes,yes,,collected,chettri young girl 1
-P023,Chettri,Female,,young,,,,yes,yes,,collected,chettri young girl 2
-P024,Chettri,Male,,old,,,,yes,yes,,collected,chettri old man 1
-P025,Chettri,Female,,old,,,,yes,yes,,collected,chettri old woman 1
-P026,Newar,Female,,adult,,,,yes,yes,,collected,newar adult woman 2
-P027,Madheshi,Female,,young,,,,yes,yes,,collected,madheshi young girl 2
-P028,Madheshi,Male,,adult,,,,yes,yes,,collected,madheshi adult man 1
-P029,Madheshi,Female,,adult,,,,yes,yes,,collected,madheshi adult woman 1
-P030,Madheshi,Male,,old,,,,yes,yes,,collected,madheshi old man 1
-P031,Madheshi,Female,,old,,,,yes,yes,,collected,madheshi old woman 1
-P032,Newar,Male,,adult,,,,yes,yes,,collected,newar adult man 2
-P033,Newar,Male,,young,,,,yes,yes,,collected,newar young boy 1
-P034,Newar,Female,,young,,,,yes,yes,,collected,newar young girl 1
-P035,Newar,Male,,old,,,,yes,yes,,collected,newar old man 1
-P036,Newar,Female,,old,,,,yes,yes,,collected,newar old woman 1
-P037,Madheshi,Female,,adult,,,,yes,yes,,collected,madheshi adult woman 2
-P038,Madheshi,Male,,adult,,,,yes,yes,,collected,madheshi adult man 2
-P039,Madheshi,Male,,young,,,,yes,yes,,collected,madheshi young boy 2
-P040,Tamang_Rai,Female,,adult,,,,yes,yes,,collected,tamang rai adult woman 1
-P041,Brahmin,Female,,old,,,,yes,yes,,collected,brahmin old woman 1
-P042,Newar,Male,,young,,,,yes,yes,,collected,newar young boy 2
+P001,Chettri,Male,,adult,,6,medium,yes,yes,,collected,chettri adult man 1
+P002,Brahmin,Male,,adult,,5,medium,yes,yes,,collected,brahmin adult man 1
+P003,Brahmin,Female,,young,,3,light,yes,yes,,collected,brahmin young girl 1
+P004,Brahmin,Female,,adult,,5,medium,yes,yes,,collected,brahmin adult woman 1
+P005,Brahmin,Male,,young,,4,medium,yes,yes,,collected,brahmin young boy 1
+P006,Brahmin,Female,,young,,3,light,yes,yes,,collected,brahmin young girl 2
+P007,Tamang_Rai,Female,,young,,4,medium,yes,yes,,collected,tamang rai young girl 1
+P008,Brahmin,Female,,adult,,5,medium,yes,yes,,collected,brahmin adult woman 2
+P009,Chettri,Male,,young,,5,medium,yes,yes,,collected,chettri young boy 1
+P010,Brahmin,Male,,young,,4,medium,yes,yes,,collected,brahmin young boy 2
+P011,Newar,Male,,adult,,6,medium,yes,yes,,collected,newar adult man 1
+P012,Newar,Female,,adult,,5,medium,yes,yes,,collected,newar adult woman 1
+P013,Madheshi,Male,,young,,5,medium,yes,yes,,collected,madheshi young boy 1
+P014,Brahmin,Male,,adult,,4,medium,yes,yes,,collected,brahmin adult man 2
+P016,Brahmin,Male,,old,,6,medium,yes,yes,,collected,brahmin old man 1
+P017,Madheshi,Female,,young,,7,dark,yes,yes,,collected,madheshi young girl 1
+P018,Chettri,Male,,young,,3,light,yes,yes,,collected,chettri young boy 2
+P019,Chettri,Female,,adult,,3,light,yes,yes,,collected,chettri adult woman 1
+P020,Chettri,Female,,adult,,3,light,yes,yes,,collected,chettri adult woman 2
+P021,Chettri,Male,,adult,,3,light,yes,yes,,collected,chettri adult man 2
+P022,Chettri,Female,,young,,5,medium,yes,yes,,collected,chettri young girl 1
+P023,Chettri,Female,,young,,4,medium,yes,yes,,collected,chettri young girl 2
+P024,Chettri,Male,,old,,5,medium,yes,yes,,collected,chettri old man 1
+P025,Chettri,Female,,old,,6,medium,yes,yes,,collected,chettri old woman 1
+P026,Newar,Female,,adult,,5,medium,yes,yes,,collected,newar adult woman 2
+P027,Madheshi,Female,,young,,7,dark,yes,yes,,collected,madheshi young girl 2
+P028,Madheshi,Male,,adult,,5,medium,yes,yes,,collected,madheshi adult man 1
+P029,Madheshi,Female,,adult,,4,medium,yes,yes,,collected,madheshi adult woman 1
+P030,Madheshi,Male,,old,,5,medium,yes,yes,,collected,madheshi old man 1
+P031,Madheshi,Female,,old,,6,medium,yes,yes,,collected,madheshi old woman 1
+P032,Newar,Male,,adult,,5,medium,yes,yes,,collected,newar adult man 2
+P033,Newar,Male,,young,,5,medium,yes,yes,,collected,newar young boy 1
+P034,Newar,Female,,young,,3,light,yes,yes,,collected,newar young girl 1
+P035,Newar,Male,,old,,6,medium,yes,yes,,collected,newar old man 1
+P036,Newar,Female,,old,,5,medium,yes,yes,,collected,newar old woman 1
+P037,Madheshi,Female,,adult,,6,medium,yes,yes,,collected,madheshi adult woman 2
+P038,Madheshi,Male,,adult,,7,dark,yes,yes,,collected,madheshi adult man 2
+P039,Madheshi,Male,,young,,5,medium,yes,yes,,collected,madheshi young boy 2
+P040,Tamang_Rai,Female,,adult,,5,medium,yes,yes,,collected,tamang rai adult woman 1
+P041,Brahmin,Female,,old,,5,medium,yes,yes,,collected,brahmin old woman 1
+P042,Newar,Male,,young,,5,medium,yes,yes,,collected,newar young boy 2
+P043,Tamang_Rai,Female,,adult,,7,dark,yes,yes,,collected,tamang rai adult woman 2
+P044,Tamang_Rai,Male,,adult,,5,medium,yes,yes,,collected,tamang rai adult man 1
+P045,Tamang_Rai,Male,,adult,,5,medium,yes,yes,,collected,tamang rai adult man 2
+P046,Tamang_Rai,Male,,old,,6,medium,yes,yes,,collected,tamang rai old man 1
+P047,Tamang_Rai,Female,,old,,6,medium,yes,yes,,collected,tamang rai old woman 1
+P048,Tamang_Rai,Female,,young,,3,light,yes,yes,,collected,tamang rai young girl 2
+P049,Newar,Female,,young,,5,medium,yes,yes,,collected,newar young girl 2
+P050,Tamang_Rai,Male,,young,,5,medium,yes,yes,,collected,rai young male
+P051,Tamang_Rai,Male,,young,,6,medium,yes,yes,,collected,tamang young male

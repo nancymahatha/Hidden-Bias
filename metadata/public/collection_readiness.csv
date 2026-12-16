@@ -1,13 +1,51 @@
 participant_id,images,angles_present,angles_missing,has_optional_angle,status
-P001,4,3-4 left;3-4 right;from top;front,,yes,ok
-P002,4,3-4 left;3-4 right;from top;front,,yes,ok
-P003,4,3-4 left;3-4 right;from top;front,,yes,ok
-P004,4,3-4 left;3-4 right;from top;front,,yes,ok
-P005,4,3-4 left;3-4 right;from top;front,,yes,ok
-P006,4,3-4 left;3-4 right;from top;front,,yes,ok
-P007,4,3-4 left;3-4 right;from top;front,,yes,ok
-P008,4,3-4 left;3-4 right;from top;front,,yes,ok
-P009,4,3-4 left;3-4 right;from top;front,,yes,ok
-P010,4,3-4 left;3-4 right;from top;front,,yes,ok
-P011,4,3-4 left;3-4 right;from top;front,,yes,ok
-P012,4,3-4 left;3-4 right;from top;front,,yes,ok
+P001,3,3-4 left;3-4 right;front,,no,ok
+P002,3,3-4 left;3-4 right;front,,no,ok
+P003,3,3-4 left;3-4 right;front,,no,ok
+P004,3,3-4 left;3-4 right;front,,no,ok
+P005,3,3-4 left;3-4 right;front,,no,ok
+P006,3,3-4 left;3-4 right;front,,no,ok
+P007,3,3-4 left;3-4 right;front,,no,ok
+P008,3,3-4 left;3-4 right;front,,no,ok
+P009,3,3-4 left;3-4 right;front,,no,ok
+P010,3,3-4 left;3-4 right;front,,no,ok
+P011,3,3-4 left;3-4 right;front,,no,ok
+P012,3,3-4 left;3-4 right;front,,no,ok
+P013,3,3-4 left;3-4 right;front,,no,ok
+P014,3,3-4 left;3-4 right;front,,no,ok
+P016,3,3-4 left;3-4 right;front,,no,ok
+P017,3,3-4 left;3-4 right;front,,no,ok
+P018,3,3-4 left;3-4 right;front,,no,ok
+P019,3,3-4 left;3-4 right;front,,no,ok
+P020,3,3-4 left;3-4 right;front,,no,ok
+P021,3,3-4 left;3-4 right;front,,no,ok
+P022,3,3-4 left;3-4 right;front,,no,ok
+P023,3,3-4 left;3-4 right;front,,no,ok
+P024,3,3-4 left;3-4 right;front,,no,ok
+P025,3,3-4 left;3-4 right;front,,no,ok
+P026,3,3-4 left;3-4 right;front,,no,ok
+P027,3,3-4 left;3-4 right;front,,no,ok
+P028,3,3-4 left;3-4 right;front,,no,ok
+P029,3,3-4 left;3-4 right;front,,no,ok
+P030,3,3-4 left;3-4 right;front,,no,ok
+P031,3,3-4 left;3-4 right;front,,no,ok
+P032,3,3-4 left;3-4 right;front,,no,ok
+P033,3,3-4 left;3-4 right;front,,no,ok
+P034,3,3-4 left;3-4 right;front,,no,ok
+P035,3,3-4 left;3-4 right;front,,no,ok
+P036,3,3-4 left;3-4 right;front,,no,ok
+P037,3,3-4 left;3-4 right;front,,no,ok
+P038,3,3-4 left;3-4 right;front,,no,ok
+P039,3,3-4 left;3-4 right;front,,no,ok
+P040,3,3-4 left;3-4 right;front,,no,ok
+P041,3,3-4 left;3-4 right;front,,no,ok
+P042,3,3-4 left;3-4 right;front,,no,ok
+P043,3,3-4 left;3-4 right;front,,no,ok
+P044,3,3-4 left;3-4 right;front,,no,ok
+P045,3,3-4 left;3-4 right;front,,no,ok
+P046,3,3-4 left;3-4 right;front,,no,ok
+P047,3,3-4 left;3-4 right;front,,no,ok
+P048,3,3-4 left;3-4 right;front,,no,ok
+P049,3,3-4 left;3-4 right;front,,no,ok
+P050,3,3-4 left;3-4 right;front,,no,ok
+P051,3,3-4 left;3-4 right;front,,no,ok
