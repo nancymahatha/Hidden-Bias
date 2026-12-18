@@ -16,6 +16,7 @@ fairness across the population of Nepal.
 
 | If you want to… | Open |
 |---|---|
+| see the results as charts | [`results/readme_figures/`](results/readme_figures/) or the gallery below |
 | read the findings | [`FAIRNESS_REPORT.md`](FAIRNESS_REPORT.md) |
 | annotate a new batch of photos | [`ANNOTATE.html`](ANNOTATE.html) |
 | understand what every script does and in what order | [`CODE_GUIDE.md`](CODE_GUIDE.md) |
@@ -145,6 +146,84 @@ null value.
 Full detail, including exact Clopper-Pearson intervals, Holm-corrected effect
 sizes, quality-stratified confound checks, cluster-robust regression, and
 limitations: [`FAIRNESS_REPORT.md`](FAIRNESS_REPORT.md).
+
+---
+
+## Figures
+
+Every panel below is built from the committed result tables by
+`python src/make_readme_figures.py` and lives in
+[`results/readme_figures/`](results/readme_figures/). The underlying raw figures
+are in [`results/`](results/).
+
+### 01 · Dataset
+
+![Dataset — 50 participants, 150 aligned crops](results/readme_figures/01_dataset.png)
+
+### 02 · Score distributions
+
+![Genuine vs impostor similarity distributions](results/readme_figures/02_scores.png)
+
+### 03 · Headline finding — ethnicity FMR
+
+![False-match rate by ethnic group](results/readme_figures/03_ethnicity_fmr.png)
+
+### 04 · Gender gap and within-ethnicity concentration
+
+![FMR by sex and within-vs-cross ethnicity false matches](results/readme_figures/04_gender_and_within.png)
+
+### 05 · Embedding geometry
+
+![ArcFace embeddings in PCA and t-SNE space](results/readme_figures/05_embeddings.png)
+
+### 06 · Explainability — occlusion sensitivity
+
+![Occlusion sensitivity by facial region](results/readme_figures/06_occlusion.png)
+
+### 07 · Explainability — Grad-CAM
+
+![Grad-CAM attention grid](results/readme_figures/07_gradcam.png)
+
+### 08 · Mitigation — cohort S-Norm
+
+![Cohort S-Norm gap reduction](results/readme_figures/08_mitigation.png)
+
+---
+
+## Explainability (XAI)
+
+Two complementary methods are used; both are reported per model and per
+demographic group in `results/journal_xai_by_ethnicity.csv`.
+
+**Occlusion sensitivity** masks one facial region at a time on the aligned
+112×112 crop and measures the drop in genuine-pair similarity. The ordering is
+identical in all three models — **left eye > right eye > nose > mouth >
+cheeks** — with mean drops of −0.060 / −0.052 / −0.038 / −0.029 / −0.018 for
+ArcFace. This is a causal probe: the region is physically removed, not merely
+highlighted.
+
+**Grad-CAM** weights the last convolutional feature map by backpropagated
+gradients to show where the embedding attends. ArcFace concentrates 44.7% of
+its attention mass on the face core, AdaFace 19.8%, EdgeFace 13.9%; only
+AdaFace shows a statistically significant difference in core attention across
+ethnic groups (Kruskal–Wallis p = 0.0204).
+
+![Explainability methods schematic](results/readme_figures/06_xai_methods.png)
+
+The Grad-CAM overlays themselves are **not committed**: they are images of
+identifiable participants, so `.gitignore` excludes `results/gradcam/*.png`.
+The attention statistics are committed as CSVs in
+[`results/gradcam/`](results/gradcam/); regenerate the overlays locally with
+`python src/gradcam_xai.py`.
+
+### Mitigation
+
+Cohort S-Norm rescales each pair score by the mean and standard deviation of
+that image's similarity to a cohort of *other* identities. It is post-hoc and
+model-agnostic. Applied to all three models it cuts the ethnicity FMR gap by
+**37.0%** (ArcFace), **32.0%** (AdaFace) and **6.7%** (EdgeFace), and the sex gap
+by **42.4% / 44.8% / 35.7%**, while TAR remains 1.0. Full table:
+`results/journal_mitigation_snorm.csv`.
 
 ---
 

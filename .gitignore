@@ -98,3 +98,6 @@ desktop.ini
 *.zip
 *.7z
 *.tar.gz
+
+# Face grid: contains identifiable participant photographs -- never publish.
+results/FIG_dataset_grid.png
