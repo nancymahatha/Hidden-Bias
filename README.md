@@ -158,7 +158,9 @@ are in [`results/`](results/).
 
 ### 01 · Dataset
 
-![Dataset — 50 participants, 150 aligned crops](results/readme_figures/01_dataset.png)
+The dataset panel (ethnicity, sex, age and skin-tone counts) is described in
+[`metadata/public/participants.csv`](metadata/public/participants.csv); no
+photographs are published.
 
 ### 02 · Score distributions
 
