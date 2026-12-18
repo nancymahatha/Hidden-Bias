@@ -182,7 +182,13 @@ are in [`results/`](results/).
 
 ### 07 · Explainability — Grad-CAM
 
-![Grad-CAM attention grid](results/readme_figures/07_gradcam.png)
+![Explainability methods schematic](results/readme_figures/06_xai_methods.png)
+
+The Grad-CAM attention grid is **not** shown here: it contains identifiable
+participant photographs and is excluded by `.gitignore`
+(`results/gradcam/*/*.png`). The attention statistics are committed as CSVs in
+[`results/gradcam/`](results/gradcam/); regenerate the overlays locally with
+`python src/gradcam_xai.py`.
 
 ### 08 · Mitigation — cohort S-Norm
 
@@ -207,8 +213,6 @@ gradients to show where the embedding attends. ArcFace concentrates 44.7% of
 its attention mass on the face core, AdaFace 19.8%, EdgeFace 13.9%; only
 AdaFace shows a statistically significant difference in core attention across
 ethnic groups (Kruskal–Wallis p = 0.0204).
-
-![Explainability methods schematic](results/readme_figures/06_xai_methods.png)
 
 The Grad-CAM overlays themselves are **not committed**: they are images of
 identifiable participants, so `.gitignore` excludes `results/gradcam/*.png`.
