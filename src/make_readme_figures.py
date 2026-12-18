@@ -420,17 +420,15 @@ def main():
     # 6a. XAI method schematic (synthetic, no photos)
     panel_xai_methods()
 
-    # 6b. Occlusion results
+    # 6b. Occlusion results (chart only -- the region map shows a real face)
     panel(
         "06_occlusion.png",
         "06 · Explainability — occlusion sensitivity",
         "Which facial regions do the models rely on?",
         "Each region is masked in turn and the similarity drop is measured. Eyes > nose > mouth > cheeks in all three models.",
-        [
-            (RESULTS / "occlusion_region_map.png", "Five occlusion regions on the aligned 112×112 crop"),
-            (RESULTS / "occlusion_sensitivity.png", "Mean similarity change by region (negative = drop)"),
-        ],
-        layout="two",
+        [(RESULTS / "occlusion_sensitivity.png",
+          "Mean similarity change by region (negative = drop)")],
+        layout="single",
     )
 
     # 7. Grad-CAM results
