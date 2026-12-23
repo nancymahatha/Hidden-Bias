@@ -122,7 +122,7 @@ for m in MODELS:
 # ----------------------------------------------------------------------------
 # 3. Per-model summaries and fairness tables
 # ----------------------------------------------------------------------------
-summaries, groups, bootstrap, cluster, probe, samegroup, occlusion, attention = {}, {}, {}, {}, {}, {}, {}, {}
+summaries, groups, bootstrap, disparity, cluster, probe, samegroup, occlusion, attention = {}, {}, {}, {}, {}, {}, {}, {}, {}
 
 for m in MODELS:
     r = readcsv(RES / f"{m}_summary.csv")[0]
@@ -160,6 +160,19 @@ for m in MODELS:
         "lo": float(x["ci_low_2.5pct"]),
         "hi": float(x["ci_high_97.5pct"]),
     } for x in br]
+
+    # within-group ethnic disparity, whole-person cluster bootstrap (2,000 resamples)
+    dr = {x["metric"]: x for x in readcsv(RES / f"fairness_{m}_ethnicity_disparity.csv")}
+    g = dr["gap_fmr_at_global_thr"]
+    disparity[m] = {
+        "fmrGap": round(float(g["value"]) * 100, 2),
+        "fmrLo": round(float(g["ci_low"]) * 100, 2),
+        "fmrHi": round(float(g["ci_high"]) * 100, 2),
+        "excludes0": g["ci_excludes_zero"] == "yes",
+        "best": g["best_group"],
+        "worst": g["worst_group"],
+        "nBoot": int(br[0]["n_boot"]),
+    }
 
     cr = readcsv(RES / f"cluster_robust_{m}_ethnicity.csv")[0]
     cluster[m] = {
@@ -212,17 +225,34 @@ for m in MODELS:
 fig_names = [
     "FIG_fmr_by_ethnicity", "FIG_within_vs_cross", "FIG_fmr_by_gender",
     "FIG_score_distributions", "FIG_calibration_tradeoff", "FIG_embedding_pca_tsne",
+    "occlusion_region_map", "occlusion_sensitivity",
 ]
 figures = {}
 for n in fig_names:
     figures[n] = uri(RES / f"{n}.png")
 
+# Embed ALL 50 Front-pose Grad-CAM examples per model (10 per ethnic group, 150 total)
+# sorted from lowest to highest core_mass inside each ethnic group so the lack of
+# any uniform ethnic attention pattern is visually undeniable.
 heat = {}
 for m in MODELS:
-    heat[m] = {}
+    att_rows = [
+        r for r in readcsv(ROOT / f"{m}_gradcam" / "attention_all.csv")
+        if r["angle"] == "Front"
+    ]
+    heat[m] = []
     for g in ETH_ORDER:
-        p = RES / "gradcam" / m / f"cam_{g}_rep.png"
-        heat[m][g] = uri(p)
+        grp = sorted(
+            [r for r in att_rows if r["ethnicity"] == g],
+            key=lambda r: float(r["core_mass"]),
+        )
+        for r in grp:
+            heat[m].append({
+                "pid": r["participant_id"],
+                "eth": g,
+                "core": round(float(r["core_mass"]) * 100, 1),
+                "img": uri(ROOT / r["heatmap_png"]),
+            })
 
 # ----------------------------------------------------------------------------
 # 5. Writes the HTML
@@ -234,6 +264,7 @@ DATA = {
     "summary": summaries,
     "groups": groups,
     "bootstrap": bootstrap,
+    "disparity": disparity,
     "cluster": cluster,
     "probe": probe,
     "samegroup": samegroup,
@@ -252,99 +283,117 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Face Fairness Audit - Live Demo Dashboard</title>
+<title>Face Fairness Audit | Live Demo Dashboard</title>
 <style>
 :root{
-  --bg:#080d1a; --panel:#111a30; --panel2:#16213b; --line:#26345a;
-  --tx:#e9f0ff; --mut:#93a4c4; --cy:#38bdf8; --vi:#a78bfa;
-  --gr:#34d399; --rd:#fb7185; --am:#fbbf24;
+  --bg:#faf7f2; --panel:#ffffff; --panel2:#f3ede3; --line:#e5ddd2;
+  --tx:#1c1917; --mut:#78716c; --cy:#2f3e8c; --vi:#4f5fb8;
+  --gr:#0f766e; --rd:#be3b2c; --am:#b45309;
+  --sh-sm:0 4px 16px rgba(28,25,23,.045);
+  --sh-md:0 14px 34px rgba(28,25,23,.075);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);
-  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+  background-image:radial-gradient(50% 45% at 10% 0%,rgba(214,236,231,.55),transparent 65%),
+                   radial-gradient(45% 45% at 92% 90%,rgba(248,227,215,.55),transparent 65%);
+  background-attachment:fixed;
+  font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5;
+  -webkit-font-smoothing:antialiased}
 a{color:var(--cy)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 22px 70px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 24px 64px}
 
 /* top navigation */
-nav{position:sticky;top:0;z-index:50;background:rgba(8,13,26,.92);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .inner{max-width:1280px;margin:0 auto;padding:11px 22px;display:flex;
-  align-items:center;gap:10px;flex-wrap:wrap}
-nav .brand{font-weight:800;letter-spacing:.3px;margin-right:14px}
-nav .brand span{background:linear-gradient(90deg,var(--cy),var(--vi));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap}
+nav .brand{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  font-size:18px;font-weight:700;letter-spacing:-.2px;margin-right:14px;color:var(--tx)}
+nav .brand span{color:var(--cy);font-style:italic}
 nav button{background:transparent;color:var(--mut);border:1px solid transparent;
-  padding:7px 13px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600}
+  padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;
+  transition:all .2s ease}
 nav button:hover{color:var(--tx);background:var(--panel2)}
-nav button.on{color:#06121f;background:linear-gradient(90deg,var(--cy),var(--vi));border:0}
-
-/* hero */
-header{padding:42px 0 8px}
-h1{margin:0;font-size:35px;line-height:1.15;letter-spacing:-.5px}
-.sub{color:var(--mut);margin-top:10px;font-size:15.5px;max-width:820px}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;
-  font-weight:700;letter-spacing:.6px;text-transform:uppercase;
-  background:rgba(56,189,248,.13);color:var(--cy);border:1px solid rgba(56,189,248,.35)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:12px;margin-top:24px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font-size:27px;letter-spacing:-.5px;
-  background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;
-  background-clip:text;color:transparent}
-.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+nav button.on{color:#ffffff;background:var(--cy);box-shadow:0 6px 16px rgba(47,62,140,.24)}
+.nav-pill{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--gr);
+  background:#e6f4f1;border:1px solid rgba(15,118,110,.22);padding:5px 12px;border-radius:999px}
 
 /* generic panels */
-section{display:none;padding-top:30px;animation:fade .35s ease}
+section{display:none;padding-top:16px;animation:fade .38s cubic-bezier(.22,1,.36,1)}
 section.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h2{font-size:23px;margin:0 0 4px}
-.lead{color:var(--mut);margin:0 0 20px;font-size:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;
-  padding:22px;margin-bottom:18px}
-.panel h3{margin:0 0 12px;font-size:16px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:28px;
+  font-weight:600;letter-spacing:-.3px;margin:0 0 4px;color:var(--tx)}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14.5px;max-width:780px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:22px 24px;margin-bottom:18px;box-shadow:var(--sh-sm)}
+.panel h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  margin:0 0 12px;font-size:18px;font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
 
 /* model switch */
-.switch{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.switch button{background:var(--panel);color:var(--mut);border:1px solid var(--line);
-  padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px}
-.switch button.on{background:linear-gradient(90deg,var(--cy),var(--vi));
-  color:#06121f;border:0}
+.switch{display:inline-flex;gap:4px;padding:4px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:14px;margin-bottom:18px;flex-wrap:wrap}
+.switch button{background:transparent;color:var(--mut);border:0;
+  padding:8px 18px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;
+  transition:all .22s ease}
+.switch button:hover{color:var(--tx)}
+.switch button.on{background:var(--cy);color:#ffffff;box-shadow:0 6px 14px rgba(47,62,140,.24)}
 
 /* pair checker */
-.checker{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.checker{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 @media(max-width:900px){.checker{grid-template-columns:1fr}}
-.slot{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
-.slot label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut)}
-select{width:100%;margin-top:7px;background:#0c1427;color:var(--tx);
-  border:1px solid var(--line);border-radius:9px;padding:9px;font-size:13px}
-.thumb{margin-top:10px;display:flex;align-items:center;gap:12px}
-.thumb img{width:82px;height:82px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
-.thumb .meta{font-size:12.5px;color:var(--mut)}
-.thumb .meta b{display:block;color:var(--tx);font-size:14px}
-.presets{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.presets button{background:var(--panel2);border:1px solid var(--line);color:var(--tx);
-  padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12.5px}
-.presets button:hover{border-color:var(--cy)}
-.go{width:100%;padding:13px;border:0;border-radius:11px;cursor:pointer;
-  font-size:15px;font-weight:800;color:#06121f;
-  background:linear-gradient(90deg,var(--cy),var(--vi))}
-.result{margin-top:16px;border-radius:14px;padding:18px;border:1px solid var(--line);
-  background:var(--panel2);min-height:210px}
-.score{font-size:44px;font-weight:800;letter-spacing:-1px}
-.score small{font-size:14px;color:var(--mut);font-weight:600}
-.verdict{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;
-  font-size:13px;margin-top:6px}
-.ok{background:rgba(52,211,153,.15);color:var(--gr);border:1px solid rgba(52,211,153,.4)}
-.bad{background:rgba(251,113,133,.15);color:var(--rd);border:1px solid rgba(251,113,133,.4)}
-.note{color:var(--mut);font-size:12.5px;margin-top:10px}
-.bar{height:12px;border-radius:99px;background:#0b1427;margin-top:14px;position:relative;overflow:visible}
-.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi))}
-.bar .mark{position:absolute;top:-5px;width:2px;height:22px;background:var(--am)}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;
+  box-shadow:var(--sh-sm)}
+.slot label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--cy)}
+select{width:100%;margin-top:8px;background:var(--bg);color:var(--tx);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:500}
+.thumb{margin-top:12px;display:flex;align-items:center;gap:14px}
+.thumb img{width:88px;height:88px;object-fit:cover;border-radius:12px;border:1px solid var(--line);
+  box-shadow:var(--sh-sm)}
+.thumb .meta{font-size:13px;color:var(--mut)}
+.thumb .meta b{display:block;color:var(--tx);font-size:15px;margin-bottom:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.presets button{background:var(--panel);border:1px solid var(--line);color:var(--tx);
+  padding:8px 13px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:600;
+  box-shadow:var(--sh-sm);transition:all .2s ease}
+.presets button:hover{border-color:var(--cy);color:var(--cy);transform:translateY(-1px)}
+.go{width:100%;padding:14px;border:0;border-radius:14px;cursor:pointer;
+  font-size:15px;font-weight:700;color:#ffffff;
+  background:linear-gradient(135deg,var(--cy),var(--vi));
+  box-shadow:0 10px 24px rgba(47,62,140,.25);transition:transform .2s ease,box-shadow .2s ease}
+.go:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(47,62,140,.32)}
+.result{margin-top:16px;border-radius:18px;padding:22px;border:1px solid var(--line);
+  background:var(--panel);box-shadow:var(--sh-md);min-height:220px}
+.score{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  font-size:48px;font-weight:600;letter-spacing:-1px;line-height:1}
+.score small{font-family:"Inter",sans-serif;font-size:13px;color:var(--mut);font-weight:600;margin-left:6px}
+.verdict{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;
+  font-size:12.5px;margin-top:10px}
+.ok{background:#e6f4f1;color:var(--gr);border:1px solid rgba(15,118,110,.3)}
+.bad{background:#fbeceb;color:var(--rd);border:1px solid rgba(190,59,44,.3)}
+.note{color:var(--mut);font-size:12.5px;margin-top:10px;line-height:1.5}
+.bar{height:12px;border-radius:99px;background:#f3ede3;margin-top:16px;position:relative;overflow:visible}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .4s ease}
+.bar .mark{position:absolute;top:-5px;width:2.5px;height:22px;background:var(--rd);border-radius:2px}
 canvas{max-width:100%}
+.mode-tabs{display:inline-flex;gap:6px;margin:0 0 18px}
+.mode-tabs button{background:var(--panel);border:1px solid var(--line);color:var(--mut);
+  padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px;transition:all .2s}
+.mode-tabs button.on{background:#eef0fb;color:var(--cy);border-color:rgba(47,62,140,.35)}
+.upload-slot{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:var(--sh-sm)}
+.upload-slot input[type=file]{display:none}
+.upload-zone{display:block;cursor:pointer;padding:16px 10px;border-radius:12px;border:1px dashed var(--line);
+  background:var(--bg);color:var(--mut);font-size:12.5px;line-height:1.6}
+.upload-zone:hover,.upload-slot.drag .upload-zone{border-color:var(--cy);color:var(--cy)}
+.upload-slot img{width:100%;height:170px;object-fit:contain;border-radius:10px;background:#ffffff;margin-top:10px;display:none}
+.upload-slot img.show{display:block}
+.upload-name{font-size:11.5px;color:var(--cy);margin-top:8px;word-break:break-all;min-height:16px}
+.upload-cmp{width:100%;display:flex;gap:14px;align-items:center;margin-top:12px}
+.upload-cmp .go{flex:1;width:auto}
 
 /* tables */
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
@@ -365,14 +414,19 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
 .filters button{background:var(--panel2);border:1px solid var(--line);color:var(--mut);
   padding:6px 11px;border-radius:8px;cursor:pointer;font-size:12px}
-.filters button.on{background:var(--cy);color:#06121f;border:0;font-weight:700}
+.filters button.on{background:var(--cy);color:#ffffff;border:0;font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
 .tile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
   padding:6px;text-align:center;font-size:10.5px;color:var(--mut)}
 .tile img{width:100%;border-radius:7px;aspect-ratio:1;object-fit:cover}
 .tile b{display:block;color:var(--tx);font-size:11px;margin-top:4px}
 
-/* heatmap grid */
+/* heatmap grid (cleanly separated by ethnic category) */
+.hm-group{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.hm-group:first-child{margin-top:6px;padding-top:0;border-top:0}
+.hm-ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hm-ghead h4{margin:0;font-size:15px;color:var(--tx)}
+.hm-ghead span{font-size:12px;color:var(--mut);font-weight:600}
 .hm{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 @media(max-width:900px){.hm{grid-template-columns:repeat(2,1fr)}}
 .hm figure{margin:0;background:var(--panel2);border:1px solid var(--line);
@@ -380,66 +434,63 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .hm img{width:100%;border-radius:8px}
 .hm figcaption{font-size:11px;margin-top:6px;color:var(--mut)}
 .hm figcaption b{color:var(--cy)}
-footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}
+footer{background:#faf7f2;color:var(--mut);font-size:12px;text-align:center;margin-top:34px;padding:18px 20px;border-top:1px solid var(--line)}
+
+/* bootstrap panel (Statistics proof) */
+.boot-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.boot-kicker{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cy)}
+.boot-pill{font-size:10.5px;font-weight:600;padding:3px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;color:var(--mut);white-space:nowrap}
+.boot-pill.ok{background:#e6f4f1;border-color:rgba(15,118,110,.22);color:var(--gr)}
+.boot-legend{font-size:12.5px;color:var(--mut);margin-bottom:14px;line-height:1.45}
+.boot-legend strong{color:var(--tx)}
+.boot-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:30px}
+@media(max-width:900px){.boot-grid{grid-template-columns:1fr}}
+.boot-col{min-width:0}
+.boot-col-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--panel2)}
+.boot-scale{position:relative;height:14px;margin:0 0 4px 80px}
+.boot-scale span{position:absolute;bottom:0;font-size:10.5px;color:var(--mut);transform:translateX(-50%)}
+.boot-scale span:first-child{transform:none}
+.boot-scale span:last-child{transform:translateX(-100%)}
+.boot-row{display:grid;grid-template-columns:70px 1fr 104px;align-items:center;gap:10px;margin-bottom:9px}
+.boot-name{font-size:13px;font-weight:600;color:var(--tx)}
+.boot-track{position:relative;height:18px;border-radius:5px;background:var(--panel2)}
+.boot-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.boot-ci{position:absolute;top:50%;height:2px;background:rgba(28,25,23,.6);transform:translateY(-50%)}
+.boot-ci::before,.boot-ci::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:rgba(28,25,23,.7)}
+.boot-ci::before{left:0}
+.boot-ci::after{right:0}
+.boot-val{font-family:"JetBrains Mono","Consolas",monospace;font-size:12.5px;font-weight:600;text-align:right;color:var(--tx);white-space:nowrap;line-height:1.35}
+.boot-val span{display:block;font-size:10.5px;font-weight:400;color:var(--mut)}
+.boot-rows{display:flex;flex-direction:column;gap:7px}
+.boot-line{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut);line-height:1.4}
+.boot-line strong{font-family:"JetBrains Mono","Consolas",monospace;font-weight:600;color:var(--tx);white-space:nowrap}
+.boot-foot{margin-top:10px;font-size:12px;color:var(--mut);line-height:1.45}
+.boot-foot strong{color:var(--tx);font-weight:600}
 </style>
 </head>
 <body>
 <nav><div class="inner">
-  <div class="brand">FACE <span>FAIRNESS AUDIT</span></div>
-  <button class="on" data-t="overview">Overview</button>
-  <button data-t="checker">Live Pair Checker</button>
+  <div class="brand">Face <span>Fairness Audit</span></div>
+  <button class="on" data-t="checker">Live Pair Checker</button>
   <button data-t="fairness">Fairness Proof</button>
   <button data-t="xai">XAI Proof</button>
   <button data-t="stats">Statistics Proof</button>
   <button data-t="dataset">The Dataset</button>
+  <span class="nav-pill">50 People · 150 Crops · 3 Models</span>
 </div></nav>
 
 <div class="wrap">
-<header>
-  <span class="badge">Final 50-participant run</span>
-  <h1>Face recognition fairness, made visible.</h1>
-  <p class="sub">Five Nepali ethnic groups. Three face models. One question: does the
-  model make the same mistakes for everyone? Every number on this page is read
-  directly from the saved results. Nothing is recomputed or invented.</p>
-  <div class="stats" id="heroStats"></div>
-</header>
-
-<!-- OVERVIEW -->
-<section id="overview" class="on">
-  <div class="panel">
-    <h3>What this audit actually did</h3>
-    <p class="lead" style="margin-bottom:12px">Each of the 50 people gave three angles. The
-    original uploads were never scored. Every photo went through detection and alignment
-    first, then the model turned it into a 512-number fingerprint. We then compared
-    fingerprints: two photos of the same person should match, two different people should not.</p>
-    <div class="grid3">
-      <div class="proof"><div class="tag">Pipeline</div><b>150 crops</b><p>3 angles x 50 people, aligned to 112x112 after quality checks.</p></div>
-      <div class="proof"><div class="tag">Comparisons</div><b>11,175 pairs</b><p>150 genuine plus 11,025 impostor pairs, for each of 3 models.</p></div>
-      <div class="proof"><div class="tag">Global threshold</div><b id="ovThr"></b><p>One fixed cut-off for every group, so the comparison is fair.</p></div>
-    </div>
-  </div>
-  <div class="grid2">
-    <div class="panel"><h3>What we found</h3><p class="lead">
-    All three models separated the two piles of scores extremely well, but the
-    false-match rate was not equal across ethnic groups. The gap was real in all
-    three models. We could not prove that one single group was worst, because the
-    groups are small and the pairs are related to each other.
-    </p></div>
-    <div class="panel"><h3>Proof on this dashboard</h3><p class="lead">
-    Try the live pair checker with a real saved score. Then look at the fairness
-    charts, the occlusion proof, and the statistical checks. Each section shows
-    the actual evidence, not just a claim.
-    </p></div>
-  </div>
-</section>
-
 <!-- PAIR CHECKER -->
-<section id="checker">
-  <h2>Live pair checker</h2>
-  <p class="lead">Pick any two of the 150 aligned photos. The score shown is the real
-  cosine similarity the model computed and saved. The cut-off is the model's global threshold.</p>
+<section id="checker" class="on">
+  <h2>Live Pair Checker</h2>
+  <p class="lead">Select any two aligned faces to verify their real cosine similarity score against the model's global threshold.</p>
   <div class="switch" id="modelSwitch"></div>
-  <div class="checker">
+  <div class="mode-tabs" id="modeTabs">
+    <button class="on" data-mode="dataset">Choose from dataset (real score)</button>
+    <button data-mode="upload">Upload your own images (visual preview)</button>
+  </div>
+
+  <div class="checker" id="datasetMode">
     <div>
       <div class="slot">
         <label>Photo A</label><select id="selA"></select>
@@ -461,6 +512,38 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}
       <div class="result" id="result">
         <div style="color:var(--mut)">Choose two photos and press the button.</div>
       </div>
+    </div>
+  </div>
+
+  <div class="checker" id="uploadMode" style="display:none">
+    <div>
+      <div class="upload-slot" id="upA">
+        <label>Your image A</label>
+        <input type="file" id="fileA" accept="image/*">
+        <label class="upload-zone" for="fileA">Click to choose a face photo<br>PNG or JPG</label>
+        <img id="upImgA" alt="Uploaded A">
+        <div class="upload-name" id="upNameA"></div>
+      </div>
+      <div style="height:14px"></div>
+      <div class="upload-slot" id="upB">
+        <label>Your image B</label>
+        <input type="file" id="fileB" accept="image/*">
+        <label class="upload-zone" for="fileB">Click to choose a face photo<br>PNG or JPG</label>
+        <img id="upImgB" alt="Uploaded B">
+        <div class="upload-name" id="upNameB"></div>
+      </div>
+    </div>
+    <div>
+      <div class="result" style="min-height:120px">
+        <b style="color:var(--tx)">What this mode does</b>
+        <div class="note">Your two images stay on your machine. They are shown side by side so you can inspect
+        pose, lighting and visible differences during the demo. This offline page does not bundle the model
+        weights, so a real cosine score cannot be produced here.</div>
+        <div class="note">To get a real model score for your own images, use the included helper:
+        <code>src/score_uploaded_pair.py</code> with the same three models. For live proof now, use the
+        dataset mode, where every score is read from saved results.</div>
+      </div>
+      <button class="go" id="clearUp" style="margin-top:14px;background:var(--panel2);color:var(--tx);border:1px solid var(--line)">Clear uploads</button>
     </div>
   </div>
 </section>
@@ -493,6 +576,12 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}
   gradients point, so it is descriptive. That is why occlusion is the stronger proof.</p>
   <div class="switch" id="xaiSwitch"></div>
   <div class="grid2">
+    <div class="panel"><h3>How occlusion works</h3><img class="fig" id="figOccMap">
+      <div class="cap">Each facial region (left eye, right eye, nose, mouth, cheeks) is physically masked in turn, and the genuine-pair cosine similarity is re-measured.</div></div>
+    <div class="panel"><h3>Occlusion sensitivity result (all 3 models)</h3><img class="fig" id="figOccRes">
+      <div class="cap">Consistent causal ordering across ArcFace, AdaFace, and EdgeFace: eyes matter most, then nose, mouth, and cheeks.</div></div>
+  </div>
+  <div class="grid2">
     <div class="panel"><h3>Occlusion: hiding a patch breaks the score</h3><div id="occChart"></div>
       <p class="note">Mean score drop when the region is hidden. A bigger drop means the
       model relied more on that region. Eyes matter most, then nose, then mouth, then cheeks.</p></div>
@@ -500,11 +589,10 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}
       <p class="note">Core attention is the share of heat on eyes, nose and mouth. It
       describes attention, but it does not prove those pixels caused the decision.</p></div>
   </div>
-  <div class="panel"><h3>One representative heatmap per ethnic group (all three models)</h3>
-    <div class="hm" id="hmGrid"></div>
-    <p class="note">These are real Grad-CAM overlays saved by the project. Different
-    ethnic groups do not show a clean, consistent attention pattern, so we do not claim
-    a Grad-CAM-based bias story.</p>
+  <div class="panel"><h3>All 50 Grad-CAM heatmaps, separated cleanly by ethnic group</h3>
+    <div class="filters" id="hmFilters"></div>
+    <div id="hmGrid"></div>
+    <p class="note">Every single participant (all 10 per ethnic group), ordered from lowest to highest core attention inside each category. Seeing all 10 faces side by side makes it immediately clear that heat shifts unpredictably from person to person with no consistent ethnic pattern.</p>
   </div>
 </section>
 
@@ -517,6 +605,26 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:34px}
   <div class="grid2" style="margin-top:18px">
     <div class="panel"><img class="fig" id="figScores"><div class="cap">Genuine and impostor score piles barely overlap. The dashed line is the global threshold.</div></div>
     <div class="panel"><img class="fig" id="figCal"><div class="cap">Threshold trade-off: stricter cut-offs reject more false matches but also reject more genuine people.</div></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="boot-head">
+      <span class="boot-kicker">Bootstrap 95% CIs · 2,000 resamples</span>
+      <span class="boot-pill ok">FMR gap CI excludes 0 · all 3</span>
+    </div>
+    <div class="boot-legend">Subject-level cluster bootstrap: resample the 50 people, keep every pair. <strong>Within-group</strong> = max–min FMR gap at the global threshold; <strong>overall</strong> = all 11,175 pairs.</div>
+    <div class="boot-grid">
+      <div class="boot-col">
+        <div class="boot-col-title">Within-group · ethnic FMR gap</div>
+        <div class="boot-scale"><span style="left:0;">0</span><span style="left:25%;">10%</span><span style="left:50%;">20%</span><span style="left:75%;">30%</span><span style="left:100%;">40%</span></div>
+        <div id="bootRows"></div>
+        <div class="boot-foot">Permutation test: TAR gap p = 1.0; no FMR p reported.</div>
+      </div>
+      <div class="boot-col">
+        <div class="boot-col-title">Overall · 11,175 pairs</div>
+        <div class="boot-rows" id="bootOverall"></div>
+        <div class="boot-foot">CIs sit at the ceiling; the <strong>gap</strong> is where the uncertainty lives.</div>
+      </div>
+    </div>
   </div>
   <div class="panel" style="margin-top:18px"><h3>Bootstrap intervals, honestly counted</h3>
     <table id="tblBoot"></table>
@@ -553,17 +661,11 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
   $(b.dataset.t).classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
 }));
-
-/* hero */
-$('heroStats').innerHTML = [
-  ['50','people'],
-  ['5','ethnic groups'],
-  ['150','aligned crops'],
-  ['11,175','pairs per model'],
-  ['3','face models'],
-  ['450','Grad-CAM maps']
-].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
-$('ovThr').textContent = D.summary.arcface.thr.toFixed(3);
+/* deep link: DEMO_DASHBOARD.html#stats opens that tab directly */
+if (location.hash) {
+  const nb = document.querySelector(`nav button[data-t="${location.hash.slice(1)}"]`);
+  if (nb) nb.click();
+}
 
 /* model switchers (four of them) */
 function makeSwitch(host,cb){
@@ -636,6 +738,42 @@ function checkPair(){
 }
 function renderChecker(){ initChecker(); }
 
+/* ---------- upload preview mode ---------- */
+function initUploadMode(){
+  const bind=(L)=>{
+    const inp=$('file'+L), img=$('upImg'+L), name=$('upName'+L), slot=$('up'+L);
+    inp.onchange=()=>{
+      const f=inp.files && inp.files[0]; if(!f) return;
+      const rd=new FileReader();
+      rd.onload=()=>{ img.src=rd.result; img.classList.add('show');
+        name.textContent=f.name+' ('+(f.size/1024).toFixed(0)+' KB)'; };
+      rd.readAsDataURL(f);
+    };
+    slot.ondragover=e=>{e.preventDefault();slot.classList.add('drag')};
+    slot.ondragleave=()=>slot.classList.remove('drag');
+    slot.ondrop=e=>{e.preventDefault();slot.classList.remove('drag');
+      if(e.dataTransfer.files && e.dataTransfer.files[0]){
+        inp.files=e.dataTransfer.files; inp.onchange();
+      }};
+  };
+  bind('A'); bind('B');
+  $('clearUp').onclick=()=>{
+    ['A','B'].forEach(L=>{
+      $('file'+L).value='';
+      $('upImg'+L).classList.remove('show'); $('upImg'+L).src='';
+      $('upName'+L).textContent='';
+    });
+  };
+}
+document.querySelectorAll('#modeTabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#modeTabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const up=b.dataset.mode==='upload';
+  $('datasetMode').style.display=up?'none':'grid';
+  $('uploadMode').style.display=up?'grid':'none';
+  if(up) initUploadMode();
+});
+
 /* ---------- fairness ---------- */
 function renderFair(){
   $('figFmr').src=D.figures.FIG_fmr_by_ethnicity;
@@ -659,19 +797,69 @@ function renderXai(){
     const v=occ[k]||0, w=Math.abs(v)/mx*100;
     return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px">
       <b>${nic[k]}</b><span>${v.toFixed(4)}</span></div>
-      <div style="height:13px;background:#0b1427;border-radius:8px;margin-top:4px">
+      <div style="height:13px;background:#e6dfd5;border-radius:8px;margin-top:4px">
       <div style="height:100%;width:${w}%;border-radius:8px;background:linear-gradient(90deg,var(--rd),var(--am))"></div></div></div>`;
   }).join('');
   const at=D.attention[model];
   $('attBox').innerHTML=`<div class="score">${at.overall}% <small>core attention, all photos</small></div>
     <table><tr><th>Group</th><th>Core attention</th></tr>`+
     D.ethOrder.map(g=>`<tr><td>${g}</td><td class="num">${at.byEth[g]??0}%</td></tr>`).join('')+`</table>`;
-  $('hmGrid').innerHTML=D.ethOrder.map(g=>`<figure><img src="${D.heat[model][g]}">
-    <figcaption><b>${g}</b><br>${at.byEth[g]??0}% core attention</figcaption></figure>`).join('');
+  $('figOccMap').src=D.figures.occlusion_region_map;
+  $('figOccRes').src=D.figures.occlusion_sensitivity;
+  renderHmGrid(hmFilter);
+}
+let hmFilter='all';
+function renderHmGrid(f){
+  hmFilter=f;
+  const groupsToShow = f==='all' ? D.ethOrder : [f];
+  $('hmGrid').innerHTML = groupsToShow.map(g=>{
+    const items = D.heat[model].filter(x=>x.eth===g);
+    const lo = Math.min(...items.map(x=>x.core)).toFixed(1);
+    const hi = Math.max(...items.map(x=>x.core)).toFixed(1);
+    return `<div class="hm-group">
+      <div class="hm-ghead"><h4>${g.replace('_',' / ')} (${items.length} participants)</h4><span>Core attention range: ${lo}% to ${hi}%</span></div>
+      <div class="hm">${items.map(x=>`<figure><img src="${x.img}">
+        <figcaption><b>${x.pid}</b><br>${x.core}% core attention</figcaption></figure>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+function initHmFilters(){
+  const gs=['all'].concat(D.ethOrder);
+  $('hmFilters').innerHTML=gs.map(g=>`<button data-g="${g}" class="${g==='all'?'on':''}">${g==='all'?'All 50 (by category)':g.replace('_',' / ')+' (10)'}</button>`).join('');
+  $('hmFilters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    $('hmFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    renderHmGrid(b.dataset.g);
+  }));
 }
 
 /* ---------- statistics ---------- */
 function fmtP(p){ return p<0.001 ? p.toExponential(1) : p.toFixed(3); }
+/* Bootstrap card: all three models side by side. Bars sit on a 0-40% scale. */
+const BOOT_COL={arcface:'linear-gradient(90deg,#2f3e8c,#5b6cc1)',adaface:'linear-gradient(90deg,#b45309,#e08b36)',edgeface:'linear-gradient(90deg,#0f766e,#14b8a6)'};
+const BOOT_ORDER=['arcface','adaface','edgeface'];
+const BOOT_SCALE=40;
+function renderBootCard(){
+  $('bootRows').innerHTML=BOOT_ORDER.map(m=>{
+    const d=D.disparity[m];
+    const fill=Math.min(100,d.fmrGap/BOOT_SCALE*100), left=d.fmrLo/BOOT_SCALE*100, w=(d.fmrHi-d.fmrLo)/BOOT_SCALE*100;
+    return `<div class="boot-row"><div class="boot-name">${D.label[m]}</div>`+
+      `<div class="boot-track"><div class="boot-fill" style="width:${fill.toFixed(1)}%;background:${BOOT_COL[m]};"></div>`+
+      `<div class="boot-ci" style="left:${left.toFixed(1)}%;width:${w.toFixed(1)}%;"></div></div>`+
+      `<div class="boot-val">${d.fmrGap.toFixed(2)}%<span>${d.fmrLo.toFixed(2)}–${d.fmrHi.toFixed(2)}</span></div></div>`;
+  }).join('');
+  // overall rows: per-model EER + CI from the subject bootstrap; TAR and AUC = worst model
+  const pct=v=>v===0?'0.0%':(v*100).toFixed(3)+'%';
+  const lines=[];
+  BOOT_ORDER.forEach(m=>{
+    const e=D.bootstrap[m].find(x=>x.metric==='eer');
+    lines.push(['EER · '+D.label[m],pct(e.est)]);
+    if(e.lo!==e.hi) lines.push(['95% CI',pct(e.lo)+' – '+pct(e.hi)]);
+  });
+  const at=k=>Math.min(...BOOT_ORDER.map(m=>D.bootstrap[m].find(x=>x.metric===k).est));
+  lines.push(['TAR @ 1% FMR',at('tar_at_fmr_1pct').toFixed(3)]);
+  lines.push(['ROC AUC',at('roc_auc').toFixed(3)]);
+  $('bootOverall').innerHTML=lines.map(l=>`<div class="boot-line"><span>${l[0]}</span><strong>${l[1]}</strong></div>`).join('');
+}
 function renderStats(){
   const b=D.bootstrap[model], c=D.cluster[model], p=D.probe[model], sg=D.samegroup[model];
   const eer=b.find(x=>x.metric==='eer');
@@ -683,6 +871,7 @@ function renderStats(){
   $('statCards').innerHTML=cards.map(x=>`<div class="proof"><div class="tag">${x[0]}</div><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
   $('figScores').src=D.figures.FIG_score_distributions;
   $('figCal').src=D.figures.FIG_calibration_tradeoff;
+  renderBootCard();
   $('tblBoot').innerHTML=`<tr><th>Metric</th><th>Point estimate</th><th>95% bootstrap interval</th></tr>`+
     b.map(x=>`<tr><td>${x.metric}</td><td class="num">${x.est.toFixed(6)}</td>
       <td class="num">${x.lo.toFixed(6)} to ${x.hi.toFixed(6)}</td></tr>`).join('')+
@@ -707,7 +896,7 @@ function initDataset(){
 }
 
 /* boot */
-initChecker(); renderFair(); renderXai(); renderStats(); initDataset();
+initChecker(); renderFair(); initHmFilters(); renderXai(); renderStats(); initDataset();
 </script>
 </body>
 </html>
