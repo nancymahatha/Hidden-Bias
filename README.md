@@ -8,7 +8,7 @@ self-identified ethnic groups: **Chettri, Brahmin, Madheshi, Newar, Tamang_Rai**
 
 ---
 
-## Start here — the whole project in plain language
+## Start here , the whole project in plain language
 
 Imagine a face-check app at an airport: it compares two photos and says "same
 person" or "different person." We asked a simple question about three such apps
